@@ -209,3 +209,18 @@ html[data-motion=paused]{scroll-behavior:auto}html[data-motion=paused] *,html[da
 .audit-links{display:flex;flex-wrap:wrap;gap:5px 20px}
 .audit-links a,.audit-head>a{display:inline-flex;align-items:center;min-height:38px}
 @media(max-width:700px){.audit-tables{grid-template-columns:1fr}}
+
+/* Less competing chrome around the work; clearer labels and lighter assets. */
+.project-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-top:14px}
+.project-actions a,.enhanced .project-actions button{display:inline-flex;align-items:center;gap:5px}
+.project-action{min-height:44px;padding:6px 10px;border:1px solid transparent;border-radius:7px;color:var(--muted);font-size:.78rem;font-weight:600}
+.project-action:hover{color:var(--text);border-color:var(--line)}
+.project-action-primary{color:var(--accent);border-color:var(--line);background:var(--surface)}
+.project-action-primary:hover{color:var(--ink);background:var(--accent);border-color:var(--accent)}
+.project-title-row{align-items:baseline}
+:root[data-theme="light"] .flow-preview .mini-top,
+:root[data-theme="light"] .flow-base{color:var(--blue)}
+:root[data-theme="light"] .flow-base{border-color:var(--blue)}
+.hero-intro .text-link{white-space:nowrap}
+@media(max-width:370px){.hero-intro .text-link{white-space:normal}.project-action{padding-inline:8px}}
+footer .brand-mark>span{font:inherit}

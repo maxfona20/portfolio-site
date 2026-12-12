@@ -44,13 +44,13 @@ function renderCase(project,detail,art) {
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article"><meta property="og:title" content="${name} | Maximilian Fona">
   <meta property="og:description" content="${description}"><meta property="og:url" content="${url}">
-  <link rel="icon" type="image/png" href="/download.png">
+  <link rel="icon" type="image/png" href="/favicon.png">
   <script src="/preferences.js"></script><link rel="stylesheet" href="/styles.css">
 </head>
 <body class="case-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="top"><div class="topbar wrap case-top">
-    <a href="/" class="brand" aria-label="Maximilian Fona, home"><span class="brand-mark">m<span>f</span><i></i></span><span>MAXIMILIAN FONA<small>DEVELOPER &amp; CS STUDENT</small></span></a>
+    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">m<span>f</span><i></i></span><span>MAXIMILIAN FONA<small>DEVELOPER &amp; CS STUDENT</small><span class="sr-only"> Home</span></span></a>
     <a class="text-link" href="/#work">← All projects</a>
   </div></header>
   <main class="wrap case-page-wrap" id="main" tabindex="-1">

@@ -108,13 +108,31 @@ const selectDemo=bindPlaygroundTabs('[data-demo-tab]','[data-demo-panel]',tab=>t
 selectDemo('arm64-demo');
 selectPlayground('exploration');
 if(window.initPortfolioWallet)window.initPortfolioWallet($('playground-wallet'));
-function go(id,record=true){const target=$(id);if(!target)return;const view=target.closest('[data-playground-view]');if(view)selectPlayground(view.dataset.playgroundView);const panel=target.closest('[data-demo-panel]');if(panel)selectDemo(panel.dataset.demoPanel);if(target.tagName==='DETAILS')target.open=true;if(record&&location.hash!=='#'+id)history.pushState(null,'','#'+id);target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({behavior:root.dataset.motion==='paused'?'instant':'smooth',block:'start'});}
+function go(id,record=true){
+  const target=$(id);
+  if(!target)return;
+  const view=target.closest('[data-playground-view]');
+  if(view)selectPlayground(view.dataset.playgroundView);
+  const panel=target.closest('[data-demo-panel]');
+  if(panel)selectDemo(panel.dataset.demoPanel);
+  if(target.tagName==='DETAILS')target.open=true;
+  if(record&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+  const isViewEntry=['work','exploration','technical','experiments'].includes(id);
+  const position=isViewEntry?$('experiments'):target;
+  const label=target.getAttribute('aria-labelledby');
+  const focus=isViewEntry?$('view-tab-'+activePlayground):
+    target.tagName==='DETAILS'?target.querySelector('summary'):
+    (label?$(label):null)||target;
+  if(!focus.matches('a,button,input,summary'))focus.tabIndex=-1;
+  focus.focus({preventScroll:true});
+  position.scrollIntoView({behavior:root.dataset.motion==='paused'?'instant':'smooth',block:'start'});
+}
 function route(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const aliases={'/projects':'notebook',projects:'work','/':'home',path:'skills'};go(aliases[id]||id,false);}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const id=a.getAttribute('href').slice(1);if(!$(id))return;e.preventDefault();go(id);});
 window.addEventListener('hashchange',route);route();
 let scrollFrame=0;
 const sectionIds=['experiments','about','contact'];
-function updateScroll(){scrollFrame=0;const max=document.documentElement.scrollHeight-innerHeight;const percent=max>0?Math.min(1,Math.max(0,scrollY/max)):0;$('scroll-progress').style.transform=`scaleX(${percent})`;let active='';sectionIds.forEach(id=>{if($(id).getBoundingClientRect().top<180)active=id;});if(active==='experiments'&&activePlayground==='exploration')active='work';if(percent>.995&&scrollY>0)active='contact';nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+function updateScroll(){scrollFrame=0;const max=document.documentElement.scrollHeight-innerHeight;const percent=max>0?Math.min(1,Math.max(0,scrollY/max)):0;$('scroll-progress').style.transform=`scaleX(${percent})`;let active='';sectionIds.forEach(id=>{if($(id).getBoundingClientRect().top<180)active=id;});if(active==='experiments')active=activePlayground==='exploration'?'work':'technical';if(percent>.995&&scrollY>0)active='contact';nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 function scheduleScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);}
 window.addEventListener('scroll',scheduleScroll,{passive:true});window.addEventListener('resize',scheduleScroll,{passive:true});if('ResizeObserver'in window)new ResizeObserver(scheduleScroll).observe(document.body);scheduleScroll();
 // Persist only validated IDs. Broken or blocked storage never prevents browsing.

@@ -34,35 +34,6 @@
       "case_study_url": "https://maxfona.me/case-studies/manoo/"
     },
     {
-      "id": "venmo",
-      "title": "Mock Venmo app",
-      "category": "mobile",
-      "context": "Independent project · iOS prototype",
-      "summary": "A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.",
-      "technologies": [
-        "Swift",
-        "SwiftUI",
-        "State management",
-        "Accessibility"
-      ],
-      "demo_url": "https://maxfona.me/#wallet-demo",
-      "demo_type": "browser_simulation"
-    },
-    {
-      "id": "ai",
-      "title": "AI media, from script to screen",
-      "category": "creative",
-      "context": "Independent project · Founder and manager",
-      "summary": "An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.",
-      "technologies": [
-        "Leonardo AI",
-        "Hedra",
-        "ElevenLabs",
-        "Kling AI",
-        "CapCut"
-      ]
-    },
-    {
       "id": "fieldcast",
       "title": "Fieldcast Weather Atlas",
       "category": "web",
@@ -93,19 +64,6 @@
       "demo_type": "browser_simulation"
     },
     {
-      "id": "learning",
-      "title": "Google Study learning dashboard",
-      "category": "web",
-      "context": "Web development coursework · Independent prototype",
-      "summary": "A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.",
-      "technologies": [
-        "Bootstrap",
-        "JavaScript",
-        "Local storage"
-      ],
-      "source_url": "https://github.com/maxfona20/framework-challenge"
-    },
-    {
       "id": "portfolio",
       "title": "Maxfona.me portfolio",
       "category": "web",
@@ -119,6 +77,48 @@
         "Netlify"
       ],
       "source_url": "https://github.com/maxfona20/portfolio-site"
+    },
+    {
+      "id": "venmo",
+      "title": "Mock Venmo app",
+      "category": "mobile",
+      "context": "Independent project · iOS prototype",
+      "summary": "A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.",
+      "technologies": [
+        "Swift",
+        "SwiftUI",
+        "State management",
+        "Accessibility"
+      ],
+      "demo_url": "https://maxfona.me/#wallet-demo",
+      "demo_type": "browser_simulation"
+    },
+    {
+      "id": "learning",
+      "title": "Google Study learning dashboard",
+      "category": "web",
+      "context": "Web development coursework · Independent prototype",
+      "summary": "A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.",
+      "technologies": [
+        "Bootstrap",
+        "JavaScript",
+        "Local storage"
+      ],
+      "source_url": "https://github.com/maxfona20/framework-challenge"
+    },
+    {
+      "id": "ai",
+      "title": "AI media, from script to screen",
+      "category": "creative",
+      "context": "Independent project · Founder and manager",
+      "summary": "An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.",
+      "technologies": [
+        "Leonardo AI",
+        "Hedra",
+        "ElevenLabs",
+        "Kling AI",
+        "CapCut"
+      ]
     }
   ]
 }

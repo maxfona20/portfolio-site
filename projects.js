@@ -48,52 +48,11 @@ window.PORTFOLIO_PROJECTS = [
     accent: 'mint'
   },
   {
-    id: 'venmo',
-    demoHref: '#wallet-demo',
-    category: 'mobile',
-    index: '03',
-    title: 'Mock Venmo app',
-    shortTitle: 'Mock Venmo',
-    context: 'Independent project · iOS prototype',
-    summary: 'A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.',
-    tags: ['Swift', 'SwiftUI', 'State management', 'Accessibility'],
-    role: 'Designer and developer',
-    bullets: [
-      'Recreated payment transfer flows, transaction history, and profile screens with clear navigation.',
-      'Built custom components and animations with attention to visual hierarchy and responsive layouts.',
-      'Practiced state management, accessibility, and user flow design.',
-      'Kept payments simulated as part of a front-end learning project.'
-    ],
-    takeaway: 'An interface study focused on making state changes and common actions easy to follow.',
-    previewLabel: 'Payment flow interface study',
-    accent: 'lilac'
-  },
-  {
-    id: 'ai',
-    category: 'creative',
-    index: '04',
-    title: 'AI media, from script to screen',
-    shortTitle: 'AI Media',
-    context: 'Independent project · Founder and manager',
-    summary: 'An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.',
-    tags: ['Leonardo AI', 'Hedra', 'ElevenLabs', 'Kling AI', 'CapCut'],
-    role: 'Founder and content producer',
-    bullets: [
-      'Managed content strategy, production, publishing, and audience growth.',
-      'Built an AI content workflow for a recurring short video series.',
-      'Developed an AI news broadcast format with scripting, generated visuals and voice, and editing.',
-      'Independently maintained the content calendar and publishing schedule.'
-    ],
-    takeaway: 'A creative project that combines new tools with the consistency needed to build an audience.',
-    previewLabel: 'Content production workflow',
-    accent: 'amber'
-  },
-  {
     "id": "fieldcast",
     "casePath": "case-studies/fieldcast/",
     "demoHref": "#fieldcast-demo",
     "category": "web",
-    "index": "05",
+    "index": "03",
     "title": "Fieldcast Weather Atlas",
     "shortTitle": "Fieldcast",
     "context": "Web development coursework",
@@ -122,7 +81,7 @@ window.PORTFOLIO_PROJECTS = [
     "id": "arm64",
     "demoHref": "#arm64-demo",
     "category": "systems",
-    "index": "06",
+    "index": "04",
     "title": "ARM64 image processing and puzzles",
     "shortTitle": "ARM64 programs",
     "context": "CSE 320 · Michigan State",
@@ -146,6 +105,58 @@ window.PORTFOLIO_PROJECTS = [
       "ARM64 ROUTINES",
       "PIXELS & GRID STATE"
     ]
+  },
+  {
+    "id": "portfolio",
+    "category": "web",
+    "index": "05",
+    "title": "Maxfona.me portfolio",
+    "shortTitle": "Personal portfolio",
+    "context": "Independent project · Public website",
+    "summary": "A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Canvas",
+      "Netlify"
+    ],
+    "role": "Designer and developer",
+    "bullets": [
+      "Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.",
+      "Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.",
+      "Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API."
+    ],
+    "takeaway": "A portfolio that shows the interaction and systems work instead of only listing it.",
+    "previewLabel": "Project and systems portfolio",
+    "accent": "mint",
+    "repo": "https://github.com/maxfona20/portfolio-site",
+    "artLines": [
+      "EXPLORATION / PROJECTS",
+      "TECHNICAL / LIVE DEMOS",
+      "PUBLIC JSON CATALOG"
+    ]
+  },
+  {
+    id: 'venmo',
+    demoHref: '#wallet-demo',
+    category: 'mobile',
+    index: '06',
+    title: 'Mock Venmo app',
+    shortTitle: 'Mock Venmo',
+    context: 'Independent project · iOS prototype',
+    summary: 'A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.',
+    tags: ['Swift', 'SwiftUI', 'State management', 'Accessibility'],
+    role: 'Designer and developer',
+    bullets: [
+      'Recreated payment transfer flows, transaction history, and profile screens with clear navigation.',
+      'Built custom components and animations with attention to visual hierarchy and responsive layouts.',
+      'Practiced state management, accessibility, and user flow design.',
+      'Kept payments simulated as part of a front-end learning project.'
+    ],
+    takeaway: 'An interface study focused on making state changes and common actions easy to follow.',
+    previewLabel: 'Payment flow interface study',
+    accent: 'lilac'
   },
   {
     "id": "learning",
@@ -176,34 +187,23 @@ window.PORTFOLIO_PROJECTS = [
     ]
   },
   {
-    "id": "portfolio",
-    "category": "web",
-    "index": "08",
-    "title": "Maxfona.me portfolio",
-    "shortTitle": "Personal portfolio",
-    "context": "Independent project · Public website",
-    "summary": "A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.",
-    "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript",
-      "Canvas",
-      "Netlify"
+    id: 'ai',
+    category: 'creative',
+    index: '08',
+    title: 'AI media, from script to screen',
+    shortTitle: 'AI Media',
+    context: 'Independent project · Founder and manager',
+    summary: 'An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.',
+    tags: ['Leonardo AI', 'Hedra', 'ElevenLabs', 'Kling AI', 'CapCut'],
+    role: 'Founder and content producer',
+    bullets: [
+      'Managed content strategy, production, publishing, and audience growth.',
+      'Built an AI content workflow for a recurring short video series.',
+      'Developed an AI news broadcast format with scripting, generated visuals and voice, and editing.',
+      'Independently maintained the content calendar and publishing schedule.'
     ],
-    "role": "Designer and developer",
-    "bullets": [
-      "Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.",
-      "Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.",
-      "Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API."
-    ],
-    "takeaway": "A portfolio that shows the interaction and systems work instead of only listing it.",
-    "previewLabel": "Project and systems portfolio",
-    "accent": "mint",
-    "repo": "https://github.com/maxfona20/portfolio-site",
-    "artLines": [
-      "EXPLORATION / PROJECTS",
-      "TECHNICAL / LIVE DEMOS",
-      "PUBLIC JSON CATALOG"
-    ]
+    takeaway: 'A creative project that combines new tools with the consistency needed to build an audience.',
+    previewLabel: 'Content production workflow',
+    accent: 'amber'
   }
 ];
