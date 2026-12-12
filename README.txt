@@ -4,7 +4,7 @@ OPEN THE WEBSITE
 Open index.html directly in a browser, or upload this whole folder to a static
 website host. No installation, account, framework, or build step is required.
 The standalone Maximilian-Fona-Portfolio.html embeds all styles, scripts, and
-the original resume PDF. It is ready to use by itself, including offline.
+the public resume PDF. It is ready to use by itself, including offline.
 
 WHAT IS NEW
 - Oversized typography, an ink and mint palette, and a complementary light theme.
@@ -32,7 +32,7 @@ lab.js               Simulated request journey
 wallet.js            Simulated payments, validation, and in-memory activity
 notebook.js          Local notebook using the original storage format
 build.mjs            Optional build script using only built-in Node.js modules
-Maximilian-Fona-Resume.pdf  Original supplied resume, unchanged
+Maximilian-Fona-Resume.pdf  Public resume PDF
 
 After editing templates or project data, run "node build.mjs" in this folder.
 It updates index.html and the standalone Maximilian-Fona-Portfolio.html. There
@@ -45,8 +45,7 @@ progress. The project artwork is original concept artwork, not screenshots of
 the original products. The request playground and wallet run entirely in the
 browser; all responses, recipients, and wallet funds are fictional. They are
 not live backend services or real payment integrations. The wallet resets on
-reopening. No project repository URLs were invented; GitHub links to the real
-profile. There is no analytics, tracking, or external asset request.
+reopening. Projects with public source link directly to their own repositories. There is no analytics, tracking, or external asset request.
 
 STORAGE AND ACCESSIBILITY
 Saved projects and notebook entries stay in the current browser and origin.
@@ -59,3 +58,10 @@ Essential portfolio content and resume downloads are available without scripts.
 Motion honors the operating system setting, with an additional pause control.
 The canvas caps resolution and frame rate, and stops when hidden or offscreen.
 Keyboard focus, Escape, mobile navigation, and native dialogs are supported.
+
+RECRUITER UPDATE
+- The homepage links directly to a shareable CSE 380 case study and a résumé.
+- Project counts are derived at build time. Source links are shown only for
+  projects with public, project-specific repositories.
+- On Netlify, use the repository root as the publish directory. Run
+  node build.mjs after edits and commit the generated HTML along with the sources.

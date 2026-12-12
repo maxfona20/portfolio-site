@@ -5,9 +5,29 @@
  */
 window.PORTFOLIO_PROJECTS = [
   {
+    id: 'flask',
+    category: 'systems',
+    index: '01',
+    title: 'Dockerized Flask microservices',
+    shortTitle: 'Flask services',
+    context: 'CSE 380 · Michigan State',
+    summary: 'A containerized application with separate services for users, documents, full-text search, and logging.',
+    tags: ['Python', 'Flask', 'Docker', 'REST APIs', 'JWT'],
+    role: 'Student developer',
+    bullets: [
+      'Containerized Flask services and connected them through Docker networking.',
+      'Implemented JWT authentication and REST communication between services.',
+      'Exposed REST endpoints for user management, document handling, and full-text search.',
+      'Added a dedicated logging service to keep a record of application requests.'
+    ],
+    takeaway: 'A look at how service boundaries, authentication, and containers fit into one application.',
+    previewLabel: 'Interactive architecture study',
+    accent: 'blue'
+  },
+  {
     id: 'manoo',
     category: 'web',
-    index: '01',
+    index: '02',
     title: 'Manoo rental marketplace',
     shortTitle: 'Manoo',
     context: 'Technical internship · Team project',
@@ -23,26 +43,6 @@ window.PORTFOLIO_PROJECTS = [
     takeaway: 'Product work that brings interface design, application logic, and team feedback together.',
     previewLabel: 'Marketplace interface study',
     accent: 'mint'
-  },
-  {
-    id: 'flask',
-    category: 'systems',
-    index: '02',
-    title: 'Dockerized Flask microservices',
-    shortTitle: 'Flask services',
-    context: 'CSE 380 · Michigan State',
-    summary: 'A containerized application with separate services for users, documents, full-text search, and logging.',
-    tags: ['Python', 'Flask', 'Docker', 'REST APIs', 'JWT'],
-    role: 'Student developer',
-    bullets: [
-      'Built a microservices application using Flask, Docker, and REST APIs.',
-      'Implemented JWT authentication and communication between services.',
-      'Created services for user management, document handling, full-text search, and logging.',
-      'Applied security principles centered on confidentiality, integrity, and availability.'
-    ],
-    takeaway: 'A look at how service boundaries, authentication, and containers fit into one application.',
-    previewLabel: 'Interactive architecture study',
-    accent: 'blue'
   },
   {
     id: 'venmo',
@@ -83,5 +83,89 @@ window.PORTFOLIO_PROJECTS = [
     takeaway: 'A creative project that combines new tools with the consistency needed to build an audience.',
     previewLabel: 'Content production workflow',
     accent: 'amber'
+  },
+  {
+    "id": "fieldcast",
+    "category": "web",
+    "index": "05",
+    "title": "Fieldcast Weather Atlas",
+    "shortTitle": "Fieldcast",
+    "context": "Web development coursework",
+    "summary": "A responsive weather dashboard with city search, five-day forecasts, and country context.",
+    "tags": [
+      "JavaScript",
+      "REST APIs",
+      "Responsive design"
+    ],
+    "role": "Developer",
+    "bullets": [
+      "Combined Open-Meteo city search and forecasts with country data from the World Bank API.",
+      "Added keyboard-driven city search, labels to distinguish cities with the same name, and Celsius and Fahrenheit views."
+    ],
+    "takeaway": "A small interface for turning a city name into useful weather and location context.",
+    "previewLabel": "Weather dashboard",
+    "accent": "blue",
+    "repo": "https://github.com/maxfona20/field-cast-lab11.5",
+    "artLines": [
+      "CITY SEARCH",
+      "5-DAY FORECAST",
+      "COUNTRY CONTEXT"
+    ]
+  },
+  {
+    "id": "arm64",
+    "category": "systems",
+    "index": "06",
+    "title": "ARM64 image processing and puzzles",
+    "shortTitle": "ARM64 programs",
+    "context": "CSE 320 · Michigan State",
+    "summary": "Assembly routines behind image transformations and an interactive grid puzzle.",
+    "tags": [
+      "ARM64 assembly",
+      "C",
+      "Linux"
+    ],
+    "role": "Student developer",
+    "bullets": [
+      "Used ARM64 assembly and C interfaces for image allocation, pixel access, grayscale, and 8-by-8 pixelation.",
+      "Built programs on Linux and checked generated PNGs.",
+      "Tested an assembly-backed grid puzzle for board rendering, cell validation, and win detection."
+    ],
+    "takeaway": "Practice with memory layout and with calling assembly routines from C.",
+    "previewLabel": "Systems coursework",
+    "accent": "mint",
+    "artLines": [
+      "C INTERFACE",
+      "ARM64 ROUTINES",
+      "PIXELS & GRID STATE"
+    ]
+  },
+  {
+    "id": "learning",
+    "category": "web",
+    "index": "07",
+    "title": "Google Study learning dashboard",
+    "shortTitle": "Learning dashboard",
+    "context": "Web development coursework · Independent prototype",
+    "summary": "A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.",
+    "tags": [
+      "Bootstrap",
+      "JavaScript",
+      "Local storage"
+    ],
+    "role": "Developer",
+    "bullets": [
+      "Built six learning activities and added filters to make them easier to find.",
+      "Used browser local storage to retain saved sessions and completion progress between visits."
+    ],
+    "takeaway": "An independent classroom concept, not a Google product or affiliation.",
+    "previewLabel": "Learning dashboard concept",
+    "accent": "lilac",
+    "repo": "https://github.com/maxfona20/framework-challenge",
+    "artLines": [
+      "LEARNING ACTIVITIES",
+      "TOPIC FILTERS",
+      "SAVED PROGRESS"
+    ]
   }
 ];

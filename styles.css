@@ -31,3 +31,26 @@ html[data-motion=paused]{scroll-behavior:auto}html[data-motion=paused] *,html[da
 .preview-note{left:0;right:0;bottom:0;padding:11px 18px;background:var(--card-bg);border-top:1px solid #ffffff18;z-index:4;line-height:1.5}.sculpture-bottom{z-index:2}
 
 .bookmark{justify-content:center}.lab-section .section-marker{border:0;padding-top:0}
+
+/* A recruiter-first path through the existing portfolio. */
+.feature-case{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,54px);padding:clamp(22px,4vw,50px);margin:0 0 clamp(32px,5vw,64px);border:1px solid var(--line);border-radius:12px;background:var(--surface);scroll-margin-top:8px}
+.feature-case h3{margin:.18em 0 .45em;font-size:clamp(1.8rem,4vw,3.4rem);line-height:1.04;letter-spacing:-.055em}
+.feature-case p:not(.eyebrow),.request-map li span,.evidence-grid p{color:var(--muted);font-size:.92rem}
+.feature-actions{display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.request-map{margin:0;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.request-map figcaption{color:var(--text);font-size:.72rem;letter-spacing:.08em}
+.request-map ol{list-style:none;margin:12px 0;padding:0}
+.request-map li{display:grid;gap:2px;padding:9px 0;border-bottom:1px solid var(--line)}
+.request-map li strong{font-size:.87rem}
+.request-map p{margin:12px 0 0}
+.evidence-art{width:min(90%,340px);padding:18px 22px;border:1px solid currentColor;border-radius:10px;background:var(--bg);color:var(--text);text-align:left;box-shadow:0 16px 36px #0003}
+.evidence-art>span{font-size:.68rem;color:var(--muted)}
+.evidence-art ol{display:grid;gap:5px;list-style:none;margin:10px 0 0;padding:0;font-family:ui-monospace,monospace;font-size:clamp(.58rem,1.2vw,.8rem);font-weight:bold}
+.evidence-art li{padding:6px 8px;border:1px solid var(--line);border-radius:4px}
+.project-source{margin:8px 0 0;display:table}
+.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.evidence-grid>div{border:1px solid var(--line);border-radius:8px;padding:16px}
+.evidence-grid h4{margin:0;font-size:1rem}
+.evidence-grid p{margin:6px 0 0}
+@media(max-width:780px){.feature-case{grid-template-columns:1fr}.evidence-grid{grid-template-columns:1fr}}
+@media(max-width:650px){.hero .actions{gap:.65rem}.hero .actions .btn,.hero .actions .text-link{min-height:44px}.request-map{padding:14px}}
