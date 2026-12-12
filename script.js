@@ -13,7 +13,52 @@ function syncMotion(){const paused=manualPause||motionQuery.matches;root.dataset
 $('motion-toggle').addEventListener('click',()=>{manualPause=!manualPause;write('portfolio-motion',manualPause?'reduced':'full');syncMotion();});
 motionQuery.addEventListener('change',syncMotion);syncMotion();
 function syncTheme(){const light=root.dataset.theme==='light';$('theme-toggle').setAttribute('aria-pressed',String(light));$('theme-toggle').setAttribute('aria-label',light?'Use dark theme':'Use light theme');document.querySelector('meta[name="theme-color"]').content=light?'#f2f2e9':'#10120f';}
-$('theme-toggle').addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='light'?'dark':'light';write('portfolio-theme',root.dataset.theme);syncTheme();});syncTheme();
+const themeToggle=$('theme-toggle');
+let requestedTheme=root.dataset.theme,themeTransition=null;
+function applyTheme(){
+  root.dataset.theme=requestedTheme;
+  write('portfolio-theme',requestedTheme);
+  syncTheme();
+}
+function clearThemeReveal(){
+  root.classList.remove('theme-transition');
+  for(const prop of ['--theme-x','--theme-y','--theme-radius'])root.style.removeProperty(prop);
+}
+themeToggle.addEventListener('click',()=>{
+  requestedTheme=requestedTheme==='light'?'dark':'light';
+  if(themeTransition){
+    themeTransition.skipTransition();
+    applyTheme();
+    return;
+  }
+  if(typeof document.startViewTransition!=='function'||motionQuery.matches||root.dataset.motion==='paused'){
+    applyTheme();
+    return;
+  }
+  // Anchor the reveal to the button for pointer, keyboard and shortcut use.
+  const rect=themeToggle.getBoundingClientRect();
+  const x=rect.left+rect.width/2,y=rect.top+rect.height/2;
+  const radius=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+2;
+  root.style.setProperty('--theme-x',x+'px');
+  root.style.setProperty('--theme-y',y+'px');
+  root.style.setProperty('--theme-radius',radius+'px');
+  root.classList.add('theme-transition');
+  try{
+    const transition=document.startViewTransition(applyTheme);
+    themeTransition=transition;
+    transition.ready.catch(()=>{});
+    transition.finished.catch(applyTheme).finally(()=>{
+      themeTransition=null;
+      clearThemeReveal();
+    });
+  }catch{
+    clearThemeReveal();
+    applyTheme();
+  }
+});
+motionQuery.addEventListener('change',()=>{if(motionQuery.matches)themeTransition?.skipTransition();});
+$('motion-toggle').addEventListener('click',()=>{if(root.dataset.motion==='paused')themeTransition?.skipTransition();});
+syncTheme();
 document.addEventListener('visibilitychange',()=>root.classList.toggle('page-hidden',document.hidden));
 // Navigation preserves real URLs and works without JavaScript.
 const nav=$('primary-nav');
