@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "portfolio": "https://maxfona.me/",
+  "projects": [
+    {
+      "id": "flask",
+      "title": "Dockerized Flask microservices",
+      "category": "systems",
+      "context": "CSE 380 · Michigan State",
+      "summary": "A containerized application with separate services for users, documents, full-text search, and logging.",
+      "technologies": [
+        "Python",
+        "Flask",
+        "Docker",
+        "REST APIs",
+        "JWT"
+      ],
+      "case_study_url": "https://maxfona.me/case-studies/flask/",
+      "demo_url": "https://maxfona.me/#lab",
+      "demo_type": "browser_simulation"
+    },
+    {
+      "id": "manoo",
+      "title": "Manoo rental marketplace",
+      "category": "web",
+      "context": "Technical internship · Team project",
+      "summary": "A rental marketplace that connects neighbors through item listings, payments, and local pickup hubs.",
+      "technologies": [
+        "React",
+        "JavaScript",
+        "UI/UX",
+        "Gamification"
+      ],
+      "case_study_url": "https://maxfona.me/case-studies/manoo/"
+    },
+    {
+      "id": "venmo",
+      "title": "Mock Venmo app",
+      "category": "mobile",
+      "context": "Independent project · iOS prototype",
+      "summary": "A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.",
+      "technologies": [
+        "Swift",
+        "SwiftUI",
+        "State management",
+        "Accessibility"
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "AI media, from script to screen",
+      "category": "creative",
+      "context": "Independent project · Founder and manager",
+      "summary": "An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.",
+      "technologies": [
+        "Leonardo AI",
+        "Hedra",
+        "ElevenLabs",
+        "Kling AI",
+        "CapCut"
+      ]
+    },
+    {
+      "id": "fieldcast",
+      "title": "Fieldcast Weather Atlas",
+      "category": "web",
+      "context": "Web development coursework",
+      "summary": "A responsive weather dashboard with city search, five-day forecasts, and country context.",
+      "technologies": [
+        "JavaScript",
+        "REST APIs",
+        "Responsive design"
+      ],
+      "case_study_url": "https://maxfona.me/case-studies/fieldcast/",
+      "demo_url": "https://maxfona.me/#fieldcast-demo",
+      "demo_type": "live_weather",
+      "source_url": "https://github.com/maxfona20/field-cast-lab11.5"
+    },
+    {
+      "id": "arm64",
+      "title": "ARM64 image processing and puzzles",
+      "category": "systems",
+      "context": "CSE 320 · Michigan State",
+      "summary": "Assembly routines behind image transformations and an interactive grid puzzle.",
+      "technologies": [
+        "ARM64 assembly",
+        "C",
+        "Linux"
+      ],
+      "demo_url": "https://maxfona.me/#arm64-demo",
+      "demo_type": "browser_simulation"
+    },
+    {
+      "id": "learning",
+      "title": "Google Study learning dashboard",
+      "category": "web",
+      "context": "Web development coursework · Independent prototype",
+      "summary": "A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.",
+      "technologies": [
+        "Bootstrap",
+        "JavaScript",
+        "Local storage"
+      ],
+      "source_url": "https://github.com/maxfona20/framework-challenge"
+    }
+  ]
+}

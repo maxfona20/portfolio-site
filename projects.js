@@ -6,6 +6,8 @@
 window.PORTFOLIO_PROJECTS = [
   {
     id: 'flask',
+    casePath: 'case-studies/flask/',
+    demoHref: '#lab',
     category: 'systems',
     index: '01',
     title: 'Dockerized Flask microservices',
@@ -26,6 +28,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: 'manoo',
+    casePath: 'case-studies/manoo/',
     category: 'web',
     index: '02',
     title: 'Manoo rental marketplace',
@@ -86,6 +89,8 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "fieldcast",
+    "casePath": "case-studies/fieldcast/",
+    "demoHref": "#fieldcast-demo",
     "category": "web",
     "index": "05",
     "title": "Fieldcast Weather Atlas",
@@ -114,6 +119,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     "id": "arm64",
+    "demoHref": "#arm64-demo",
     "category": "systems",
     "index": "06",
     "title": "ARM64 image processing and puzzles",

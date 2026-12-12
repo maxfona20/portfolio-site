@@ -1,0 +1,43 @@
+<section class="section wrap fieldcast" id="fieldcast-demo" aria-labelledby="fieldcast-heading">
+  <div class="section-marker mono"><span>LIVE API DEMO</span><span>FIELDCAST WEATHER ATLAS</span></div>
+  <div class="section-head">
+    <h2 id="fieldcast-heading">Weather, <em>in context.</em></h2>
+    <p>Search a city and choose the right match to see its local five-day forecast. This is a live preview of Fieldcast’s city search and weather flow.</p>
+  </div>
+  <div class="fieldcast-board">
+    <form class="fieldcast-form">
+      <fieldset disabled>
+        <legend class="sr-only">City search</legend>
+        <label for="fieldcast-city">City name</label>
+        <div class="fieldcast-search">
+          <input id="fieldcast-city" name="city" type="search" placeholder="e.g. Chicago or Paris, France" minlength="2" maxlength="70" autocomplete="off" enterkeyhint="search" required>
+          <button type="submit" class="btn primary">Find a city <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="fieldcast-quick" aria-label="Example cities">
+          <span class="mono" aria-hidden="true">QUICK SEARCH</span>
+          <button type="button" data-city="Chicago, Illinois">Chicago</button>
+          <button type="button" data-city="East Lansing, Michigan">East Lansing</button>
+          <button type="button" data-city="Bucharest, Romania">Bucharest</button>
+        </div>
+      </fieldset>
+    </form>
+    <p class="fieldcast-status" role="status">Search for a city to request live weather. Your search is sent to Open-Meteo; your device location isn’t requested.</p>
+    <div class="fieldcast-choices" hidden>
+      <h3 class="fieldcast-small-heading" tabindex="-1">Choose a location</h3>
+      <ul class="fieldcast-results"></ul>
+    </div>
+    <div class="fieldcast-forecast" hidden>
+      <div class="fieldcast-bar">
+        <div><span class="eyebrow">FIVE-DAY FORECAST</span><h3 class="fieldcast-place" tabindex="-1"></h3></div>
+        <div class="fieldcast-units" role="group" aria-label="Temperature units">
+          <button type="button" data-unit="f" aria-pressed="true">°F</button>
+          <button type="button" data-unit="c" aria-pressed="false">°C</button>
+        </div>
+      </div>
+      <p class="fieldcast-meta"></p>
+      <ol class="fieldcast-days"></ol>
+    </div>
+    <noscript><p class="fieldcast-meta">Enable JavaScript to search cities and request a live forecast.</p></noscript>
+    <p class="fieldcast-credit">Weather and geocoding by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Location data from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>. Weather data under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+  </div>
+</section>

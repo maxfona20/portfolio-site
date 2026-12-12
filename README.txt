@@ -45,7 +45,7 @@ progress. The project artwork is original concept artwork, not screenshots of
 the original products. The request playground and wallet run entirely in the
 browser; all responses, recipients, and wallet funds are fictional. They are
 not live backend services or real payment integrations. The wallet resets on
-reopening. Projects with public source link directly to their own repositories. There is no analytics, tracking, or external asset request.
+reopening. Projects with public source link directly to their own repositories. There is no portfolio analytics. The live Fieldcast preview requests weather only after a visitor searches or selects an example city.
 
 STORAGE AND ACCESSIBILITY
 Saved projects and notebook entries stay in the current browser and origin.
@@ -65,3 +65,9 @@ RECRUITER UPDATE
   projects with public, project-specific repositories.
 - On Netlify, use the repository root as the publish directory. Run
   node build.mjs after edits and commit the generated HTML along with the sources.
+
+CASE STUDIES AND PROJECT DATA
+The build generates the Flask, Manoo, and Fieldcast pages under case-studies/.
+/api/projects.json is a versioned, read-only JSON export of seven public projects.
+The ARM64 comparison visualizes the coursework transforms in the browser.
+Fieldcast uses Open-Meteo for live city search and five-day weather.

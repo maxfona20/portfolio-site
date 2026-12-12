@@ -1,0 +1,33 @@
+<section class="section wrap arm-demo" id="arm64-demo" aria-labelledby="arm-demo-title">
+  <div class="section-marker mono"><span>IMAGE PROCESSING LAB</span><span>CSE 320 / ARM64</span></div>
+  <div class="arm-demo__intro">
+    <div>
+      <p class="eyebrow">SYSTEMS / INTERACTIVE STUDY</p>
+      <h2 id="arm-demo-title">Pixels, up close.</h2>
+    </div>
+    <p>See what changes when you turn a color image grayscale or treat 64 pixels as one block. This browser demo illustrates the image transforms from my CSE 320 project; it does not run the original assembly code.</p>
+  </div>
+  <div class="arm-demo__panel" data-arm-panel hidden>
+    <fieldset class="arm-demo__modes">
+      <legend>Image effect</legend>
+      <label><input type="radio" name="arm-effect" value="pixelated" checked><span>8 × 8 pixelation</span></label>
+      <label><input type="radio" name="arm-effect" value="grayscale"><span>Grayscale</span></label>
+    </fieldset>
+    <figure class="arm-demo__figure">
+      <div class="arm-demo__frame">
+        <canvas width="480" height="280" role="img" aria-label="Sample illustration of an orange train at blue hour, split between the original and processed image"></canvas>
+        <span class="arm-demo__badge arm-demo__badge--left" aria-hidden="true">ORIGINAL</span>
+        <span class="arm-demo__badge arm-demo__badge--right" data-arm-badge aria-hidden="true">8 × 8 PIXELATION</span>
+      </div>
+      <figcaption>Original sample artwork, drawn in the browser.</figcaption>
+    </figure>
+    <div class="arm-demo__compare">
+      <label for="arm-demo-split">Compare original and processed</label>
+      <output for="arm-demo-split" data-arm-output aria-hidden="true">50% original</output>
+      <input id="arm-demo-split" type="range" min="0" max="100" step="1" value="50" aria-describedby="arm-demo-hint" aria-valuetext="50% original, 50% processed">
+      <span id="arm-demo-hint">Drag the slider or use arrow keys. Left shows more of the effect; right shows more of the original.</span>
+    </div>
+    <p class="arm-demo__explanation" aria-live="polite" data-arm-explanation>Pixelation averages the colors in each 8 × 8 tile and paints the whole tile with that one color.</p>
+  </div>
+  <p class="arm-demo__fallback" data-arm-fallback>Grayscale replaces each pixel’s color with a brightness value. Pixelation groups neighboring pixels into larger tiles. The interactive comparison requires JavaScript and Canvas.</p>
+</section>
