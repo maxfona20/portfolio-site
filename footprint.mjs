@@ -1,0 +1,51 @@
+import fs from 'node:fs';
+import path from 'node:path';
+
+const formatKiB = bytes => (bytes / 1024).toFixed(1);
+const groups = [
+  {key:'html', label:'Page HTML'},
+  {key:'css', label:'Stylesheets'},
+  {key:'js', label:'JavaScript'},
+  {key:'icon', label:'Tab icon'},
+];
+
+function initialAssets(template, dir) {
+  const read = (key, names) => [...new Set(names)].map(name => {
+    if (!/^[a-zA-Z0-9_.-]+$/.test(name)) throw Error('Unexpected footprint asset: '+name);
+    return { key, name, bytes:fs.statSync(path.join(dir, name)).size };
+  });
+  return [
+    ...read('css', [...template.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m=>m[1])),
+    ...read('js', [...template.matchAll(/<script src="([^"]+)"><\/script>/g)].map(m=>m[1])),
+    ...read('icon', [...template.matchAll(/<link rel="icon"[^>]* href="([^"]+)">/g)].map(m=>m[1])),
+  ];
+}
+
+export function renderFootprint(template, dir) {
+  const prepared = initialAssets(template, dir);
+  const marker = '{{FOOTPRINT_PAYLOAD}}';
+  if(template.split(marker).length!==2)throw Error('Footprint marker is missing or duplicated');
+  let html=template;
+  // The report is part of the markup being measured. Re-render until the byte count settles.
+  for(let i=0;i<12;i++){
+    const assets=[{key:'html',name:'index.html',bytes:Buffer.byteLength(html)},...prepared];
+    const total=assets.reduce((sum,a)=>sum+a.bytes,0);
+    const rows=groups.map(group=>{
+      const files=assets.filter(asset=>asset.key===group.key);
+      return {...group,count:files.length,bytes:files.reduce((sum,a)=>sum+a.bytes,0)};
+    }).filter(group=>group.count);
+    const biggest=assets.reduce((largest,a)=>a.bytes>largest.bytes?a:largest);
+    const next=template.replace(marker,`<section class="footprint-panel footprint-payload" aria-labelledby="footprint-title">
+        <p class="eyebrow">01 / WHAT SHIPS</p>
+        <h3 id="footprint-title">The homepage, weighed.</h3>
+        <p class="footprint-weight"><strong data-footprint-bytes="${total}">${formatKiB(total)}</strong><span>KiB raw <i aria-hidden="true">/</i> ${assets.length} files</span></p>
+        <div class="footprint-bar" aria-hidden="true">${rows.map(r=>`<span class="footprint-${r.key}" style="--footprint-weight:${r.bytes}"></span>`).join('')}</div>
+        <dl class="footprint-legend">${rows.map(r=>`<div data-kind="${r.key}" data-bytes="${r.bytes}"><dt><i class="footprint-swatch footprint-${r.key}" aria-hidden="true"></i>${r.label}<small>${r.count} ${r.count===1?'file':'files'}</small></dt><dd>${formatKiB(r.bytes)} KiB</dd></div>`).join('')}</dl>
+        <p class="footprint-detail">Largest single file: <code>${biggest.name}</code>, at ${formatKiB(biggest.bytes)} KiB.</p>
+        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé download, project pages, and weather responses aren’t included.</p>
+      </section>`);
+    if(next===html)return html;
+    html=next;
+  }
+  throw Error('Footprint size did not settle');
+}

@@ -105,3 +105,63 @@ html[data-motion=paused]{scroll-behavior:auto}html[data-motion=paused] *,html[da
   .case-page-visual{min-height:190px;padding:12px}
 }
 @media(max-width:370px){.case-top{gap:8px}.case-top .text-link{white-space:nowrap;font-size:.63rem}}
+
+/* The footprint is a raw asset breakdown, not a simulated speed score. */
+#under-the-hood[open] .footprint-indicator::after{content:"−"}
+.footprint-indicator::after{content:"+"}
+#under-the-hood .footprint-body{gap:16px}
+.footprint-panel{padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:12px;background:var(--surface);min-width:0}
+.footprint-panel>.eyebrow,.footprint-runtime-copy>.eyebrow{margin:0 0 8px;color:var(--accent)}
+.footprint-panel h3{margin:0 0 12px;font-size:clamp(1.2rem,2.5vw,1.65rem);line-height:1.15;letter-spacing:-.03em}
+.footprint-panel .footprint-weight{display:flex;align-items:baseline;gap:9px 13px;flex-wrap:wrap;margin:12px 0;color:var(--text)}
+.footprint-weight strong{font-size:clamp(2.15rem,5vw,3.8rem);letter-spacing:-.07em;line-height:1;font-variant-numeric:tabular-nums}
+.footprint-weight span{font-size:.83rem;color:var(--muted)}
+.footprint-weight i{font-style:normal;padding:0 2px}
+.footprint-bar{display:flex;gap:2px;height:12px;margin-block:16px 14px;border-radius:99px;overflow:hidden;background:var(--line)}
+.footprint-bar span{flex:var(--footprint-weight) 1 0}
+.footprint-html{background:var(--accent)}
+.footprint-css{background:var(--blue)}
+.footprint-js{background:var(--lilac)}
+.footprint-icon{background:var(--amber)}
+.footprint-legend{margin:0}
+.footprint-legend div{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line)}
+.footprint-legend dt,.footprint-legend dd{margin:0;font-size:.82rem}
+.footprint-legend dd{white-space:nowrap;font-variant-numeric:tabular-nums}
+.footprint-swatch{display:inline-block;width:9px;height:9px;margin-inline-end:7px;border-radius:2px}
+.footprint-legend small{display:inline-block;color:var(--muted);margin-inline-start:.5em}
+.footprint-panel .footprint-detail{margin:10px 0 0;font-size:.72rem;max-width:65ch}
+.footprint-detail code{color:var(--text);overflow-wrap:anywhere}
+.footprint-trail{margin:12px 0 16px;padding-inline-start:1.4rem}
+.footprint-trail li+li{margin-top:12px}
+.footprint-trail li::marker{color:var(--accent)}
+.footprint-trail p{margin:2px 0 0}
+.footprint-runtime{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.footprint-runtime-copy p:not(.eyebrow){margin:6px 0 12px}
+.footprint-runtime .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.footprint-runtime .metrics dt{font-size:.7rem}
+.footprint-runtime .metrics dd{font-size:clamp(.84rem,2vw,1.14rem);overflow-wrap:anywhere}
+@media(max-width:700px){.footprint-runtime{grid-template-columns:1fr}}
+@media(max-width:350px){.footprint-runtime .metrics{grid-template-columns:1fr 1fr}}
+
+/* One playground container; only the selected demo panel is visible with JS. */
+.playground-card{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.enhanced .playground-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;padding:10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.playground-tabs button{min-width:0;min-height:44px;padding:8px;border:1px solid transparent;border-radius:8px;text-align:center;overflow-wrap:anywhere;font:inherit;font-size:clamp(.73rem,1.35vw,.92rem);font-weight:700;color:var(--muted)}
+.playground-tabs button:hover{color:var(--text);background:var(--surface)}
+.playground-tabs button[aria-selected="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.playground-tabs button:focus-visible{outline-offset:-3px}
+.playground-content{padding:clamp(14px,3vw,32px)}
+.playground-content>[data-demo-panel]{min-width:0}
+.playground-content>[data-demo-panel][hidden]{display:none!important}
+.playground-content>[data-demo-panel]+[data-demo-panel]:not([role="tabpanel"]){margin-top:32px}
+.playground-content [data-demo-panel]>.section,
+.playground-content [data-demo-panel]>.experiments-api,
+.playground-content [data-demo-panel]>.notebook{width:100%;margin:0;padding:0;border:0;border-radius:0;background:none}
+.playground-content [data-demo-panel] .notebook-body{padding:0}
+.playground-content [data-demo-panel] .section-marker{display:none}
+.playground-content [data-demo-panel] h2{font-size:clamp(1.7rem,4.3vw,3rem);line-height:1.05;margin:8px 0 12px;letter-spacing:-.045em}
+.playground-content .playground-description{color:var(--muted)}
+.playground-content .wallet-demo{margin-top:14px}
+@media(max-width:800px){.enhanced .playground-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:370px){.enhanced .playground-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.playground{display:none!important}}

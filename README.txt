@@ -44,8 +44,7 @@ Resume details remain the source of truth. Certifications are listed as in
 progress. The project artwork is original concept artwork, not screenshots of
 the original products. The request playground and wallet run entirely in the
 browser; all responses, recipients, and wallet funds are fictional. They are
-not live backend services or real payment integrations. The wallet resets on
-reopening. Projects with public source link directly to their own repositories. There is no portfolio analytics. The live Fieldcast preview requests weather only after a visitor searches or selects an example city.
+not live backend services or real payment integrations. The wallet resets when the page is reloaded or the visitor resets the demo. Projects with public source link directly to their own repositories. There is no portfolio analytics. The live Fieldcast preview requests weather only after a visitor searches or selects an example city.
 
 STORAGE AND ACCESSIBILITY
 Saved projects and notebook entries stay in the current browser and origin.
@@ -71,3 +70,9 @@ The build generates the Flask, Manoo, and Fieldcast pages under case-studies/.
 /api/projects.json is a versioned, read-only JSON export of seven public projects.
 The ARM64 comparison visualizes the coursework transforms in the browser.
 Fieldcast uses Open-Meteo for live city search and five-day weather.
+
+SITE FOOTPRINT
+The Under the Hood panel measures the hosted homepage HTML and its linked
+stylesheets, scripts, and favicon as raw build bytes. It excludes optional
+downloads, other pages, weather responses, compression, and browser caching.
+Run node build.mjs after changes to refresh the sizes.

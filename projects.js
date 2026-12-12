@@ -49,6 +49,7 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: 'venmo',
+    demoHref: '#wallet-demo',
     category: 'mobile',
     index: '03',
     title: 'Mock Venmo app',

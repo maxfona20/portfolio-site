@@ -44,7 +44,9 @@
         "SwiftUI",
         "State management",
         "Accessibility"
-      ]
+      ],
+      "demo_url": "https://maxfona.me/#wallet-demo",
+      "demo_type": "browser_simulation"
     },
     {
       "id": "ai",

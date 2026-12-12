@@ -79,7 +79,7 @@
     const activity = make('ol', 'wallet-history-list');
     activity.setAttribute('aria-labelledby', historyHeading.id);
     const empty = make('p', 'wallet-empty', 'Your demo payments will appear here.');
-    const footnote = make('small', 'wallet-note', 'Up to 10 sample transactions. This demo resets when you close or reopen the project.');
+    const footnote = make('small', 'wallet-note', 'Up to 10 sample transactions. The sample resets when you reload the page or choose Reset sample.');
     history.append(historyHeading, empty, activity, footnote);
     form.append(people, amountGroup, actions, status);
     wallet.append(top, form, history);
