@@ -102,8 +102,8 @@ function bindPlaygroundTabs(tabSelector,panelSelector,readTab,readPanel,onSelect
   });
   return select;
 }
-let activePlayground='exploration';
-const selectPlayground=bindPlaygroundTabs('[data-playground-view-tab]','[data-playground-view]',tab=>tab.dataset.playgroundViewTab,panel=>panel.dataset.playgroundView,id=>{activePlayground=id;});
+let activePlayground='exploration',scrollFrame=0;
+const selectPlayground=bindPlaygroundTabs('[data-playground-view-tab]','[data-playground-view]',tab=>tab.dataset.playgroundViewTab,panel=>panel.dataset.playgroundView,id=>{activePlayground=id;scheduleScroll();});
 const selectDemo=bindPlaygroundTabs('[data-demo-tab]','[data-demo-panel]',tab=>tab.dataset.demoTab,panel=>panel.dataset.demoPanel,()=>selectPlayground('technical'));
 selectDemo('arm64-demo');
 selectPlayground('exploration');
@@ -130,11 +130,41 @@ function go(id,record=true){
 function route(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const aliases={'/projects':'notebook',projects:'work','/':'home',path:'skills'};go(aliases[id]||id,false);}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const id=a.getAttribute('href').slice(1);if(!$(id))return;e.preventDefault();go(id);});
 window.addEventListener('hashchange',route);route();
-let scrollFrame=0;
-const sectionIds=['experiments','about','contact'];
-function updateScroll(){scrollFrame=0;const max=document.documentElement.scrollHeight-innerHeight;const percent=max>0?Math.min(1,Math.max(0,scrollY/max)):0;$('scroll-progress').style.transform=`scaleX(${percent})`;let active='';sectionIds.forEach(id=>{if($(id).getBoundingClientRect().top<180)active=id;});if(active==='experiments')active=activePlayground==='exploration'?'work':'technical';if(percent>.995&&scrollY>0)active='contact';nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+const stickyHeader=document.querySelector('.top');
+const scrollSections=['experiments','about','contact'];
+const navLinks=[...nav.querySelectorAll('a[href^="#"]')];
+function updateScroll(){
+  scrollFrame=0;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  const percent=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+  $('scroll-progress').style.transform=`scaleX(${percent})`;
+  // Follow what is under the real sticky header, not the last URL fragment.
+  const line=Math.min(innerHeight-1,Math.max(0,stickyHeader.getBoundingClientRect().bottom)+44);
+  let section='';
+  for(const id of scrollSections){
+    if($(id).getBoundingClientRect().top<=line)section=id;
+    else break;
+  }
+  if(!section){
+    const playground=$('experiments').getBoundingClientRect();
+    const entering=Math.min(innerHeight-1,line+Math.min(140,innerHeight*.17));
+    if(playground.top<=entering&&playground.bottom>line)section='experiments';
+  }
+  const active=section==='experiments'?($('technical').hidden?'work':'technical'):section;
+  for(const link of navLinks){
+    if(link.hash==='#'+active)link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+}
 function scheduleScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);}
-window.addEventListener('scroll',scheduleScroll,{passive:true});window.addEventListener('resize',scheduleScroll,{passive:true});if('ResizeObserver'in window)new ResizeObserver(scheduleScroll).observe(document.body);scheduleScroll();
+window.addEventListener('scroll',scheduleScroll,{passive:true});
+window.addEventListener('resize',scheduleScroll,{passive:true});
+window.visualViewport?.addEventListener('resize',scheduleScroll,{passive:true});
+if('ResizeObserver'in window){
+  const resize=new ResizeObserver(scheduleScroll);
+  for(const area of [document.body,stickyHeader,$('experiments')])resize.observe(area);
+}
+scheduleScroll();
 // Persist only validated IDs. Broken or blocked storage never prevents browsing.
 const SAVED_KEY='mf-saved-projects-v2';let saved=new Set(),storageWritable=true;
 try{const raw=localStorage.getItem(SAVED_KEY);if(raw){const items=JSON.parse(raw);if(!Array.isArray(items))throw Error();saved=new Set(items.filter(id=>projects.some(p=>p.id===id)));}}catch{storageWritable=false;}
