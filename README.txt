@@ -82,3 +82,8 @@ Exploration contains the complete project catalog and case-study links.
 Technical groups the interactive ARM64, C++, algorithms, and SQLite labs
 with the existing Flask, weather, wallet, notebook, and API demos. Deep links
 open the right tab. SQLite uses a local, on-demand browser engine and fictional data.
+
+PAGESPEED INSIGHTS
+Under the Hood also shows the dated Google Lighthouse scores for the hosted
+homepage. Update pagespeed.html with a new measured report and its two profile
+links, then run node build.mjs. The scorecard never contacts Google on page load.
