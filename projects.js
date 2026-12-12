@@ -174,5 +174,36 @@ window.PORTFOLIO_PROJECTS = [
       "TOPIC FILTERS",
       "SAVED PROGRESS"
     ]
+  },
+  {
+    "id": "portfolio",
+    "category": "web",
+    "index": "08",
+    "title": "Maxfona.me portfolio",
+    "shortTitle": "Personal portfolio",
+    "context": "Independent project · Public website",
+    "summary": "A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Canvas",
+      "Netlify"
+    ],
+    "role": "Designer and developer",
+    "bullets": [
+      "Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.",
+      "Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.",
+      "Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API."
+    ],
+    "takeaway": "A portfolio that shows the interaction and systems work instead of only listing it.",
+    "previewLabel": "Project and systems portfolio",
+    "accent": "mint",
+    "repo": "https://github.com/maxfona20/portfolio-site",
+    "artLines": [
+      "EXPLORATION / PROJECTS",
+      "TECHNICAL / LIVE DEMOS",
+      "PUBLIC JSON CATALOG"
+    ]
   }
 ];

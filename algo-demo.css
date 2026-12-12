@@ -1,0 +1,34 @@
+.algo-lab-intro>p:not(.eyebrow),.algo-lab .algo-fallback{color:var(--muted);margin:.5em 0 1.1em;max-width:65ch}
+.algo-lab .algo-board[hidden],.algo-lab [hidden]{display:none!important}
+.algo-lab .algo-board{padding:clamp(10px,2vw,20px);border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.algo-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.45fr) minmax(0,.45fr);gap:8px;margin-bottom:12px}
+.algo-settings label{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:.82rem}
+.algo-settings select{width:100%;min-width:0;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
+.algo-progress{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.algo-steps{display:flex;flex-wrap:wrap;gap:6px}
+.algo-steps .btn{min-height:44px;padding:6px 10px}
+.algo-steps .btn:disabled{opacity:.48;cursor:not-allowed}
+.algo-progress p{margin:0;color:var(--muted);font-size:.72rem}
+.algo-readout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px}
+.algo-graph,.algo-trace{min-width:0;margin:0;padding:clamp(9px,2vw,15px);border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.algo-graph svg{display:block;width:100%;height:auto}
+.algo-graph figcaption,.algo-graph details,.algo-complexity{font-size:.78rem;color:var(--muted);line-height:1.5}
+.algo-graph figcaption{margin-top:8px}.algo-graph details{margin-top:6px}.algo-graph details p{margin:5px 0}
+.algo-edge{stroke:var(--muted);stroke-width:2.25}.algo-edge.is-path{stroke:var(--accent);stroke-width:4}
+.algo-edge-label,.algo-node-label{text-anchor:middle;dominant-baseline:middle;font:700 14px system-ui,sans-serif}
+.algo-edge-label{fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:5;stroke-linejoin:round}
+.algo-vertex{fill:var(--surface2);stroke:var(--muted);stroke-width:2}
+.algo-vertex.is-found{stroke:var(--blue)}.algo-vertex.is-settled{stroke:var(--lilac)}
+.algo-vertex.is-current,.algo-vertex.is-path{fill:var(--accent);stroke:var(--accent)}
+.algo-node-label{fill:var(--text)}.algo-vertex.is-current+.algo-node-label,.algo-vertex.is-path+.algo-node-label{fill:var(--ink)}
+.algo-status{margin:0 0 10px;overflow-wrap:anywhere}
+.algo-queue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:0 0 12px}
+.algo-queue>div{border-block-start:1px solid var(--line);padding-top:5px}
+.algo-queue dt{color:var(--muted);font-size:.72rem}.algo-queue dd{margin:1px 0 0;font-size:.82rem;overflow-wrap:anywhere}
+.algo-table{width:100%;text-align:left;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+.algo-table caption{text-align:left;color:var(--muted);font-size:.72rem}
+.algo-table th,.algo-table td{padding:3px;border-bottom:1px solid var(--line)}
+.algo-table tr.is-current th{color:var(--accent)}
+.algo-complexity{margin:12px 0 0}
+@media(max-width:800px){.algo-readout{grid-template-columns:1fr}}
+@media(max-width:520px){.algo-settings{grid-template-columns:1fr 1fr}.algo-settings label:first-child{grid-column:1/-1}}

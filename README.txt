@@ -67,7 +67,7 @@ RECRUITER UPDATE
 
 CASE STUDIES AND PROJECT DATA
 The build generates the Flask, Manoo, and Fieldcast pages under case-studies/.
-/api/projects.json is a versioned, read-only JSON export of seven public projects.
+/api/projects.json is a versioned, read-only JSON export of the public project catalog.
 The ARM64 comparison visualizes the coursework transforms in the browser.
 Fieldcast uses Open-Meteo for live city search and five-day weather.
 
@@ -76,3 +76,9 @@ The Under the Hood panel measures the hosted homepage HTML and its linked
 stylesheets, scripts, and favicon as raw build bytes. It excludes optional
 downloads, other pages, weather responses, compression, and browser caching.
 Run node build.mjs after changes to refresh the sizes.
+
+PLAYGROUND VIEWS
+Exploration contains the complete project catalog and case-study links.
+Technical groups the interactive ARM64, C++, algorithms, and SQLite labs
+with the existing Flask, weather, wallet, notebook, and API demos. Deep links
+open the right tab. SQLite uses a local, on-demand browser engine and fictional data.

@@ -1,0 +1,47 @@
+<section class="section wrap algo-lab" id="algorithms-demo" aria-labelledby="algo-demo-heading">
+  <div class="section-marker mono"><span>GRAPH ALGORITHMS</span><span>CSE 331 / DATA STRUCTURES</span></div>
+  <header class="algo-lab-intro">
+    <p class="eyebrow">BFS / DIJKSTRA</p>
+    <h2 id="algo-demo-heading">Same graph. Different routes.</h2>
+    <p>Is the best route the one with the fewest edges or the smallest total weight? Step through both algorithms to find out.</p>
+  </header>
+  <p class="algo-fallback" data-algo-fallback>Breadth-first search uses a queue to minimize edge count. Dijkstra’s algorithm uses a priority queue to minimize total weight when every edge weight is nonnegative. Enable JavaScript to step through them.</p>
+  <div class="algo-board" data-algo-board hidden>
+    <form class="algo-settings" aria-label="Trace settings">
+      <label for="algo-mode">Algorithm<select id="algo-mode">
+        <option value="bfs">Breadth-first search</option><option value="dijkstra">Dijkstra’s algorithm</option>
+      </select></label>
+      <label for="algo-start">Start<select id="algo-start" aria-label="Start vertex"></select></label>
+      <label for="algo-goal">Goal<select id="algo-goal" aria-label="Goal vertex"></select></label>
+    </form>
+    <div class="algo-progress">
+      <div class="algo-steps">
+        <button class="btn" type="button" data-algo-step="-1">Back</button>
+        <button class="btn primary" type="button" data-algo-step="1">Next step</button>
+        <button class="btn" type="button" data-algo-end>Finish</button>
+        <button class="btn" type="button" data-algo-reset>Reset</button>
+      </div>
+      <p class="mono" data-algo-counter>Step 0</p>
+    </div>
+    <div class="algo-readout">
+      <figure class="algo-graph">
+        <svg viewBox="0 0 390 232" role="img" aria-label="Six vertices labeled A through F joined by weighted edges. The full list of edges follows."></svg>
+        <figcaption>Undirected network · each edge label is its cost.</figcaption>
+        <details><summary>List graph edges</summary><p data-algo-edges></p></details>
+      </figure>
+      <div class="algo-trace">
+        <p class="algo-status" role="status" data-algo-status></p>
+        <dl class="algo-queue">
+          <div><dt data-algo-frontier-name>Queue</dt><dd data-algo-frontier>—</dd></div>
+          <div><dt data-algo-visited-name>Processed</dt><dd data-algo-visited>—</dd></div>
+        </dl>
+        <table class="algo-table">
+          <caption>Best values found so far</caption>
+          <thead><tr><th scope="col">Vertex</th><th scope="col" data-algo-distance>Hops</th><th scope="col">Previous</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="algo-complexity" data-algo-complexity></p>
+  </div>
+</section>

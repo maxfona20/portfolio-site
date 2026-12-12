@@ -104,6 +104,21 @@
         "Local storage"
       ],
       "source_url": "https://github.com/maxfona20/framework-challenge"
+    },
+    {
+      "id": "portfolio",
+      "title": "Maxfona.me portfolio",
+      "category": "web",
+      "context": "Independent project · Public website",
+      "summary": "A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.",
+      "technologies": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Canvas",
+        "Netlify"
+      ],
+      "source_url": "https://github.com/maxfona20/portfolio-site"
     }
   ]
 }

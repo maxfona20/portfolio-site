@@ -194,6 +194,28 @@ html[data-motion=paused]{scroll-behavior:auto}html[data-motion=paused] *,html[da
 @media(max-width:370px){.enhanced .playground-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.playground{display:none!important}}
 
+/* Playground top-level views: portfolio work and hands-on technical subjects. */
+.enhanced .playground-view-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.playground-view-tabs button{display:grid;gap:1px;min-height:58px;align-content:center;padding:8px 12px;text-align:left;border-radius:8px;border:1px solid var(--line);color:var(--text)}
+.playground-view-tabs button>span{font-size:clamp(1rem,2vw,1.22rem);font-weight:700;letter-spacing:-.02em}
+.playground-view-tabs button>small{font-size:clamp(.67rem,1.5vw,.82rem);opacity:.85}
+.playground-view-tabs button:hover{border-color:var(--accent)}
+.playground-view-tabs button[aria-selected="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+#experiments .playground-view[hidden]{display:none!important}
+.exploration-view{padding:clamp(14px,3vw,34px)}
+.exploration-intro{margin:0 0 24px}
+.exploration-intro h2{font-size:clamp(1.9rem,4.5vw,3.9rem);margin:0;line-height:1.05}
+.exploration-intro .eyebrow{margin:0 0 6px}
+.exploration-work .feature-case{background:var(--bg);margin-bottom:32px}
+.exploration-work .work-foot{margin-bottom:0}
+.technical-intro{padding:clamp(14px,3vw,28px);border-bottom:1px solid var(--line)}
+.technical-intro .eyebrow{margin:0}.technical-intro h3{margin:3px 0;font-size:clamp(1.35rem,3vw,2rem)}.technical-intro p:not(.eyebrow){color:var(--muted);margin:4px 0;max-width:72ch;font-size:.91rem}
+#demo-pane-arm64-demo>#arm64-demo{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.enhanced #playground-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:810px){.enhanced #playground-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:370px){.enhanced #playground-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#demo-pane-sql-demo .sql-demo-results th{white-space:nowrap}
+
 </style>
 <style>
 .arm-demo { scroll-margin-top: 5rem; }
@@ -265,12 +287,128 @@ html[data-motion=paused]{scroll-behavior:auto}html[data-motion=paused] *,html[da
 @media(max-width:420px){.fieldcast-search{flex-direction:column}.fieldcast-search button{align-self:flex-start}}
 
 </style>
+<style>
+.arm-trace { --trace-gap:clamp(.8rem,2vw,1.5rem); max-width:920px; margin:2.5rem auto 0; scroll-margin-top:6rem; color:var(--text); }
+.arm-trace [hidden] { display:none !important; }
+.arm-trace__header h2 { font-size:clamp(1.6rem,4.2vw,3rem); letter-spacing:-.04em; line-height:1.08; margin:.2em 0; }
+.arm-trace__header > p:last-child,.arm-trace__note { color:var(--muted); max-width:75ch; font-size:.9rem; }
+.arm-trace__panel { padding:var(--trace-gap); border:1px solid var(--line); border-radius:9px; background:var(--surface); }
+.arm-trace__body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); gap:var(--trace-gap); }
+.arm-trace__body h3,.arm-trace__table caption { text-align:left; font-size:.89rem; font-weight:700; margin:0 0 .28rem; }
+.arm-trace__instructions { margin:0; padding-inline-start:1.75em; font-size:.85rem; }
+.arm-trace__instructions li { border-inline-start:2px solid transparent; padding:.52em .45em; color:var(--muted); overflow-wrap:anywhere; }
+.arm-trace__instructions li[aria-current="step"] { color:var(--text); background:var(--bg); border-inline-start-color:var(--accent); font-weight:bold; }
+.arm-trace__table { width:100%; font-size:.8rem; text-align:left; border-collapse:collapse; }
+.arm-trace__table + .arm-trace__table { margin-top:.8rem; }
+.arm-trace__table th,.arm-trace__table td { padding:.3em .33em; border-bottom:1px solid var(--line); }
+.arm-trace__table td:nth-child(2) { font-family:ui-monospace,monospace; }
+.arm-trace__table tr.is-changed { background:var(--bg); font-weight:bold; }
+.arm-trace__table tr.is-changed th { border-inline-start:2px solid var(--accent); }
+.arm-trace__status { border-top:1px solid var(--line); margin-top:1rem; padding-top:.7rem; font-size:.88rem; }
+.arm-trace__status p { margin:0 0 .65rem; color:var(--text); }
+.arm-trace__status strong { color:var(--accent); }
+.arm-trace__buttons { display:flex; flex-wrap:wrap; gap:.35rem .6rem; align-items:center; }
+.arm-trace__buttons button { min-height:44px; }
+.arm-trace__buttons [aria-disabled="true"] { opacity:.53; cursor:not-allowed; }
+@media(max-width:670px) { .arm-trace__body { grid-template-columns:1fr; } }
+
+</style><style>
+.cpp-demo [hidden]{display:none!important}
+.cpp-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-bottom:12px;align-items:end}
+.cpp-controls label{display:block;font-size:.82rem;margin-bottom:4px;color:var(--text);font-weight:700}
+.cpp-controls input,.cpp-controls select{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 10px;color:var(--text)}
+.cpp-controls>.btn{min-height:44px}
+.cpp-examples{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cpp-examples>.mono{font-size:.68rem;color:var(--muted);margin-right:5px}
+.cpp-examples button{border:1px solid var(--line);border-radius:7px;padding:5px 9px;font-size:.77rem;min-height:36px;color:var(--text)}
+.cpp-examples button:hover{border-color:var(--accent);color:var(--accent)}
+.cpp-demo .cpp-hint{grid-column:1/-1;color:var(--muted);font-size:.81rem;margin:0;line-height:1.5}
+.cpp-status{margin:10px 0;color:var(--muted);font-size:.89rem;min-height:1.5em;overflow-wrap:anywhere}
+.cpp-status[data-error="true"]{color:var(--amber);font-weight:700}
+.cpp-result{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.cpp-panel{min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:clamp(12px,2vw,20px)}
+.cpp-panel h3{font-size:1.15rem;line-height:1.18;margin:0 0 13px}
+.cpp-metrics,.cpp-array-grid{margin:0;display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.cpp-metrics div,.cpp-array-grid div{min-width:0;padding:7px 9px;border:1px solid var(--line);border-radius:6px}
+.cpp-metrics dt,.cpp-array-grid dt{font-size:.73rem;color:var(--muted)}
+.cpp-metrics dd,.cpp-array-grid dd{margin:1px 0 0;font-family:ui-monospace,monospace;font-size:.84rem;overflow-wrap:anywhere}
+.cpp-tag{margin:10px 0;color:var(--muted);font-size:.77rem}
+.cpp-code{margin:8px 0 0;padding:8px;background:var(--surface);border-radius:6px;overflow-wrap:anywhere}
+.cpp-code span{font-size:.72rem;color:var(--muted);display:block;margin-bottom:3px}
+.cpp-code code,.cpp-declaration code{font-family:ui-monospace,monospace;font-size:.85rem;color:var(--accent);overflow-wrap:anywhere}
+.cpp-array-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0}
+.cpp-array-grid dt{font-family:ui-monospace,monospace}
+.cpp-array-grid div{border-top:2px solid var(--accent);padding:7px 5px}
+@media(max-width:740px){.cpp-result{grid-template-columns:1fr}}
+@media(max-width:560px){.cpp-controls{grid-template-columns:minmax(0,1fr)}.cpp-controls>.btn{justify-self:start}}
+
+</style><style>
+.algo-lab-intro>p:not(.eyebrow),.algo-lab .algo-fallback{color:var(--muted);margin:.5em 0 1.1em;max-width:65ch}
+.algo-lab .algo-board[hidden],.algo-lab [hidden]{display:none!important}
+.algo-lab .algo-board{padding:clamp(10px,2vw,20px);border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.algo-settings{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.45fr) minmax(0,.45fr);gap:8px;margin-bottom:12px}
+.algo-settings label{display:grid;gap:4px;min-width:0;color:var(--muted);font-size:.82rem}
+.algo-settings select{width:100%;min-width:0;min-height:44px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font:inherit}
+.algo-progress{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.algo-steps{display:flex;flex-wrap:wrap;gap:6px}
+.algo-steps .btn{min-height:44px;padding:6px 10px}
+.algo-steps .btn:disabled{opacity:.48;cursor:not-allowed}
+.algo-progress p{margin:0;color:var(--muted);font-size:.72rem}
+.algo-readout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:12px}
+.algo-graph,.algo-trace{min-width:0;margin:0;padding:clamp(9px,2vw,15px);border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.algo-graph svg{display:block;width:100%;height:auto}
+.algo-graph figcaption,.algo-graph details,.algo-complexity{font-size:.78rem;color:var(--muted);line-height:1.5}
+.algo-graph figcaption{margin-top:8px}.algo-graph details{margin-top:6px}.algo-graph details p{margin:5px 0}
+.algo-edge{stroke:var(--muted);stroke-width:2.25}.algo-edge.is-path{stroke:var(--accent);stroke-width:4}
+.algo-edge-label,.algo-node-label{text-anchor:middle;dominant-baseline:middle;font:700 14px system-ui,sans-serif}
+.algo-edge-label{fill:var(--text);paint-order:stroke;stroke:var(--surface);stroke-width:5;stroke-linejoin:round}
+.algo-vertex{fill:var(--surface2);stroke:var(--muted);stroke-width:2}
+.algo-vertex.is-found{stroke:var(--blue)}.algo-vertex.is-settled{stroke:var(--lilac)}
+.algo-vertex.is-current,.algo-vertex.is-path{fill:var(--accent);stroke:var(--accent)}
+.algo-node-label{fill:var(--text)}.algo-vertex.is-current+.algo-node-label,.algo-vertex.is-path+.algo-node-label{fill:var(--ink)}
+.algo-status{margin:0 0 10px;overflow-wrap:anywhere}
+.algo-queue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin:0 0 12px}
+.algo-queue>div{border-block-start:1px solid var(--line);padding-top:5px}
+.algo-queue dt{color:var(--muted);font-size:.72rem}.algo-queue dd{margin:1px 0 0;font-size:.82rem;overflow-wrap:anywhere}
+.algo-table{width:100%;text-align:left;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+.algo-table caption{text-align:left;color:var(--muted);font-size:.72rem}
+.algo-table th,.algo-table td{padding:3px;border-bottom:1px solid var(--line)}
+.algo-table tr.is-current th{color:var(--accent)}
+.algo-complexity{margin:12px 0 0}
+@media(max-width:800px){.algo-readout{grid-template-columns:1fr}}
+@media(max-width:520px){.algo-settings{grid-template-columns:1fr 1fr}.algo-settings label:first-child{grid-column:1/-1}}
+
+</style><style>
+.sql-demo-board{min-width:0;padding:clamp(12px,2.5vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.sql-demo-form fieldset{min-width:0;margin:0;padding:0;border:0}
+.sql-demo-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr) auto;align-items:end;gap:12px;margin-bottom:16px}
+.sql-demo-controls label{display:block;margin:0 0 6px;color:var(--text);font-size:.82rem}
+.sql-demo-controls select{box-sizing:border-box;width:100%;min-height:44px;padding:7px 8px;border:1px solid var(--line);border-radius:7px;color:var(--text);background:var(--surface);font:inherit}
+.sql-demo-controls .btn{min-height:44px}
+.sql-demo-controls .btn:disabled{opacity:.55;cursor:wait}
+.sql-demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.sql-demo-query,.sql-demo-output{min-width:0;padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.sql-demo-query pre,.sql-demo-schema pre{max-width:100%;overflow:auto;font-size:.8rem;color:var(--text)}
+.sql-demo-note,.sql-demo-status,.sql-demo-credit{font-size:.83rem;color:var(--muted)}
+.sql-demo-results{max-width:100%;overflow:auto}
+.sql-demo-results table{width:100%;border-collapse:collapse;text-align:left;font-size:.8rem}
+.sql-demo-results caption{margin-bottom:6px;text-align:left;color:var(--muted)}
+.sql-demo-results th,.sql-demo-results td{padding:4px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.sql-demo-results th{color:var(--accent)}
+.sql-demo-schema{margin-top:12px;padding:8px 0}
+.sql-demo-schema summary{cursor:pointer;color:var(--text);font-size:.84rem}
+.sql-demo-credit{margin-bottom:0}
+.sql-demo-credit a{text-decoration:underline}
+@media(max-width:740px){.sql-demo-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.sql-demo-controls{grid-template-columns:minmax(0,1fr) auto}.sql-demo-controls>:first-child{grid-column:1/-1}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="topbar wrap">
 <a href="#home" class="brand" aria-label="Maximilian Fona, home"><span class="brand-mark">m<span>f</span><i></i></span><span>MAXIMILIAN FONA<small>DEVELOPER & CS STUDENT</small></span></a>
-<nav id="primary-nav" aria-label="Main navigation"><a href="#work">Work <sup>07</sup></a><a href="#experiments">Playground</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+<nav id="primary-nav" aria-label="Main navigation"><a href="#work">Work <sup>08</sup></a><a href="#experiments">Playground</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
 <div class="tools js-only"><button id="command-open" class="tool command-trigger" aria-label="Open command menu" aria-haspopup="dialog"><span aria-hidden="true">⌘</span><kbd>K</kbd></button><button id="theme-toggle" class="tool" aria-label="Use light theme" aria-pressed="false"><span aria-hidden="true">◐</span></button><button id="menu-toggle" class="tool menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true">☰</span></button></div>
 </div><div id="scroll-progress" aria-hidden="true"></div></header>
 <main id="main" tabindex="-1">
@@ -283,7 +421,16 @@ html[data-motion=paused]{scroll-behavior:auto}html[data-motion=paused] *,html[da
 <div class="hero-foot mono"><span>MICHIGAN STATE UNIVERSITY <span class="muted">/</span> CLASS OF 2028</span><span>BASED IN ILLINOIS + MICHIGAN</span><a href="#work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
 </section>
 <div class="ticker" aria-hidden="true"><div><span>THOUGHTFUL INTERFACES</span><i>✳</i><span>SECURE SYSTEMS</span><i>✳</i><span>CREATIVE EXPERIMENTS</span><i>✳</i><span>ALWAYS LEARNING</span><i>✳</i><span>THOUGHTFUL INTERFACES</span><i>✳</i><span>SECURE SYSTEMS</span><i>✳</i><span>CREATIVE EXPERIMENTS</span><i>✳</i><span>ALWAYS LEARNING</span><i>✳</i></div></div>
-<section class="section wrap" id="work" aria-labelledby="work-heading"><div class="section-marker mono"><span>01 / SELECTED WORK</span><span>IDEA → ITERATION → SOMETHING REAL</span></div><div class="section-head"><h2 id="work-heading">Less talking.<br><em>More making.</em></h2><p>Secure APIs, a neighborhood marketplace, and projects that go from web interfaces down to assembly.</p></div>
+<section class="section wrap playground" id="experiments" aria-labelledby="playground-heading">
+  <div class="section-marker mono"><span>01 / PLAYGROUND</span><span>PROJECTS + HANDS-ON LABS</span></div>
+  <div class="section-head"><h2 id="playground-heading">Try it <em>yourself.</em></h2><p>Exploration collects my projects. Technical is where you can step through code, compare algorithms, and try the demos.</p></div>
+  <div class="playground-card">
+    <div class="playground-view-tabs js-only" role="tablist" aria-label="Playground views">
+      <button type="button" role="tab" id="view-tab-exploration" data-playground-view-tab="exploration" aria-selected="true" aria-controls="exploration"><span>Exploration</span><small>8 projects &amp; case studies</small></button>
+      <button type="button" role="tab" id="view-tab-technical" data-playground-view-tab="technical" aria-selected="false" aria-controls="technical" tabindex="-1"><span>Technical</span><small>Hands-on demos</small></button>
+    </div>
+    <div class="playground-view exploration-view" data-playground-view="exploration" id="exploration">
+<section class="exploration-work" id="work" aria-labelledby="work-heading"><div class="section-head exploration-intro"><div><p class="eyebrow">01 / EXPLORATION</p><h2 id="work-heading">All projects.</h2></div><p>Browse the full catalog, open a case study, or jump into a project demo.</p></div>
 <article class="feature-case" id="flask-case" aria-labelledby="feature-title">
   <div>
     <p class="eyebrow">01 / FEATURED CASE STUDY · CSE 380</p>
@@ -303,28 +450,31 @@ html[data-motion=paused]{scroll-behavior:auto}html[data-motion=paused] *,html[da
     <p>In the browser demo, compare the response with the demo token on and off. The responses are simulated, not results from the course backend.</p>
   </figure>
 </article>
-<div class="project-toolbar js-only"><div class="filters" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All work <sup>07</sup></button><button data-filter="web" aria-pressed="false">Web</button><button data-filter="systems" aria-pressed="false">Systems</button><button data-filter="mobile" aria-pressed="false">Mobile</button><button data-filter="creative" aria-pressed="false">Creative</button><button data-filter="saved" aria-pressed="false">Saved <span id="saved-count">0</span></button></div><div class="search-wrap"><label for="project-search" class="sr-only">Search projects and technologies</label><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Find a project or technology" maxlength="100" autocomplete="off"></div></div>
-<div class="project-results js-only"><p id="project-count" role="status" aria-live="polite">7 projects to explore</p><button id="view-toggle" class="text-link" aria-pressed="false">List view <span aria-hidden="true">☷</span></button></div>
+<div class="project-toolbar js-only"><div class="filters" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All work <sup>08</sup></button><button data-filter="web" aria-pressed="false">Web</button><button data-filter="systems" aria-pressed="false">Systems</button><button data-filter="mobile" aria-pressed="false">Mobile</button><button data-filter="creative" aria-pressed="false">Creative</button><button data-filter="saved" aria-pressed="false">Saved <span id="saved-count">0</span></button></div><div class="search-wrap"><label for="project-search" class="sr-only">Search projects and technologies</label><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Find a project or technology" maxlength="100" autocomplete="off"></div></div>
+<div class="project-results js-only"><p id="project-count" role="status" aria-live="polite">8 projects to explore</p><button id="view-toggle" class="text-link" aria-pressed="false">List view <span aria-hidden="true">☷</span></button></div>
 <div class="project-grid" id="project-grid"><article class="project-card" data-project="flask" data-accent="blue" aria-labelledby="title-flask"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 01 ]</div><button class="bookmark js-only" data-save="flask" aria-pressed="false" aria-label="Save Dockerized Flask microservices">◇</button><div class="art-container" aria-hidden="true"><div class="flow-preview"><div class="mini-top">GET /api/documents</div><div class="flow-client">JWT / AUTH</div><div class="flow-stem"></div><div class="flow-branches"><span>users.py</span><span>docs.py</span><span>search.py</span></div><div class="flow-base">DOCKER CONTAINERS / CONNECTED SERVICES</div></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>SYSTEMS</span></div></div><div class="project-info"><div class="project-kicker"><span>CSE 380 · Michigan State</span><span>systems</span></div><div class="project-title-row"><h3 id="title-flask">Dockerized Flask microservices</h3><button class="case-trigger js-only" data-case="flask" aria-label="Explore Dockerized Flask microservices">↗</button></div><p>A containerized application with separate services for users, documents, full-text search, and logging.</p><div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">REST APIs</span><span class="tag">JWT</span></div><button class="card-open js-only" data-case="flask">Inside the project <span aria-hidden="true">↗</span></button><a class="text-link project-source" href="https://maxfona.me/case-studies/flask/">Open case study ↗<span class="sr-only"> for Dockerized Flask microservices</span></a><details class="project-details"><summary>My contribution</summary><ul><li>Containerized Flask services and connected them through Docker networking.</li><li>Implemented JWT authentication and REST communication between services.</li><li>Exposed REST endpoints for user management, document handling, and full-text search.</li><li>Added a dedicated logging service to keep a record of application requests.</li></ul></details></div></article>
 <article class="project-card" data-project="manoo" data-accent="mint" aria-labelledby="title-manoo"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 02 ]</div><button class="bookmark js-only" data-save="manoo" aria-pressed="false" aria-label="Save Manoo rental marketplace">◇</button><div class="art-container" aria-hidden="true"><div class="mock-window"><div class="mock-window-top"><b>manoo.</b><span>Good things, shared. ↗</span></div><div class="mock-window-body"><strong>Borrow nearby.<br>Make more possible.</strong><small>Useful things. People around you.</small><div class="rental-items"><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="11" width="31" height="21" rx="3"/><path d="M13 11l3-6h12l3 6"/><circle cx="22" cy="21" r="7"/></svg></div><span>Capture the day</span><small>Camera</small></div><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9h23v13H16l-2 13H7l3-17H5V11h3z"/><path d="M31 12h11m-11 7h9M11 9V5h13v4"/></svg></div><span>Build something</span><small>Power drill</small></div><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="11" y="3" width="24" height="34" rx="3"/><circle cx="23" cy="12" r="4"/><circle cx="23" cy="26" r="6"/></svg></div><span>Set the mood</span><small>Speaker</small></div></div></div></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Technical internship · Team project</span><span>web</span></div><div class="project-title-row"><h3 id="title-manoo">Manoo rental marketplace</h3><button class="case-trigger js-only" data-case="manoo" aria-label="Explore Manoo rental marketplace">↗</button></div><p>A rental marketplace that connects neighbors through item listings, payments, and local pickup hubs.</p><div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">UI/UX</span><span class="tag">Gamification</span></div><button class="card-open js-only" data-case="manoo">Inside the project <span aria-hidden="true">↗</span></button><a class="text-link project-source" href="https://maxfona.me/case-studies/manoo/">Open case study ↗<span class="sr-only"> for Manoo rental marketplace</span></a><details class="project-details"><summary>My contribution</summary><ul><li>Built marketplace features with the team, including listings, in-app payments, and hub pickup and dropoff.</li><li>Implemented XP, levels, streaks, achievements, and leaderboards.</li><li>Refined the component design system, branding, and interactive features using stakeholder feedback.</li><li>Contributed to carbon footprint tracking that measures and visualizes users’ environmental impact.</li></ul></details></div></article>
 <article class="project-card" data-project="venmo" data-accent="lilac" aria-labelledby="title-venmo"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 03 ]</div><button class="bookmark js-only" data-save="venmo" aria-pressed="false" aria-label="Save Mock Venmo app">◇</button><div class="art-container" aria-hidden="true"><span class="phone-caption">INTERFACE / STATE / INTERACTION</span><div class="phone-preview"><div class="phone-notch"></div><small>Sample balance</small><strong>$125.00</strong><div class="phone-buttons"><span>Pay ↗</span><span>Request ↓</span></div><small>Sample activity</small><div class="phone-row"><i>A</i><span>Alex</span><span>− $12</span></div><div class="phone-row"><i>J</i><span>Jamie</span><span>+ $24</span></div><div class="phone-row"><i>S</i><span>Sam</span><span>− $8</span></div></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>SIMULATED PAYMENTS</span></div></div><div class="project-info"><div class="project-kicker"><span>Independent project · iOS prototype</span><span>mobile</span></div><div class="project-title-row"><h3 id="title-venmo">Mock Venmo app</h3><button class="case-trigger js-only" data-case="venmo" aria-label="Explore Mock Venmo app">↗</button></div><p>A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.</p><div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">State management</span><span class="tag">Accessibility</span></div><button class="card-open js-only" data-case="venmo">Explore + try the demo <span aria-hidden="true">↗</span></button><a class="text-link project-source" href="#wallet-demo">Try the sample wallet ↘</a><details class="project-details"><summary>My contribution</summary><ul><li>Recreated payment transfer flows, transaction history, and profile screens with clear navigation.</li><li>Built custom components and animations with attention to visual hierarchy and responsive layouts.</li><li>Practiced state management, accessibility, and user flow design.</li><li>Kept payments simulated as part of a front-end learning project.</li></ul></details></div></article>
 <article class="project-card" data-project="ai" data-accent="amber" aria-labelledby="title-ai"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 04 ]</div><button class="bookmark js-only" data-save="ai" aria-pressed="false" aria-label="Save AI media, from script to screen">◇</button><div class="art-container" aria-hidden="true"><div class="creative-preview"><div class="creative-orbit"></div><div class="creative-number">40K<span>+</span></div><div class="creative-caption">INSTAGRAM FOLLOWERS</div><div class="creative-steps"><span>IDEA</span><i>→</i><span>GENERATE</span><i>→</i><span>PUBLISH</span></div></div></div><div class="preview-note"><span>INDEPENDENT CREATIVE PROJECT</span><span>CREATIVE</span></div></div><div class="project-info"><div class="project-kicker"><span>Independent project · Founder and manager</span><span>creative</span></div><div class="project-title-row"><h3 id="title-ai">AI media, from script to screen</h3><button class="case-trigger js-only" data-case="ai" aria-label="Explore AI media, from script to screen">↗</button></div><p>An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.</p><div class="tags"><span class="tag">Leonardo AI</span><span class="tag">Hedra</span><span class="tag">ElevenLabs</span><span class="tag">Kling AI</span><span class="tag">CapCut</span></div><button class="card-open js-only" data-case="ai">Inside the project <span aria-hidden="true">↗</span></button><details class="project-details"><summary>My contribution</summary><ul><li>Managed content strategy, production, publishing, and audience growth.</li><li>Built an AI content workflow for a recurring short video series.</li><li>Developed an AI news broadcast format with scripting, generated visuals and voice, and editing.</li><li>Independently maintained the content calendar and publishing schedule.</li></ul></details></div></article>
 <article class="project-card" data-project="fieldcast" data-accent="blue" aria-labelledby="title-fieldcast"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 05 ]</div><button class="bookmark js-only" data-save="fieldcast" aria-pressed="false" aria-label="Save Fieldcast Weather Atlas">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Weather dashboard</span><ol><li>CITY SEARCH</li><li>5-DAY FORECAST</li><li>COUNTRY CONTEXT</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Web development coursework</span><span>web</span></div><div class="project-title-row"><h3 id="title-fieldcast">Fieldcast Weather Atlas</h3><button class="case-trigger js-only" data-case="fieldcast" aria-label="Explore Fieldcast Weather Atlas">↗</button></div><p>A responsive weather dashboard with city search, five-day forecasts, and country context.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Responsive design</span></div><button class="card-open js-only" data-case="fieldcast">Inside the project <span aria-hidden="true">↗</span></button><a class="text-link project-source" href="https://github.com/maxfona20/field-cast-lab11.5" target="_blank" rel="noopener noreferrer">View source ↗<span class="sr-only"> (new tab)</span></a><a class="text-link project-source" href="https://maxfona.me/case-studies/fieldcast/">Open case study ↗<span class="sr-only"> for Fieldcast Weather Atlas</span></a><a class="text-link project-source" href="#fieldcast-demo">Try live weather ↘</a><details class="project-details"><summary>My contribution</summary><ul><li>Combined Open-Meteo city search and forecasts with country data from the World Bank API.</li><li>Added keyboard-driven city search, labels to distinguish cities with the same name, and Celsius and Fahrenheit views.</li></ul></details></div></article>
 <article class="project-card" data-project="arm64" data-accent="mint" aria-labelledby="title-arm64"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 06 ]</div><button class="bookmark js-only" data-save="arm64" aria-pressed="false" aria-label="Save ARM64 image processing and puzzles">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Systems coursework</span><ol><li>C INTERFACE</li><li>ARM64 ROUTINES</li><li>PIXELS &amp; GRID STATE</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>SYSTEMS</span></div></div><div class="project-info"><div class="project-kicker"><span>CSE 320 · Michigan State</span><span>systems</span></div><div class="project-title-row"><h3 id="title-arm64">ARM64 image processing and puzzles</h3><button class="case-trigger js-only" data-case="arm64" aria-label="Explore ARM64 image processing and puzzles">↗</button></div><p>Assembly routines behind image transformations and an interactive grid puzzle.</p><div class="tags"><span class="tag">ARM64 assembly</span><span class="tag">C</span><span class="tag">Linux</span></div><button class="card-open js-only" data-case="arm64">Inside the project <span aria-hidden="true">↗</span></button><a class="text-link project-source" href="#arm64-demo">Try the image comparison ↘</a><details class="project-details"><summary>My contribution</summary><ul><li>Used ARM64 assembly and C interfaces for image allocation, pixel access, grayscale, and 8-by-8 pixelation.</li><li>Built programs on Linux and checked generated PNGs.</li><li>Tested an assembly-backed grid puzzle for board rendering, cell validation, and win detection.</li></ul></details></div></article>
-<article class="project-card" data-project="learning" data-accent="lilac" aria-labelledby="title-learning"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 07 ]</div><button class="bookmark js-only" data-save="learning" aria-pressed="false" aria-label="Save Google Study learning dashboard">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Learning dashboard concept</span><ol><li>LEARNING ACTIVITIES</li><li>TOPIC FILTERS</li><li>SAVED PROGRESS</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Web development coursework · Independent prototype</span><span>web</span></div><div class="project-title-row"><h3 id="title-learning">Google Study learning dashboard</h3><button class="case-trigger js-only" data-case="learning" aria-label="Explore Google Study learning dashboard">↗</button></div><p>A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.</p><div class="tags"><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">Local storage</span></div><button class="card-open js-only" data-case="learning">Inside the project <span aria-hidden="true">↗</span></button><a class="text-link project-source" href="https://github.com/maxfona20/framework-challenge" target="_blank" rel="noopener noreferrer">View source ↗<span class="sr-only"> (new tab)</span></a><details class="project-details"><summary>My contribution</summary><ul><li>Built six learning activities and added filters to make them easier to find.</li><li>Used browser local storage to retain saved sessions and completion progress between visits.</li></ul></details></div></article></div><div class="empty" id="project-empty" hidden><h3>Nothing here. Yet.</h3><p>Try a different search, or save a project using its bookmark button.</p><button id="reset-filters" class="btn">Show all projects</button></div>
+<article class="project-card" data-project="learning" data-accent="lilac" aria-labelledby="title-learning"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 07 ]</div><button class="bookmark js-only" data-save="learning" aria-pressed="false" aria-label="Save Google Study learning dashboard">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Learning dashboard concept</span><ol><li>LEARNING ACTIVITIES</li><li>TOPIC FILTERS</li><li>SAVED PROGRESS</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Web development coursework · Independent prototype</span><span>web</span></div><div class="project-title-row"><h3 id="title-learning">Google Study learning dashboard</h3><button class="case-trigger js-only" data-case="learning" aria-label="Explore Google Study learning dashboard">↗</button></div><p>A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.</p><div class="tags"><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">Local storage</span></div><button class="card-open js-only" data-case="learning">Inside the project <span aria-hidden="true">↗</span></button><a class="text-link project-source" href="https://github.com/maxfona20/framework-challenge" target="_blank" rel="noopener noreferrer">View source ↗<span class="sr-only"> (new tab)</span></a><details class="project-details"><summary>My contribution</summary><ul><li>Built six learning activities and added filters to make them easier to find.</li><li>Used browser local storage to retain saved sessions and completion progress between visits.</li></ul></details></div></article>
+<article class="project-card" data-project="portfolio" data-accent="mint" aria-labelledby="title-portfolio"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 08 ]</div><button class="bookmark js-only" data-save="portfolio" aria-pressed="false" aria-label="Save Maxfona.me portfolio">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Project and systems portfolio</span><ol><li>EXPLORATION / PROJECTS</li><li>TECHNICAL / LIVE DEMOS</li><li>PUBLIC JSON CATALOG</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Independent project · Public website</span><span>web</span></div><div class="project-title-row"><h3 id="title-portfolio">Maxfona.me portfolio</h3><button class="case-trigger js-only" data-case="portfolio" aria-label="Explore Maxfona.me portfolio">↗</button></div><p>A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Netlify</span></div><button class="card-open js-only" data-case="portfolio">Inside the project <span aria-hidden="true">↗</span></button><a class="text-link project-source" href="https://github.com/maxfona20/portfolio-site" target="_blank" rel="noopener noreferrer">View source ↗<span class="sr-only"> (new tab)</span></a><details class="project-details"><summary>My contribution</summary><ul><li>Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.</li><li>Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.</li><li>Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API.</li></ul></details></div></article></div><div class="empty" id="project-empty" hidden><h3>Nothing here. Yet.</h3><p>Try a different search, or save a project using its bookmark button.</p><button id="reset-filters" class="btn">Show all projects</button></div>
 <div class="work-foot"><p class="mono">A MIX OF TEAM PROJECTS, COURSEWORK & MY OWN IDEAS.</p><a href="https://github.com/maxfona20" target="_blank" rel="noopener noreferrer" class="text-link">Explore my GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a></div>
 </section>
-<section class="section wrap playground" id="experiments" aria-labelledby="playground-heading">
-  <div class="section-marker mono"><span>02 / PLAYGROUND</span><span>LEARN BY TRYING</span></div>
-  <div class="section-head"><h2 id="playground-heading">Try it <em>yourself.</em></h2><p>Pick a demo to explore. You can switch without losing your place in the tools you’ve already tried.</p></div>
-  <div class="playground-card">
+    </div>
+    <div class="playground-view technical-view" data-playground-view="technical" id="technical">
+    <div class="technical-intro"><p class="eyebrow">02 / TECHNICAL</p><h3>Pick a demo.</h3><p>Trace ARM64, inspect C++ data types, compare graph algorithms, or query a sample SQLite database. You can switch tools without resetting them.</p></div>
     <div class="playground-tabs js-only" id="playground-tabs" role="tablist" aria-label="Choose a portfolio demo">
-      <button type="button" id="demo-tab-lab" role="tab" data-demo-tab="lab" aria-selected="true" aria-controls="demo-pane-lab">Flask requests</button>
-      <button type="button" id="demo-tab-arm64-demo" role="tab" data-demo-tab="arm64-demo" aria-selected="false" aria-controls="demo-pane-arm64-demo" tabindex="-1">ARM64 images</button>
+      <button type="button" id="demo-tab-arm64-demo" role="tab" data-demo-tab="arm64-demo" aria-selected="true" aria-controls="demo-pane-arm64-demo">ARM64</button>
+      <button type="button" id="demo-tab-cpp-demo" role="tab" data-demo-tab="cpp-demo" aria-selected="false" aria-controls="demo-pane-cpp-demo" tabindex="-1">C++ &amp; types</button>
+      <button type="button" id="demo-tab-algorithms-demo" role="tab" data-demo-tab="algorithms-demo" aria-selected="false" aria-controls="demo-pane-algorithms-demo" tabindex="-1">Algorithms &amp; data structures</button>
+      <button type="button" id="demo-tab-sql-demo" role="tab" data-demo-tab="sql-demo" aria-selected="false" aria-controls="demo-pane-sql-demo" tabindex="-1">SQLite</button>
+      <button type="button" id="demo-tab-lab" role="tab" data-demo-tab="lab" aria-selected="false" aria-controls="demo-pane-lab" tabindex="-1">Flask requests</button>
+      <button type="button" id="demo-tab-project-api" role="tab" data-demo-tab="project-api" aria-selected="false" aria-controls="demo-pane-project-api" tabindex="-1">Project API</button>
       <button type="button" id="demo-tab-fieldcast-demo" role="tab" data-demo-tab="fieldcast-demo" aria-selected="false" aria-controls="demo-pane-fieldcast-demo" tabindex="-1">Live weather</button>
       <button type="button" id="demo-tab-wallet-demo" role="tab" data-demo-tab="wallet-demo" aria-selected="false" aria-controls="demo-pane-wallet-demo" tabindex="-1">Sample wallet</button>
       <button type="button" id="demo-tab-notebook" role="tab" data-demo-tab="notebook" aria-selected="false" aria-controls="demo-pane-notebook" tabindex="-1">Notebook</button>
-      <button type="button" id="demo-tab-project-api" role="tab" data-demo-tab="project-api" aria-selected="false" aria-controls="demo-pane-project-api" tabindex="-1">Project API</button>
     </div>
     <div class="playground-content">
       <div id="demo-pane-lab" data-demo-panel="lab"><section id="lab" class="section lab-section" aria-labelledby="lab-heading">
@@ -408,7 +558,58 @@ Authorization: Bearer [demo token]</code></pre>
   <noscript><p class="lab-footnote">Enable JavaScript to try the request demo. The flow above shows how a request moves through a client, an authentication check, a service, and logging.</p></noscript>
 </section>
 </div>
-      <div id="demo-pane-arm64-demo" data-demo-panel="arm64-demo"><section class="section wrap arm-demo" id="arm64-demo" aria-labelledby="arm-demo-title">
+      <div id="demo-pane-arm64-demo" data-demo-panel="arm64-demo"><section class="arm-trace" id="arm64-trace" aria-labelledby="arm-trace-title">
+  <header class="arm-trace__header">
+    <p class="eyebrow">CSE 320 / REGISTER LAB</p>
+    <h2 id="arm-trace-title">Step through an array update.</h2>
+    <p>Follow one ARM64 instruction at a time to see how <code>values[1] += 5</code> changes registers and memory.</p>
+  </header>
+  <div class="arm-trace__panel" data-trace-panel hidden>
+    <div class="arm-trace__body">
+      <div>
+        <h3>Instructions</h3>
+        <ol class="arm-trace__instructions">
+          <li><code>mov w1, #1</code></li>
+          <li><code>ldr w2, [x0, w1, uxtw #2]</code></li>
+          <li><code>add w3, w2, #5</code></li>
+          <li><code>str w3, [x0, w1, uxtw #2]</code></li>
+        </ol>
+      </div>
+      <div>
+        <table class="arm-trace__table">
+          <caption>Register values</caption>
+          <tbody>
+            <tr><th scope="row"><code>X0</code></th><td>0x1000</td><td>Array address</td></tr>
+            <tr data-trace-register="w1"><th scope="row"><code>W1</code></th><td data-trace-value>0</td><td>Element index</td></tr>
+            <tr data-trace-register="w2"><th scope="row"><code>W2</code></th><td data-trace-value>0</td><td>Loaded value</td></tr>
+            <tr data-trace-register="w3"><th scope="row"><code>W3</code></th><td data-trace-value>0</td><td>Updated value</td></tr>
+          </tbody>
+        </table>
+        <table class="arm-trace__table">
+          <caption>Memory: <code>values</code></caption>
+          <thead><tr><th scope="col">Address</th><th scope="col">Index</th><th scope="col">Value</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>0x1000</code></th><td>0</td><td>12</td></tr>
+            <tr data-trace-memory><th scope="row"><code>0x1004</code></th><td>1</td><td data-trace-value>27</td></tr>
+            <tr><th scope="row"><code>0x1008</code></th><td>2</td><td>41</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="arm-trace__status" role="status" aria-live="polite" aria-atomic="true">
+      <strong data-trace-count>Step 0 of 4</strong>
+      <p data-trace-note>X0 points to an array of 32-bit integers. The second element starts at 27.</p>
+    </div>
+    <div class="arm-trace__buttons">
+      <button class="btn primary" type="button" data-trace-action="next">Next step</button>
+      <button class="btn" type="button" data-trace-action="previous" aria-disabled="true">Previous</button>
+      <button class="text-link" type="button" data-trace-action="reset">Reset</button>
+    </div>
+  </div>
+  <p class="arm-trace__note">This browser visualization models a fixed example. It does not execute ARM64 machine code. <code>X</code> registers hold 64 bits; <code>W</code> names the low 32 bits of the same register. Writing to <code>W</code> clears the corresponding <code>X</code> register’s high 32 bits.</p>
+  <noscript><p>The step-through requires JavaScript. The code loads the second element at address <code>0x1004</code>, adds 5 to the starting value of 27, and stores 32 at the same address.</p></noscript>
+</section>
+<section class="section wrap arm-demo" id="arm64-demo" aria-labelledby="arm-demo-title">
   <div class="section-marker mono"><span>IMAGE PROCESSING LAB</span><span>CSE 320 / ARM64</span></div>
   <div class="arm-demo__intro">
     <div>
@@ -440,6 +641,140 @@ Authorization: Bearer [demo token]</code></pre>
     <p class="arm-demo__explanation" aria-live="polite" data-arm-explanation>Pixelation averages the colors in each 8 × 8 tile and paints the whole tile with that one color.</p>
   </div>
   <p class="arm-demo__fallback" data-arm-fallback>Grayscale replaces each pixel’s color with a brightness value. Pixelation groups neighboring pixels into larger tiles. The interactive comparison requires JavaScript and Canvas.</p>
+</section>
+</div>
+      <div id="demo-pane-cpp-demo" data-demo-panel="cpp-demo"><section class="section wrap cpp-demo" id="cpp-demo" aria-labelledby="cpp-demo-title">
+  <div class="section-marker mono"><span>DATA REPRESENTATION</span><span>C++ / SYSTEMS</span></div>
+  <div class="section-head">
+    <div><p class="eyebrow">TECHNICAL / INTERACTIVE STUDY</p><h2 id="cpp-demo-title">What fits in a <em>type?</em></h2></div>
+    <p>Inspect the bits of a fixed-width integer or an IEEE 754 float, then see where its elements would sit in a C++ array. The browser illustrates the representation; it doesn’t compile or execute C++.</p>
+  </div>
+  <form class="cpp-controls" data-cpp-form hidden>
+    <div><label for="cpp-type">C++ type</label>
+      <select id="cpp-type" name="type">
+        <option value="i8">std::int8_t</option><option value="u8">std::uint8_t</option>
+        <option value="i16">std::int16_t</option><option value="i32">std::int32_t</option>
+        <option value="u32">std::uint32_t</option><option value="f32">float (binary32)</option>
+        <option value="f64">double (binary64)</option>
+      </select>
+    </div>
+    <div><label for="cpp-value">Value</label><input id="cpp-value" name="value" type="text" value="-5" inputmode="text" maxlength="40" spellcheck="false" autocomplete="off" aria-describedby="cpp-hint"></div>
+    <button class="btn primary" type="submit">Inspect value</button>
+    <div class="cpp-examples" aria-label="Example values"><span class="mono" aria-hidden="true">TRY</span><button type="button" data-cpp-example="i8|-5">−5 · int8</button><button type="button" data-cpp-example="u8|256">256 · uint8</button><button type="button" data-cpp-example="f32|0.1">0.1 · float</button></div>
+    <p class="cpp-hint" id="cpp-hint">Type a decimal integer, or use decimal notation such as 0.1 for a floating-point type.</p>
+  </form>
+  <p data-cpp-status class="cpp-status" role="status" hidden></p>
+  <div class="cpp-result" data-cpp-result hidden>
+    <section class="cpp-panel" aria-labelledby="cpp-number-title">
+      <h3 id="cpp-number-title">The value in memory</h3>
+      <dl class="cpp-metrics"><div><dt>Width</dt><dd data-cpp-width></dd></div><div><dt>Range</dt><dd data-cpp-range></dd></div><div><dt>Stored value (decimal view)</dt><dd data-cpp-stored></dd></div><div><dt>Hexadecimal</dt><dd data-cpp-hex></dd></div></dl>
+      <p class="cpp-tag" data-cpp-layout></p>
+      <p class="cpp-code"><span>Bit pattern · high to low</span><code data-cpp-bits></code></p>
+      <p class="cpp-code"><span>Bytes in little-endian memory · low address first</span><code data-cpp-bytes></code></p>
+    </section>
+    <section class="cpp-panel" aria-labelledby="cpp-array-title">
+      <h3 id="cpp-array-title">Three elements, side by side</h3>
+      <p class="cpp-declaration"><code data-cpp-decl></code></p>
+      <dl class="cpp-array-grid"><div><dt>values[0]</dt><dd data-cpp-offset="0"></dd></div><div><dt>values[1]</dt><dd data-cpp-offset="1"></dd></div><div><dt>values[2]</dt><dd data-cpp-offset="2"></dd></div></dl>
+      <p class="cpp-hint" data-cpp-size></p>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to explore integer and floating-point representations.</p></noscript>
+</section>
+</div>
+      <div id="demo-pane-algorithms-demo" data-demo-panel="algorithms-demo"><section class="section wrap algo-lab" id="algorithms-demo" aria-labelledby="algo-demo-heading">
+  <div class="section-marker mono"><span>GRAPH ALGORITHMS</span><span>CSE 331 / DATA STRUCTURES</span></div>
+  <header class="algo-lab-intro">
+    <p class="eyebrow">BFS / DIJKSTRA</p>
+    <h2 id="algo-demo-heading">Same graph. Different routes.</h2>
+    <p>Is the best route the one with the fewest edges or the smallest total weight? Step through both algorithms to find out.</p>
+  </header>
+  <p class="algo-fallback" data-algo-fallback>Breadth-first search uses a queue to minimize edge count. Dijkstra’s algorithm uses a priority queue to minimize total weight when every edge weight is nonnegative. Enable JavaScript to step through them.</p>
+  <div class="algo-board" data-algo-board hidden>
+    <form class="algo-settings" aria-label="Trace settings">
+      <label for="algo-mode">Algorithm<select id="algo-mode">
+        <option value="bfs">Breadth-first search</option><option value="dijkstra">Dijkstra’s algorithm</option>
+      </select></label>
+      <label for="algo-start">Start<select id="algo-start" aria-label="Start vertex"></select></label>
+      <label for="algo-goal">Goal<select id="algo-goal" aria-label="Goal vertex"></select></label>
+    </form>
+    <div class="algo-progress">
+      <div class="algo-steps">
+        <button class="btn" type="button" data-algo-step="-1">Back</button>
+        <button class="btn primary" type="button" data-algo-step="1">Next step</button>
+        <button class="btn" type="button" data-algo-end>Finish</button>
+        <button class="btn" type="button" data-algo-reset>Reset</button>
+      </div>
+      <p class="mono" data-algo-counter>Step 0</p>
+    </div>
+    <div class="algo-readout">
+      <figure class="algo-graph">
+        <svg viewBox="0 0 390 232" role="img" aria-label="Six vertices labeled A through F joined by weighted edges. The full list of edges follows."></svg>
+        <figcaption>Undirected network · each edge label is its cost.</figcaption>
+        <details><summary>List graph edges</summary><p data-algo-edges></p></details>
+      </figure>
+      <div class="algo-trace">
+        <p class="algo-status" role="status" data-algo-status></p>
+        <dl class="algo-queue">
+          <div><dt data-algo-frontier-name>Queue</dt><dd data-algo-frontier>—</dd></div>
+          <div><dt data-algo-visited-name>Processed</dt><dd data-algo-visited>—</dd></div>
+        </dl>
+        <table class="algo-table">
+          <caption>Best values found so far</caption>
+          <thead><tr><th scope="col">Vertex</th><th scope="col" data-algo-distance>Hops</th><th scope="col">Previous</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="algo-complexity" data-algo-complexity></p>
+  </div>
+</section>
+</div>
+      <div id="demo-pane-sql-demo" data-demo-panel="sql-demo"><section class="section wrap sql-demo" id="sql-demo" aria-labelledby="sql-demo-heading">
+  <div class="section-marker mono"><span>DATABASE LAB</span><span>SQLITE / WEBASSEMBLY</span></div>
+  <div class="section-head">
+    <h2 id="sql-demo-heading">Ask the <em>database.</em></h2>
+    <p>Run SQL on a small, fictional project catalog. SQLite runs in your browser, and the page only downloads the engine when you first run a query.</p>
+  </div>
+  <div class="sql-demo-board">
+    <form class="sql-demo-form">
+      <fieldset disabled>
+        <legend class="sr-only">Run a sample SQL query</legend>
+        <div class="sql-demo-controls">
+          <div><label for="sql-demo-preset">Choose a query</label>
+            <select id="sql-demo-preset">
+              <option value="filter">SELECT · filter and sort</option>
+              <option value="join">JOIN · connect two tables</option>
+              <option value="group">GROUP BY · summarize rows</option>
+              <option value="index">EXPLAIN QUERY PLAN · inspect an index</option>
+            </select>
+          </div>
+          <div class="sql-demo-parameter"><label for="sql-demo-min">Minimum score</label>
+            <select id="sql-demo-min"><option value="60">60</option><option value="75" selected>75</option><option value="85">85</option><option value="92">92</option><option value="100">100</option></select>
+          </div>
+          <button type="submit" class="btn primary">Run query <span aria-hidden="true">↗</span></button>
+        </div>
+      </fieldset>
+    </form>
+    <div class="sql-demo-grid">
+      <div class="sql-demo-query"><p class="eyebrow">QUERY PREVIEW</p><pre><code class="sql-demo-code">SELECT title, score
+FROM projects
+WHERE score &gt;= :minimum
+ORDER BY score DESC, title;</code></pre>
+        <p class="sql-demo-note">Filter the rows, then order the results by score. The score is a bound parameter, not concatenated into the SQL.</p>
+      </div>
+      <div class="sql-demo-output">
+        <p class="eyebrow">RESULT</p>
+        <p class="sql-demo-status" role="status">Pick a query and press Run. No live portfolio data is used.</p>
+        <div class="sql-demo-results" hidden></div>
+      </div>
+    </div>
+    <details class="sql-demo-schema"><summary>Look inside the sample schema</summary><pre><code>tracks(id PRIMARY KEY, label)
+projects(id PRIMARY KEY, title, track_id REFERENCES tracks(id), score)
+INDEX idx_projects_score ON projects(score)</code></pre></details>
+    <noscript><p>Enable JavaScript to run a query in the hosted portfolio.</p></noscript>
+    <p class="sql-demo-credit">Runs locally with <a href="https://github.com/sql-js/sql.js">sql.js</a> and a read-only query menu. Nothing is uploaded.</p>
+  </div>
 </section>
 </div>
       <div id="demo-pane-fieldcast-demo" data-demo-panel="fieldcast-demo"><section class="section wrap fieldcast" id="fieldcast-demo" aria-labelledby="fieldcast-heading">
@@ -506,6 +841,7 @@ Authorization: Bearer [demo token]</code></pre>
 </section>
 </div>
     </div>
+    </div>
   </div>
 </section>
 <section class="section wrap" id="about" aria-labelledby="about-heading"><div class="section-marker mono"><span>03 / THE PERSON BEHIND THE CODE</span><span>STILL CURIOUS. STILL BUILDING.</span></div><div class="about-grid"><div><h2 id="about-heading">There’s always<br><em>another layer.</em></h2><p class="about-lead">I like figuring out how things work.<br>Then seeing what I can do with them.</p><p>I’m pursuing a B.S. in Computer Science at Michigan State, with a Cybersecurity concentration and an Information Technology minor. I’m interested in how services authenticate requests, how interfaces make complex systems easier to use, and what happens below the application layer.</p><p>I’m also looking for undergraduate research opportunities and graduate-level coursework in computer science.</p><div class="about-links"><a class="text-link" href="data:application/pdf;base64,JVBERi0xLjQKJcK1wrYKCjEgMCBvYmoKPDwvRjEgMiAwIFIvRjIgMyAwIFIvRjMgNCAwIFIvRjQgOSAwIFI+PgplbmRvYmoKCjIgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvSGVsdmV0aWNhL0VuY29kaW5nL1dpbkFuc2lFbmNvZGluZy9OYW1lL0YxPj4KZW5kb2JqCgozIDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L1RpbWVzLUJvbGQvRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nL05hbWUvRjI+PgplbmRvYmoKCjQgMCBvYmoKPDwvVHlwZS9Gb250L1N1YnR5cGUvVHlwZTEvQmFzZUZvbnQvVGltZXMtUm9tYW4vRW5jb2RpbmcvV2luQW5zaUVuY29kaW5nL05hbWUvRjM+PgplbmRvYmoKCjUgMCBvYmoKPDwvQTw8L1MvVVJJL1VSSShtYWlsdG86bWF4Zm9uYTIwQGdtYWlsLmNvbSk+Pi9SZWN0WzIxMC43ODQ1IDczMi40IDI5Ny44MTQ0OSA3NDMuMl0vQlM8PC9XIDA+Pi9TdWJ0eXBlL0xpbmsvTk0oZml0ei1MMCk+PgplbmRvYmoKCjYgMCBvYmoKPDwvQTw8L1MvVVJJL1VSSShodHRwczovL2xpbmtlZGluLmNvbS9pbi9tYXhpbWlsaWFuLWZvbmEpPj4vUmVjdFszNjEuNDA4NDkgNzMyLjQgMzk0LjQwMjUgNzQzLjJdL0JTPDwvVyAwPj4vU3VidHlwZS9MaW5rL05NKGZpdHotTDEpPj4KZW5kb2JqCgo3IDAgb2JqCjw8L0E8PC9TL1VSSS9VUkkoaHR0cHM6Ly9naXRodWIuY29tL21heGZvbmEyMCk+Pi9SZWN0WzQwMC43MDI0OSA3MzIuNCA0MjcuNzAyNDkgNzQzLjJdL0JTPDwvVyAwPj4vU3VidHlwZS9MaW5rL05NKGZpdHotTDIpPj4KZW5kb2JqCgo4IDAgb2JqCjw8L0E8PC9TL1VSSS9VUkkoaHR0cHM6Ly9tYXhmb25hLm1lKT4+L1JlY3RbNDM0LjAwMjUgNzMyLjQgNDY2LjAwNjUgNzQzLjJdL0JTPDwvVyAwPj4vU3VidHlwZS9MaW5rL05NKGZpdHotTDMpPj4KZW5kb2JqCgo5IDAgb2JqCjw8L1R5cGUvRm9udC9TdWJ0eXBlL1R5cGUxL0Jhc2VGb250L1RpbWVzLUl0YWxpYy9FbmNvZGluZy9XaW5BbnNpRW5jb2RpbmcvTmFtZS9GND4+CmVuZG9iagoKMTAgMCBvYmoKPDwvVHlwZS9QYWdlL0Fubm90c1s1IDAgUiA2IDAgUiA3IDAgUiA4IDAgUl0vQ29udGVudHMgMTUgMCBSL01lZGlhQm94WzAgMCA2MTIgNzkyXS9QYXJlbnQgMTQgMCBSL1Jlc291cmNlczw8L0ZvbnQgMSAwIFIvUHJvY1NldFsvUERGL1RleHQvSW1hZ2VCL0ltYWdlQy9JbWFnZUldPj4vUm90YXRlIDAvVHJhbnM8PD4+Pj4KZW5kb2JqCgoxMSAwIG9iago8PC9UeXBlL1BhZ2UvQ29udGVudHMgMTkgMCBSL01lZGlhQm94WzAgMCA2MTIgNzkyXS9QYXJlbnQgMTQgMCBSL1Jlc291cmNlczw8L0ZvbnQ8PC9GMSAyIDAgUi9GMiAzIDAgUi9GNCA5IDAgUi9GMyA0IDAgUj4+Pj4vUm90YXRlIDAvVHJhbnM8PD4+L0Fubm90c1sxNiAwIFIgMTcgMCBSIDE4IDAgUl0+PgplbmRvYmoKCjEyIDAgb2JqCjw8L1R5cGUvQ2F0YWxvZy9QYWdlTW9kZS9Vc2VOb25lL1BhZ2VzIDE0IDAgUj4+CmVuZG9iagoKMTMgMCBvYmoKPDwvQXV0aG9yKFwoYW5vbnltb3VzXCkpL0NyZWF0aW9uRGF0ZShEOjIwMjYxMTI3MTcwNzA2KzAwJzAwJykvQ3JlYXRvcihcKHVuc3BlY2lmaWVkXCkpL0tleXdvcmRzKCkvTW9kRGF0ZShEOjIwMjYxMTI3MTcwNzA2KzAwJzAwJykvUHJvZHVjZXIoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpL1N1YmplY3QoXCh1bnNwZWNpZmllZFwpKS9UaXRsZShcKGFub255bW91c1wpKS9UcmFwcGVkL0ZhbHNlPj4KZW5kb2JqCgoxNCAwIG9iago8PC9UeXBlL1BhZ2VzL0NvdW50IDIvS2lkc1sxMCAwIFIgMTEgMCBSXT4+CmVuZG9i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" download>Read the full résumé ↗</a><span class="mono">ENGLISH / ROMANIAN</span></div></div>
@@ -524,18 +860,18 @@ Authorization: Bearer [demo token]</code></pre>
     <section class="footprint-panel footprint-payload" aria-labelledby="footprint-title">
         <p class="eyebrow">01 / WHAT SHIPS</p>
         <h3 id="footprint-title">The homepage, weighed.</h3>
-        <p class="footprint-weight"><strong data-footprint-bytes="256468">250.5</strong><span>KiB raw <i aria-hidden="true">/</i> 14 files</span></p>
-        <div class="footprint-bar" aria-hidden="true"><span class="footprint-html" style="--footprint-weight:51634"></span><span class="footprint-css" style="--footprint-weight:65819"></span><span class="footprint-js" style="--footprint-weight:75999"></span><span class="footprint-icon" style="--footprint-weight:63016"></span></div>
-        <dl class="footprint-legend"><div data-kind="html" data-bytes="51634"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>50.4 KiB</dd></div><div data-kind="css" data-bytes="65819"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>3 files</small></dt><dd>64.3 KiB</dd></div><div data-kind="js" data-bytes="75999"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>9 files</small></dt><dd>74.2 KiB</dd></div><div data-kind="icon" data-bytes="63016"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Tab icon<small>1 file</small></dt><dd>61.5 KiB</dd></div></dl>
-        <p class="footprint-detail">Largest single file: <code>download.png</code>, at 61.5 KiB.</p>
-        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé download, project pages, and weather responses aren’t included.</p>
+        <p class="footprint-weight"><strong data-footprint-bytes="308724">301.5</strong><span>KiB raw <i aria-hidden="true">/</i> 22 files</span></p>
+        <div class="footprint-bar" aria-hidden="true"><span class="footprint-html" style="--footprint-weight:67643"></span><span class="footprint-css" style="--footprint-weight:77554"></span><span class="footprint-js" style="--footprint-weight:100511"></span><span class="footprint-icon" style="--footprint-weight:63016"></span></div>
+        <dl class="footprint-legend"><div data-kind="html" data-bytes="67643"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>66.1 KiB</dd></div><div data-kind="css" data-bytes="77554"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>75.7 KiB</dd></div><div data-kind="js" data-bytes="100511"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>13 files</small></dt><dd>98.2 KiB</dd></div><div data-kind="icon" data-bytes="63016"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Tab icon<small>1 file</small></dt><dd>61.5 KiB</dd></div></dl>
+        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 66.1 KiB.</p>
+        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé, project pages, SQLite engine, and weather responses load separately and aren’t included.</p>
       </section>
     <section class="footprint-panel footprint-network" aria-labelledby="footprint-network-title">
       <p class="eyebrow">02 / NETWORK TRAIL</p>
       <h3 id="footprint-network-title">When does it reach out?</h3>
       <ol class="footprint-trail">
         <li><strong>Open the page</strong><p>HTML, CSS, JavaScript, and the tab icon all come from this site. No remote fonts, frameworks, or bundled analytics scripts.</p></li>
-        <li><strong>Play with pixels</strong><p>The wireframe and image comparison draw in your browser. The Flask request playground simulates responses locally; it doesn’t call the course backend.</p></li>
+        <li><strong>Play with pixels</strong><p>The wireframe, image comparison, and code traces run in your browser. Flask responses are simulated. SQLite loads its engine from this site only when you run your first query.</p></li>
         <li><strong>Ask for weather</strong><p>Fieldcast sends your city search to Open-Meteo and requests a forecast after you choose a match. It doesn’t request your device location.</p></li>
       </ol>
       <a class="text-link" href="https://maxfona.me/api/projects.json">Read the project catalog JSON ↗</a>
@@ -891,6 +1227,37 @@ window.PORTFOLIO_PROJECTS = [
       "TOPIC FILTERS",
       "SAVED PROGRESS"
     ]
+  },
+  {
+    "id": "portfolio",
+    "category": "web",
+    "index": "08",
+    "title": "Maxfona.me portfolio",
+    "shortTitle": "Personal portfolio",
+    "context": "Independent project · Public website",
+    "summary": "A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Canvas",
+      "Netlify"
+    ],
+    "role": "Designer and developer",
+    "bullets": [
+      "Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.",
+      "Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.",
+      "Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API."
+    ],
+    "takeaway": "A portfolio that shows the interaction and systems work instead of only listing it.",
+    "previewLabel": "Project and systems portfolio",
+    "accent": "mint",
+    "repo": "https://github.com/maxfona20/portfolio-site",
+    "artLines": [
+      "EXPLORATION / PROJECTS",
+      "TECHNICAL / LIVE DEMOS",
+      "PUBLIC JSON CATALOG"
+    ]
   }
 ];
 
@@ -965,42 +1332,53 @@ nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
 document.addEventListener('click',e=>{if(!e.target.closest('.top'))closeMenu();});
 document.querySelector('.top').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))closeMenu();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){closeMenu();$('menu-toggle').focus();}});
-const demoTabs=[...document.querySelectorAll('[data-demo-tab]')];
-const demoPanels=[...document.querySelectorAll('[data-demo-panel]')];
-function selectDemo(id,focus=false,record=false){
-  const tab=demoTabs.find(b=>b.dataset.demoTab===id);
-  if(!tab)return;
-  demoTabs.forEach(b=>{const selected=b===tab;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;});
-  demoPanels.forEach(panel=>{panel.hidden=panel.dataset.demoPanel!==id;});
-  if(record&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
-  if(focus)tab.focus({preventScroll:true});
-}
-demoPanels.forEach(panel=>{
-  panel.setAttribute('role','tabpanel');
-  panel.setAttribute('aria-labelledby','demo-tab-'+panel.dataset.demoPanel);
-  panel.tabIndex=0;
-});
-demoTabs.forEach((tab,index)=>{
-  tab.addEventListener('click',()=>selectDemo(tab.dataset.demoTab,false,true));
-  tab.addEventListener('keydown',event=>{
-    const last=demoTabs.length-1;
-    const next=event.key==='ArrowRight'?(index+1)%demoTabs.length:
-      event.key==='ArrowLeft'?(index-1+demoTabs.length)%demoTabs.length:
-      event.key==='Home'?0:event.key==='End'?last:-1;
-    if(next<0)return;
-    event.preventDefault();
-    selectDemo(demoTabs[next].dataset.demoTab,true,true);
+function bindPlaygroundTabs(tabSelector,panelSelector,readTab,readPanel,onSelect){
+  const tabs=[...document.querySelectorAll(tabSelector)];
+  const panels=[...document.querySelectorAll(panelSelector)];
+  function select(id,{focus=false,record=false}={}){
+    const tab=tabs.find(t=>readTab(t)===id);
+    if(!tab)return false;
+    tabs.forEach(t=>{const selected=t===tab;t.setAttribute('aria-selected',String(selected));t.tabIndex=selected?0:-1;});
+    panels.forEach(panel=>{panel.hidden=readPanel(panel)!==id;});
+    if(record&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+    if(focus)tab.focus({preventScroll:true});
+    if(onSelect)onSelect(id);
+    return true;
+  }
+  panels.forEach(panel=>{
+    const tab=tabs.find(t=>readTab(t)===readPanel(panel));
+    if(!tab)return;
+    panel.setAttribute('role','tabpanel');
+    panel.setAttribute('aria-labelledby',tab.id);
+    panel.tabIndex=0;
   });
-});
-selectDemo('lab');
+  tabs.forEach((tab,index)=>{
+    tab.addEventListener('click',()=>select(readTab(tab),{record:true}));
+    tab.addEventListener('keydown',event=>{
+      const last=tabs.length-1;
+      const next=event.key==='ArrowRight'?(index+1)%tabs.length:
+        event.key==='ArrowLeft'?(index-1+tabs.length)%tabs.length:
+        event.key==='Home'?0:event.key==='End'?last:-1;
+      if(next<0)return;
+      event.preventDefault();
+      select(readTab(tabs[next]),{focus:true,record:true});
+    });
+  });
+  return select;
+}
+let activePlayground='exploration';
+const selectPlayground=bindPlaygroundTabs('[data-playground-view-tab]','[data-playground-view]',tab=>tab.dataset.playgroundViewTab,panel=>panel.dataset.playgroundView,id=>{activePlayground=id;});
+const selectDemo=bindPlaygroundTabs('[data-demo-tab]','[data-demo-panel]',tab=>tab.dataset.demoTab,panel=>panel.dataset.demoPanel,()=>selectPlayground('technical'));
+selectDemo('arm64-demo');
+selectPlayground('exploration');
 if(window.initPortfolioWallet)window.initPortfolioWallet($('playground-wallet'));
-function go(id,record=true){const target=$(id);if(!target)return;const panel=target.closest('[data-demo-panel]');if(panel)selectDemo(panel.dataset.demoPanel);if(target.tagName==='DETAILS')target.open=true;if(record&&location.hash!=='#'+id)history.pushState(null,'','#'+id);target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({behavior:root.dataset.motion==='paused'?'instant':'smooth',block:'start'});}
+function go(id,record=true){const target=$(id);if(!target)return;const view=target.closest('[data-playground-view]');if(view)selectPlayground(view.dataset.playgroundView);const panel=target.closest('[data-demo-panel]');if(panel)selectDemo(panel.dataset.demoPanel);if(target.tagName==='DETAILS')target.open=true;if(record&&location.hash!=='#'+id)history.pushState(null,'','#'+id);target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({behavior:root.dataset.motion==='paused'?'instant':'smooth',block:'start'});}
 function route(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const aliases={'/projects':'notebook',projects:'work','/':'home',path:'skills'};go(aliases[id]||id,false);}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const id=a.getAttribute('href').slice(1);if(!$(id))return;e.preventDefault();go(id);});
 window.addEventListener('hashchange',route);route();
 let scrollFrame=0;
-const sectionIds=['work','experiments','about','contact'];
-function updateScroll(){scrollFrame=0;const max=document.documentElement.scrollHeight-innerHeight;const percent=max>0?Math.min(1,Math.max(0,scrollY/max)):0;$('scroll-progress').style.transform=`scaleX(${percent})`;let active='';sectionIds.forEach(id=>{if($(id).getBoundingClientRect().top<180)active=id;});if(percent>.995&&scrollY>0)active='contact';nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+const sectionIds=['experiments','about','contact'];
+function updateScroll(){scrollFrame=0;const max=document.documentElement.scrollHeight-innerHeight;const percent=max>0?Math.min(1,Math.max(0,scrollY/max)):0;$('scroll-progress').style.transform=`scaleX(${percent})`;let active='';sectionIds.forEach(id=>{if($(id).getBoundingClientRect().top<180)active=id;});if(active==='experiments'&&activePlayground==='exploration')active='work';if(percent>.995&&scrollY>0)active='contact';nav.querySelectorAll('a').forEach(a=>{if(a.hash==='#'+active)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
 function scheduleScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);}
 window.addEventListener('scroll',scheduleScroll,{passive:true});window.addEventListener('resize',scheduleScroll,{passive:true});if('ResizeObserver'in window)new ResizeObserver(scheduleScroll).observe(document.body);scheduleScroll();
 // Persist only validated IDs. Broken or blocked storage never prevents browsing.
@@ -1027,7 +1405,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',
 function openProject(id){const p=projects.find(p=>p.id===id);if(!p)return;const host=$('case-content');host.replaceChildren();$('case-context').textContent=p.index+' / '+p.context;const h=el('h2',p.title);h.id='project-dialog-title';host.append(h,el('p',p.summary,'case-summary'));const tags=el('div',undefined,'tags');p.tags.forEach(t=>tags.append(el('span',t,'tag')));host.append(tags,el('p',p.role,'case-role'));const notes=el('div',undefined,'case-notes');notes.append(el('h3','What I worked on'));const ul=el('ul');p.bullets.forEach(t=>ul.append(el('li',t)));notes.append(ul);host.append(notes,el('p',p.takeaway,'case-takeaway'));const actions=el('div',undefined,'case-actions');const save=el('button','Save this project ◇','btn');save.dataset.save=p.id;save.type='button';actions.append(save);if(p.id==='flask'){const button=el('button','Try the request playground ↗','btn primary');button.addEventListener('click',()=>{closeDialog($('project-dialog'));go('lab');});actions.append(button);}if(p.casePath){const full=el('a','Open full case study ↗','text-link');full.href=location.protocol==='file:'?'https://maxfona.me/'+p.casePath:p.casePath;actions.append(full);}if(p.demoHref&&p.id!=='flask'){const demo=el('button',p.id==='fieldcast'?'Try live weather ↗':p.id==='venmo'?'Try the sample wallet ↗':'Try the image comparison ↗','btn primary');demo.type='button';demo.addEventListener('click',()=>{closeDialog($('project-dialog'));go(p.demoHref.slice(1));});actions.append(demo);}if(p.repo){const gh=el('a','View project source ↗','text-link');gh.href=p.repo;gh.target='_blank';gh.rel='noopener noreferrer';gh.setAttribute('aria-label','View '+p.title+' source (new tab)');actions.append(gh);}host.append(actions);if(p.id==='ai'){const process=el('div',undefined,'production-flow');process.append(el('p','THE CONTENT WORKFLOW','eyebrow'));const ol=el('ol');['Script & plan','Generate visuals','Create voice','Edit & publish'].forEach((v,i)=>{const li=el('li');li.append(el('span',String(i+1).padStart(2,'0'),'mono'),el('strong',v));ol.append(li);});process.append(ol);host.append(process);}updateSaved();openDialog($('project-dialog'));$('project-dialog').scrollTop=0;}
 document.querySelectorAll('[data-case]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.case)));
 // Command menu can search project names as well as sections and actions.
-const commands=[{label:'Selected work',hint:'SECTION',run:()=>go('work')},{label:'Featured Flask case study',hint:'SECTION',run:()=>go('flask-case')},{label:'All playground demos',hint:'SECTION',run:()=>go('experiments')},{label:'Request playground',hint:'TRY IT',run:()=>go('lab')},{label:'Sample wallet',hint:'TRY IT',run:()=>go('wallet-demo')},{label:'ARM64 image comparison',hint:'TRY IT',run:()=>go('arm64-demo')},{label:'Live Fieldcast weather',hint:'TRY IT',run:()=>go('fieldcast-demo')},{label:'Project catalog API',hint:'SECTION',run:()=>go('project-api')},{label:'About Max',hint:'SECTION',run:()=>go('about')},{label:'Experience',hint:'SECTION',run:()=>go('experience')},{label:'Skills & certifications',hint:'SECTION',run:()=>go('skills')},{label:'Contact',hint:'SECTION',run:()=>go('contact')},{label:'Download résumé',hint:'PDF',run:()=>document.querySelector('.hero a[download]').click()},{label:'Saved projects',hint:'SHORTLIST',run:()=>{$('project-search').value='';setFilter('saved');go('work');}},{label:'Switch color theme',hint:'APPEARANCE',run:()=>$('theme-toggle').click()},{label:'Pause or resume motion',hint:'PREFERENCE',run:()=>$('motion-toggle').click()},{label:'Local project notebook',hint:'LOCAL DEMO',run:()=>go('notebook')},{label:'Surprise me',hint:'RANDOM PROJECT',run:()=>openProject(projects[Math.floor(Math.random()*projects.length)].id)},...projects.map(p=>({label:p.title,hint:'PROJECT',run:()=>openProject(p.id)}))];
+const commands=[{label:'Selected work',hint:'SECTION',run:()=>go('work')},{label:'Featured Flask case study',hint:'SECTION',run:()=>go('flask-case')},{label:'Playground exploration',hint:'SECTION',run:()=>go('exploration')},{label:'Technical demos',hint:'SECTION',run:()=>go('technical')},{label:'C++ and data types',hint:'TRY IT',run:()=>go('cpp-demo')},{label:'Graph algorithms and data structures',hint:'TRY IT',run:()=>go('algorithms-demo')},{label:'SQLite query lab',hint:'TRY IT',run:()=>go('sql-demo')},{label:'Request playground',hint:'TRY IT',run:()=>go('lab')},{label:'Sample wallet',hint:'TRY IT',run:()=>go('wallet-demo')},{label:'ARM64 image comparison',hint:'TRY IT',run:()=>go('arm64-demo')},{label:'Live Fieldcast weather',hint:'TRY IT',run:()=>go('fieldcast-demo')},{label:'Project catalog API',hint:'SECTION',run:()=>go('project-api')},{label:'About Max',hint:'SECTION',run:()=>go('about')},{label:'Experience',hint:'SECTION',run:()=>go('experience')},{label:'Skills & certifications',hint:'SECTION',run:()=>go('skills')},{label:'Contact',hint:'SECTION',run:()=>go('contact')},{label:'Download résumé',hint:'PDF',run:()=>document.querySelector('.hero a[download]').click()},{label:'Saved projects',hint:'SHORTLIST',run:()=>{$('project-search').value='';setFilter('saved');go('work');}},{label:'Switch color theme',hint:'APPEARANCE',run:()=>$('theme-toggle').click()},{label:'Pause or resume motion',hint:'PREFERENCE',run:()=>$('motion-toggle').click()},{label:'Local project notebook',hint:'LOCAL DEMO',run:()=>go('notebook')},{label:'Surprise me',hint:'RANDOM PROJECT',run:()=>openProject(projects[Math.floor(Math.random()*projects.length)].id)},...projects.map(p=>({label:p.title,hint:'PROJECT',run:()=>openProject(p.id)}))];
 function renderCommands(){const q=$('command-input').value.trim().toLowerCase();$('command-list').replaceChildren();commands.filter(c=>c.label.toLowerCase().includes(q)&&!(c.hint==='PREFERENCE'&&motionQuery.matches)).forEach(c=>{const li=el('li'),b=el('button');b.type='button';b.append(el('span',c.label),el('small',c.hint));b.addEventListener('click',()=>{closeDialog($('command-dialog'));c.run();});li.append(b);$('command-list').append(li);});$('command-empty').hidden=$('command-list').children.length>0;}
 function openCommands(){if($('command-dialog').open){closeDialog($('command-dialog'));return;}$('command-input').value='';renderCommands();openDialog($('command-dialog'));$('command-input').focus();}
 $('command-open').addEventListener('click',openCommands);$('command-input').addEventListener('input',renderCommands);
@@ -1965,6 +2343,490 @@ const safeWrite = (key,value) => {try {localStorage.setItem(key,value);return tr
     render();
     status.textContent = `Temperatures shown in ${unit === 'f' ? 'Fahrenheit' : 'Celsius'}.`;
   }));
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const root = document.getElementById('arm64-trace');
+  if (!root) return;
+  const panel = root.querySelector('[data-trace-panel]');
+  const instructions = [...root.querySelectorAll('.arm-trace__instructions > li')];
+  const states = [
+    [0, 0, 0, 27, '', 'X0 points to an array of 32-bit integers. The second element starts at 27.'],
+    [1, 0, 0, 27, 'w1', 'MOV sets W1 to 1, the index of the second element.'],
+    [1, 27, 0, 27, 'w2', 'LDR zero-extends W1, shifts it left two places (1 × 4 bytes), and adds it to X0. It loads the 32-bit value 27 from address 0x1004 into W2.'],
+    [1, 27, 32, 27, 'w3', 'ADD puts 27 + 5 in W3. Memory at 0x1004 still holds 27.'],
+    [1, 27, 32, 32, 'memory', 'STR writes the 32-bit value in W3 back to address 0x1004. The array now holds 12, 32, and 41.']
+  ];
+  const rows = ['w1','w2','w3'].map(r => root.querySelector('[data-trace-register="' + r + '"]'));
+  rows.push(root.querySelector('[data-trace-memory]'));
+  const count = root.querySelector('[data-trace-count]');
+  const note = root.querySelector('[data-trace-note]');
+  const next = root.querySelector('[data-trace-action="next"]');
+  const prev = root.querySelector('[data-trace-action="previous"]');
+  const last = states.length - 1;
+  let index = 0;
+  function render() {
+    const state = states[index];
+    rows.forEach((row, i) => {
+      row.querySelector('[data-trace-value]').textContent = state[i];
+      row.classList.toggle('is-changed', (row.dataset.traceRegister || 'memory') === state[4]);
+    });
+    instructions.forEach((item, i) => {
+      if (i + 1 === index) item.setAttribute('aria-current','step');
+      else item.removeAttribute('aria-current');
+    });
+    count.textContent = 'Step ' + index + ' of ' + last;
+    note.textContent = state[5];
+    next.setAttribute('aria-disabled', String(index === last));
+    prev.setAttribute('aria-disabled', String(index === 0));
+  }
+  root.querySelector('.arm-trace__buttons').addEventListener('click', event => {
+    const button = event.target.closest('[data-trace-action]');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+    switch(button.dataset.traceAction) {
+      case 'next': index++; break;
+      case 'previous': index--; break;
+      case 'reset': index = 0; break;
+      default: return;
+    }
+    render();
+  });
+  render();
+  panel.hidden = false;
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const root = document.getElementById('cpp-demo');
+  if (!root) return;
+  const find = s => root.querySelector(s);
+  const form = find('[data-cpp-form]');
+  const result = find('[data-cpp-result]');
+  const status = find('[data-cpp-status]');
+  const types = {
+    i8: ['std::int8_t', 8, true], u8: ['std::uint8_t', 8, false],
+    i16: ['std::int16_t', 16, true], i32: ['std::int32_t', 32, true],
+    u32: ['std::uint32_t', 32, false],
+    f32: ['float', 32, 'float'], f64: ['double', 64, 'float'],
+  };
+  const typeInput = find('#cpp-type');
+  const valueInput = find('#cpp-value');
+  const show = (key, text) => { find('[data-cpp-'+key+']').textContent = text; };
+  const integer = /^[-+]?[0-9]+$/;
+  const decimal = /^[-+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:e[-+]?[0-9]+)?$/i;
+  const floatingValue = n => Object.is(n, -0) ? '−0' : String(n).replace('-', '−');
+  const withMinus = n => String(n).replace('-', '−');
+  const decimalView = (n,width) => width === 64 && Number.isFinite(n) && !Number.isInteger(n)
+    ? n.toPrecision(17).replace('-', '−') : floatingValue(n);
+  function bounds(width, signed) {
+    const top = 1n << BigInt(signed ? width-1 : width);
+    return [signed ? -top : 0n, top-1n];
+  }
+  function inspect() {
+    const [type, width, kind] = types[typeInput.value];
+    const bytes = width / 8;
+    const raw = valueInput.value.trim();
+    const asFloat = kind === 'float';
+    const signed = kind === true;
+    const [min, max] = bounds(width, signed);
+    const count = bytes === 1 ? 'byte' : 'bytes';
+    const range = asFloat ? '±'+(width===32?'3.40 × 10³⁸':'1.80 × 10³⁰⁸')+' (approx.)' : withMinus(min)+' to '+withMinus(max);
+    show('width', width+' bits · '+bytes+' '+count);
+    show('range', range);
+    show('decl', type+' values[3];');
+    root.querySelectorAll('[data-cpp-offset]').forEach(node => {
+      const offset = Number(node.dataset.cppOffset) * bytes;
+      node.textContent = 'byte +'+offset;
+    });
+    show('size','Array elements are adjacent. Each step is '+bytes+' '+count+', so all three values occupy '+(bytes*3)+' bytes (assuming 8 bits per byte).');
+    show('layout',asFloat ? (width===32?'IEEE 754 binary32 · 1 sign, 8 exponent, 23 fraction bits':'IEEE 754 binary64 · 1 sign, 11 exponent, 52 fraction bits') :
+      signed ? 'Signed · two’s complement' : 'Unsigned · all bits encode magnitude');
+    let bits, stored, note;
+    try {
+      if (asFloat) {
+        if (!decimal.test(raw) || raw.length > 40) throw Error('Enter a decimal number, such as 0.1.');
+        const parsed = Number(raw);
+        if (!Number.isFinite(parsed)) throw Error('Enter a finite value within the supported decimal range.');
+        const buffer = new DataView(new ArrayBuffer(bytes));
+        stored = width === 32 ? Math.fround(parsed) : parsed;
+        if (width === 32) {
+          buffer.setFloat32(0, stored);
+          bits = BigInt(buffer.getUint32(0));
+        } else {
+          buffer.setFloat64(0, stored);
+          bits = buffer.getBigUint64(0);
+        }
+        if (!Number.isFinite(stored)) note = 'This decimal is too large for binary32 and rounds to '+floatingValue(stored)+'.';
+        else if (width === 32 && !Object.is(stored, parsed)) note = 'The browser rounds this value to binary32. Compare the decimal view with the input.';
+        else note = 'Showing the '+(width === 32 ? 'binary32' : 'binary64')+' encoding of this decimal input.';
+      } else {
+        if (!integer.test(raw) || raw.length > 40) throw Error('Enter a whole decimal number for this integer type.');
+        stored = BigInt(raw);
+        if (stored < min || stored > max) throw Error('Out of range for '+type+'. Allowed: '+range+'.');
+        bits = BigInt.asUintN(width, stored);
+        note = signed && stored < 0n ? 'The leading 1 represents a negative value in this signed two’s-complement type.' : 'This value fits within the selected integer type.';
+      }
+    } catch (error) {
+      status.textContent = error.message;
+      status.dataset.error = 'true';
+      valueInput.setAttribute('aria-invalid','true');
+      for (const key of ['stored','hex','bits','bytes']) show(key,'—');
+      return;
+    }
+    status.dataset.error = 'false';
+    valueInput.removeAttribute('aria-invalid');
+    status.textContent = note;
+    const hex = bits.toString(16).toUpperCase().padStart(bytes*2, '0');
+    show('stored', asFloat ? decimalView(stored,width) : withMinus(stored));
+    show('hex','0x'+hex);
+    show('bits',bits.toString(2).padStart(width,'0').match(/.{8}/g).join(' '));
+    show('bytes',hex.match(/.{2}/g).reverse().join(' '));
+  }
+  form.addEventListener('submit', e => { e.preventDefault(); inspect(); });
+  typeInput.addEventListener('change',inspect);
+  root.querySelectorAll('[data-cpp-example]').forEach(button => button.addEventListener('click',() => {
+    [typeInput.value,valueInput.value] = button.dataset.cppExample.split('|');
+    inspect();
+  }));
+  inspect();
+  form.hidden = status.hidden = result.hidden = false;
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const root = document.getElementById('algorithms-demo');
+  if (!root) return;
+  const get = selector => root.querySelector(selector);
+  const nodes = { A:[32,117], B:[142,40], C:[135,155], D:[247,116], E:[240,202], F:[356,133] };
+  const vertices = Object.keys(nodes);
+  const edges = [
+    ['A','B',9], ['A','C',2], ['B','F',2], ['C','D',1],
+    ['C','E',4], ['D','F',1], ['E','F',2]
+  ];
+  const graph = Object.fromEntries(vertices.map(node => [node, []]));
+  for (const [a,b,weight] of edges) {
+    graph[a].push([b,weight]);
+    graph[b].push([a,weight]);
+  }
+  for (const list of Object.values(graph)) list.sort(([a],[b])=>a.localeCompare(b));
+
+  // Dijkstra uses a binary min-heap; old entries are discarded when popped.
+  const before = (a,b) => a.cost===b.cost ? a.node.localeCompare(b.node)<0 : a.cost<b.cost;
+  class MinHeap {
+    items = [];
+    push(entry) {
+      const h=this.items; let i=h.push(entry)-1;
+      while(i>0) {
+        const parent=(i-1)>>1;
+        if(!before(h[i],h[parent])) break;
+        [h[i],h[parent]]=[h[parent],h[i]]; i=parent;
+      }
+    }
+    pop() {
+      const h=this.items;
+      if(!h.length) return undefined;
+      const first=h[0], last=h.pop();
+      if(h.length) {
+        h[0]=last;
+        for(let i=0;;) {
+          let low=i, left=2*i+1, right=left+1;
+          if(left<h.length&&before(h[left],h[low])) low=left;
+          if(right<h.length&&before(h[right],h[low])) low=right;
+          if(low===i) break;
+          [h[i],h[low]]=[h[low],h[i]]; i=low;
+        }
+      }
+      return first;
+    }
+  }
+
+  function compute(start,goal,weighted) {
+    const value=Object.fromEntries(vertices.map(node=>[node,Infinity]));
+    value[start]=0;
+    const parent={}, processed=[], seen=new Set(), trace=[], queue=[start];
+    const heap=new MinHeap();
+    let queueHead=0;
+    if(weighted) heap.push({node:start,cost:0});
+    function frame(message,current=null,path=[]) {
+      const pending=weighted?heap.items.filter(x=>x.cost===value[x.node]&&!seen.has(x.node)).sort((a,b)=>before(a,b)?-1:before(b,a)?1:0).map(x=>x.node+' ('+x.cost+')'):queue.slice(queueHead);
+      trace.push({message,current,path,pending,processed:[...processed],value:{...value},parent:{...parent}});
+    }
+    frame('Start at '+start+'. '+(weighted?'Prioritize lowest tentative cost.':'Use a first-in, first-out queue.'));
+    for(let entry; (entry=weighted?heap.pop():queue[queueHead++])!==undefined;) {
+      const node=weighted?entry.node:entry;
+      if(weighted&&(entry.cost!==value[node]||seen.has(node))) continue;
+      processed.push(node); seen.add(node);
+      if(node===goal) {
+        const path=[node];
+        while(path[0]!==start) path.unshift(parent[path[0]]);
+        const cost=path.slice(1).reduce((sum,next,i)=>sum+graph[path[i]].find(([n])=>n===next)[1],0);
+        frame('Route: '+path.join(' → ')+'. '+(path.length-1)+' '+(path.length===2?'hop':'hops')+', total weight '+cost+'. '+(weighted?'Lowest total weight.':'Fewest hops; weights did not affect the search.'),node,path);
+        break;
+      }
+      const updated=[];
+      for(const [neighbor,weight] of graph[node]) {
+        const next=value[node]+(weighted?weight:1);
+        if(seen.has(neighbor)||next>=value[neighbor]) continue;
+        value[neighbor]=next; parent[neighbor]=node;
+        updated.push(neighbor+' ('+next+')');
+        if(weighted) heap.push({node:neighbor,cost:next});
+        else queue.push(neighbor);
+      }
+      const message=(weighted?'Settle ':'Process ')+node+'. '+(updated.length?(weighted?'Relax edges to ':'Discover ')+updated.join(', ')+'.':'No improvements to neighboring vertices.');
+      frame(message,node);
+    }
+    return trace;
+  }
+
+  const svg=get('svg'), graphNodes=new Map(), graphEdges=[];
+  const NS='http://www.w3.org/2000/svg';
+  const addSvg=(tag,attrs,text)=>{
+    const node=document.createElementNS(NS,tag);
+    Object.entries(attrs).forEach(([name,value])=>node.setAttribute(name,value));
+    if(text!==undefined) node.textContent=text;
+    svg.append(node);
+    return node;
+  };
+  for(const [a,b,weight] of edges) {
+    const [x1,y1]=nodes[a], [x2,y2]=nodes[b];
+    const line=addSvg('line',{x1,y1,x2,y2,class:'algo-edge'});
+    graphEdges.push({a,b,line});
+    addSvg('text',{x:(x1+x2)/2,y:(y1+y2)/2-6,class:'algo-edge-label'},String(weight));
+  }
+  for(const [node,[cx,cy]] of Object.entries(nodes)) {
+    const circle=addSvg('circle',{cx,cy,r:17,class:'algo-vertex'});
+    addSvg('text',{x:cx,y:cy+1,class:'algo-node-label'},node);
+    graphNodes.set(node,circle);
+  }
+  get('[data-algo-edges]').textContent=edges.map(([a,b,w])=>a+'–'+b+': '+w).join('; ')+'.';
+  const mode=get('#algo-mode'), start=get('#algo-start'), goal=get('#algo-goal');
+  const buttons=[...root.querySelectorAll('[data-algo-step]')];
+  const end=get('[data-algo-end]'), reset=get('[data-algo-reset]');
+  const tbody=get('tbody');
+  const tableRows=Object.fromEntries(vertices.map(node=>{
+    const tr=tbody.insertRow(),th=document.createElement('th');
+    th.scope='row'; th.textContent=node; tr.append(th);
+    return [node,{tr,value:tr.insertCell(),parent:tr.insertCell()}];
+  }));
+  for(const select of [start,goal]) select.append(...vertices.map(n=>new Option(n,n)));
+  start.value='A'; goal.value='F';
+  let index=0, weighted=false, frames;
+  const by=selector=>get('[data-algo-'+selector+']');
+  function render() {
+    const f=frames[index];
+    by('status').textContent=f.message;
+    by('counter').textContent='Step '+index+' of '+(frames.length-1);
+    by('frontier-name').textContent=weighted?'Priority queue':'Queue';
+    by('visited-name').textContent=weighted?'Settled':'Processed';
+    by('frontier').textContent=f.pending.join(' → ')||'Empty';
+    by('visited').textContent=f.processed.join(' → ')||'None';
+    by('distance').textContent=weighted?'Weight':'Hops';
+    by('complexity').textContent=weighted?'Data structure: binary min-heap. Search time: O((V + E) log V), not counting trace rendering; the priority queue picks the cheapest tentative vertex.':'Data structure: FIFO queue. Search time: O(V + E) using adjacency lists, not counting trace rendering; the queue explores one hop level at a time.';
+    for(const [node,circle] of graphNodes) {
+      const row=tableRows[node];
+      row.value.textContent=Number.isFinite(f.value[node])?f.value[node]:'—';
+      row.parent.textContent=f.parent[node]||'—';
+      row.tr.classList.toggle('is-current',node===f.current);
+      circle.classList.toggle('is-found',Number.isFinite(f.value[node]));
+      circle.classList.toggle('is-settled',f.processed.includes(node));
+      circle.classList.toggle('is-current',node===f.current);
+      circle.classList.toggle('is-path',f.path.includes(node));
+    }
+    for(const {a,b,line} of graphEdges) line.classList.toggle('is-path',f.path.some((node,i)=>i>0&&((node===a&&f.path[i-1]===b)||(node===b&&f.path[i-1]===a))));
+    buttons[0].disabled=index===0;
+    buttons[1].disabled=end.disabled=index===frames.length-1;
+    reset.disabled=index===0;
+  }
+  function setup() {
+    weighted=mode.value==='dijkstra';
+    frames=compute(start.value,goal.value,weighted);
+    index=0; render();
+  }
+  get('form').addEventListener('submit',event=>event.preventDefault());
+  [mode,start,goal].forEach(select=>select.addEventListener('change',setup));
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    index=Math.min(frames.length-1,Math.max(0,index+Number(button.dataset.algoStep))); render();
+  }));
+  end.addEventListener('click',()=>{index=frames.length-1;render();});
+  reset.addEventListener('click',()=>{index=0;render();});
+  setup();
+  get('[data-algo-fallback]').hidden=true;
+  get('[data-algo-board]').hidden=false;
+})();
+
+</script><script>
+(() => {
+  'use strict';
+  const root = document.querySelector('#sql-demo');
+  if (!root) return;
+
+  const presets = {
+    filter: {
+      statement: 'SELECT title, score\nFROM projects\nWHERE score >= :minimum\nORDER BY score DESC, title;',
+      note: 'Filter the rows, then order the results by score. The score is a bound parameter, not concatenated into the SQL.',
+      hasParameter: true
+    },
+    join: {
+      statement: 'SELECT p.title, t.label AS track, p.score\nFROM projects AS p\nJOIN tracks AS t ON t.id = p.track_id\nORDER BY t.label, p.title;',
+      note: 'Match each project’s track_id to the primary key in tracks. This brings the readable track name into the result.'
+    },
+    group: {
+      statement: 'SELECT t.label AS track, COUNT(p.id) AS projects,\n       ROUND(AVG(p.score), 1) AS average_score\nFROM tracks AS t\nLEFT JOIN projects AS p ON p.track_id = t.id\nGROUP BY t.id, t.label\nORDER BY projects DESC, track;',
+      note: 'Summarize projects by track. LEFT JOIN keeps empty tracks; COUNT(p.id) is zero there, and AVG returns NULL.'
+    },
+    index: {
+      statement: 'EXPLAIN QUERY PLAN\nSELECT title FROM projects\nWHERE score >= :minimum\nORDER BY score DESC;',
+      note: 'Inspect how SQLite plans a lookup. SEARCH … USING INDEX means SQLite can use the score index rather than scan every project.',
+      hasParameter: true
+    }
+  };
+
+  const seed = `CREATE TABLE tracks (id INTEGER PRIMARY KEY, label TEXT NOT NULL);
+CREATE TABLE projects (id INTEGER PRIMARY KEY, title TEXT NOT NULL, track_id INTEGER NOT NULL REFERENCES tracks(id), score INTEGER NOT NULL);
+CREATE INDEX idx_projects_score ON projects(score);
+INSERT INTO tracks VALUES (1, 'Systems'), (2, 'Web'), (3, 'Data'), (4, 'Mobile');
+INSERT INTO projects VALUES
+ (1, 'Pixel Lab', 1, 92), (2, 'Tile Sketch', 1, 80),
+ (3, 'Weather Map', 2, 88), (4, 'Campus Atlas', 2, 72),
+ (5, 'SQLite Notes', 3, 91), (6, 'Route Report', 3, 63);
+PRAGMA query_only = ON;`;
+
+  const form = root.querySelector('form');
+  const controls = form.querySelector('fieldset');
+  const select = root.querySelector('#sql-demo-preset');
+  const minimum = root.querySelector('#sql-demo-min');
+  const parameter = root.querySelector('.sql-demo-parameter');
+  const code = root.querySelector('.sql-demo-code');
+  const note = root.querySelector('.sql-demo-note');
+  const status = root.querySelector('.sql-demo-status');
+  const results = root.querySelector('.sql-demo-results');
+  const run = form.querySelector('button[type="submit"]');
+  let loading = null;
+  let request = 0;
+  let busy = false;
+
+  function make(tag, content) {
+    const element = document.createElement(tag);
+    if (content !== undefined) element.textContent = content;
+    return element;
+  }
+
+  function loadLoader() {
+    if (typeof window.initSqlJs === 'function') return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = new URL('vendor/sqlite-loader.js', document.baseURI).href;
+      script.onload = () => typeof window.initSqlJs === 'function' ? resolve() : reject(new Error('SQLite loader unavailable'));
+      script.onerror = () => { script.remove(); reject(new Error('SQLite loader unavailable')); };
+      document.head.append(script);
+    });
+  }
+
+  async function openDatabase() {
+    if (!loading) {
+      loading = (async () => {
+        const [response] = await Promise.all([
+          fetch(new URL('vendor/sqlite.wasm.gz', document.baseURI), { credentials: 'same-origin' }),
+          loadLoader()
+        ]);
+        if (!response.ok || !response.body) throw new Error('SQLite binary unavailable');
+        const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+        const wasmBinary = new Uint8Array(await new Response(stream).arrayBuffer());
+        const SQL = await window.initSqlJs({ wasmBinary });
+        const db = new SQL.Database();
+        try { db.run(seed); }
+        catch (error) { db.close(); throw error; }
+        return db;
+      })().catch(error => { loading = null; throw error; });
+    }
+    return loading;
+  }
+
+  function clearResults() {
+    results.replaceChildren();
+    results.hidden = true;
+  }
+
+  function syncPreset() {
+    const preset = presets[select.value];
+    if (!preset) return;
+    request++;
+    code.textContent = preset.statement;
+    note.textContent = preset.note;
+    parameter.hidden = !preset.hasParameter;
+    minimum.disabled = !preset.hasParameter;
+    clearResults();
+    status.textContent = 'Press Run query to see the result.';
+  }
+
+  function drawTable(columns, rows) {
+    const table = make('table');
+    table.append(make('caption', 'SQLite query results'));
+    const titles = make('tr');
+    for (const name of columns) {
+      const heading = make('th', name);
+      heading.scope = 'col';
+      titles.append(heading);
+    }
+    const head = make('thead');
+    head.append(titles);
+    const body = make('tbody');
+    for (const row of rows) {
+      const tr = make('tr');
+      for (const cell of row) tr.append(make('td', cell === null ? 'NULL' : String(cell)));
+      body.append(tr);
+    }
+    table.append(head, body);
+    results.replaceChildren(table);
+    results.hidden = false;
+  }
+
+  select.addEventListener('change', syncPreset);
+  minimum.addEventListener('change', syncPreset);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    const preset = presets[select.value];
+    if (!preset) return;
+    if (location.protocol === 'file:') {
+      status.textContent = 'SQLite is unavailable in the standalone file. Open the hosted site to run this query.';
+      return;
+    }
+    if (typeof WebAssembly === 'undefined' || typeof DecompressionStream !== 'function') {
+      status.textContent = 'This browser cannot load the local SQLite engine. The SQL example is still available above.';
+      return;
+    }
+    const params = preset.hasParameter ? { ':minimum': Number(minimum.value) } : undefined;
+    const id = ++request;
+    const first = !loading;
+    busy = true;
+    run.disabled = true;
+    clearResults();
+    status.textContent = first ? 'Loading the local SQLite engine…' : 'Running the query…';
+    try {
+      const db = await openDatabase();
+      if (id !== request) return;
+      const query = db.prepare(preset.statement);
+      try {
+        if (params) query.bind(params);
+        const columns = query.getColumnNames();
+        const rows = [];
+        while (query.step()) rows.push(query.get());
+        if (rows.length) drawTable(columns, rows);
+        status.textContent = rows.length ? `SQLite returned ${rows.length} row${rows.length === 1 ? '' : 's'}.` : 'SQLite returned no matching rows. Try another minimum score.';
+      } finally { query.free(); }
+    } catch {
+      if (id === request) status.textContent = 'Could not run SQLite. Check your connection and try again; no sample results were substituted.';
+    } finally {
+      busy = false;
+      run.disabled = false;
+    }
+  });
+  controls.disabled = false;
 })();
 
 </script>

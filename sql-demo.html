@@ -1,0 +1,46 @@
+<section class="section wrap sql-demo" id="sql-demo" aria-labelledby="sql-demo-heading">
+  <div class="section-marker mono"><span>DATABASE LAB</span><span>SQLITE / WEBASSEMBLY</span></div>
+  <div class="section-head">
+    <h2 id="sql-demo-heading">Ask the <em>database.</em></h2>
+    <p>Run SQL on a small, fictional project catalog. SQLite runs in your browser, and the page only downloads the engine when you first run a query.</p>
+  </div>
+  <div class="sql-demo-board">
+    <form class="sql-demo-form">
+      <fieldset disabled>
+        <legend class="sr-only">Run a sample SQL query</legend>
+        <div class="sql-demo-controls">
+          <div><label for="sql-demo-preset">Choose a query</label>
+            <select id="sql-demo-preset">
+              <option value="filter">SELECT · filter and sort</option>
+              <option value="join">JOIN · connect two tables</option>
+              <option value="group">GROUP BY · summarize rows</option>
+              <option value="index">EXPLAIN QUERY PLAN · inspect an index</option>
+            </select>
+          </div>
+          <div class="sql-demo-parameter"><label for="sql-demo-min">Minimum score</label>
+            <select id="sql-demo-min"><option value="60">60</option><option value="75" selected>75</option><option value="85">85</option><option value="92">92</option><option value="100">100</option></select>
+          </div>
+          <button type="submit" class="btn primary">Run query <span aria-hidden="true">↗</span></button>
+        </div>
+      </fieldset>
+    </form>
+    <div class="sql-demo-grid">
+      <div class="sql-demo-query"><p class="eyebrow">QUERY PREVIEW</p><pre><code class="sql-demo-code">SELECT title, score
+FROM projects
+WHERE score &gt;= :minimum
+ORDER BY score DESC, title;</code></pre>
+        <p class="sql-demo-note">Filter the rows, then order the results by score. The score is a bound parameter, not concatenated into the SQL.</p>
+      </div>
+      <div class="sql-demo-output">
+        <p class="eyebrow">RESULT</p>
+        <p class="sql-demo-status" role="status">Pick a query and press Run. No live portfolio data is used.</p>
+        <div class="sql-demo-results" hidden></div>
+      </div>
+    </div>
+    <details class="sql-demo-schema"><summary>Look inside the sample schema</summary><pre><code>tracks(id PRIMARY KEY, label)
+projects(id PRIMARY KEY, title, track_id REFERENCES tracks(id), score)
+INDEX idx_projects_score ON projects(score)</code></pre></details>
+    <noscript><p>Enable JavaScript to run a query in the hosted portfolio.</p></noscript>
+    <p class="sql-demo-credit">Runs locally with <a href="https://github.com/sql-js/sql.js">sql.js</a> and a read-only query menu. Nothing is uploaded.</p>
+  </div>
+</section>

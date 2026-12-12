@@ -165,3 +165,25 @@ html[data-motion=paused]{scroll-behavior:auto}html[data-motion=paused] *,html[da
 @media(max-width:800px){.enhanced .playground-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:370px){.enhanced .playground-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.playground{display:none!important}}
+
+/* Playground top-level views: portfolio work and hands-on technical subjects. */
+.enhanced .playground-view-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.playground-view-tabs button{display:grid;gap:1px;min-height:58px;align-content:center;padding:8px 12px;text-align:left;border-radius:8px;border:1px solid var(--line);color:var(--text)}
+.playground-view-tabs button>span{font-size:clamp(1rem,2vw,1.22rem);font-weight:700;letter-spacing:-.02em}
+.playground-view-tabs button>small{font-size:clamp(.67rem,1.5vw,.82rem);opacity:.85}
+.playground-view-tabs button:hover{border-color:var(--accent)}
+.playground-view-tabs button[aria-selected="true"]{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+#experiments .playground-view[hidden]{display:none!important}
+.exploration-view{padding:clamp(14px,3vw,34px)}
+.exploration-intro{margin:0 0 24px}
+.exploration-intro h2{font-size:clamp(1.9rem,4.5vw,3.9rem);margin:0;line-height:1.05}
+.exploration-intro .eyebrow{margin:0 0 6px}
+.exploration-work .feature-case{background:var(--bg);margin-bottom:32px}
+.exploration-work .work-foot{margin-bottom:0}
+.technical-intro{padding:clamp(14px,3vw,28px);border-bottom:1px solid var(--line)}
+.technical-intro .eyebrow{margin:0}.technical-intro h3{margin:3px 0;font-size:clamp(1.35rem,3vw,2rem)}.technical-intro p:not(.eyebrow){color:var(--muted);margin:4px 0;max-width:72ch;font-size:.91rem}
+#demo-pane-arm64-demo>#arm64-demo{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.enhanced #playground-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:810px){.enhanced #playground-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:370px){.enhanced #playground-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#demo-pane-sql-demo .sql-demo-results th{white-space:nowrap}

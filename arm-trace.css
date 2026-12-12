@@ -1,0 +1,23 @@
+.arm-trace { --trace-gap:clamp(.8rem,2vw,1.5rem); max-width:920px; margin:2.5rem auto 0; scroll-margin-top:6rem; color:var(--text); }
+.arm-trace [hidden] { display:none !important; }
+.arm-trace__header h2 { font-size:clamp(1.6rem,4.2vw,3rem); letter-spacing:-.04em; line-height:1.08; margin:.2em 0; }
+.arm-trace__header > p:last-child,.arm-trace__note { color:var(--muted); max-width:75ch; font-size:.9rem; }
+.arm-trace__panel { padding:var(--trace-gap); border:1px solid var(--line); border-radius:9px; background:var(--surface); }
+.arm-trace__body { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.04fr); gap:var(--trace-gap); }
+.arm-trace__body h3,.arm-trace__table caption { text-align:left; font-size:.89rem; font-weight:700; margin:0 0 .28rem; }
+.arm-trace__instructions { margin:0; padding-inline-start:1.75em; font-size:.85rem; }
+.arm-trace__instructions li { border-inline-start:2px solid transparent; padding:.52em .45em; color:var(--muted); overflow-wrap:anywhere; }
+.arm-trace__instructions li[aria-current="step"] { color:var(--text); background:var(--bg); border-inline-start-color:var(--accent); font-weight:bold; }
+.arm-trace__table { width:100%; font-size:.8rem; text-align:left; border-collapse:collapse; }
+.arm-trace__table + .arm-trace__table { margin-top:.8rem; }
+.arm-trace__table th,.arm-trace__table td { padding:.3em .33em; border-bottom:1px solid var(--line); }
+.arm-trace__table td:nth-child(2) { font-family:ui-monospace,monospace; }
+.arm-trace__table tr.is-changed { background:var(--bg); font-weight:bold; }
+.arm-trace__table tr.is-changed th { border-inline-start:2px solid var(--accent); }
+.arm-trace__status { border-top:1px solid var(--line); margin-top:1rem; padding-top:.7rem; font-size:.88rem; }
+.arm-trace__status p { margin:0 0 .65rem; color:var(--text); }
+.arm-trace__status strong { color:var(--accent); }
+.arm-trace__buttons { display:flex; flex-wrap:wrap; gap:.35rem .6rem; align-items:center; }
+.arm-trace__buttons button { min-height:44px; }
+.arm-trace__buttons [aria-disabled="true"] { opacity:.53; cursor:not-allowed; }
+@media(max-width:670px) { .arm-trace__body { grid-template-columns:1fr; } }

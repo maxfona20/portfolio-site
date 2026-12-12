@@ -14,6 +14,7 @@
 <title>Maximilian Fona | Computer Science &amp; Cybersecurity</title>
 <script src="preferences.js"></script><link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="arm-demo.css"><link rel="stylesheet" href="fieldcast-demo.css">
+<link rel="stylesheet" href="arm-trace.css"><link rel="stylesheet" href="cpp-demo.css"><link rel="stylesheet" href="algo-demo.css"><link rel="stylesheet" href="sql-demo.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +33,16 @@
 <div class="hero-foot mono"><span>MICHIGAN STATE UNIVERSITY <span class="muted">/</span> CLASS OF 2028</span><span>BASED IN ILLINOIS + MICHIGAN</span><a href="#work">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a></div>
 </section>
 <div class="ticker" aria-hidden="true"><div><span>THOUGHTFUL INTERFACES</span><i>✳</i><span>SECURE SYSTEMS</span><i>✳</i><span>CREATIVE EXPERIMENTS</span><i>✳</i><span>ALWAYS LEARNING</span><i>✳</i><span>THOUGHTFUL INTERFACES</span><i>✳</i><span>SECURE SYSTEMS</span><i>✳</i><span>CREATIVE EXPERIMENTS</span><i>✳</i><span>ALWAYS LEARNING</span><i>✳</i></div></div>
-<section class="section wrap" id="work" aria-labelledby="work-heading"><div class="section-marker mono"><span>01 / SELECTED WORK</span><span>IDEA → ITERATION → SOMETHING REAL</span></div><div class="section-head"><h2 id="work-heading">Less talking.<br><em>More making.</em></h2><p>Secure APIs, a neighborhood marketplace, and projects that go from web interfaces down to assembly.</p></div>
+<section class="section wrap playground" id="experiments" aria-labelledby="playground-heading">
+  <div class="section-marker mono"><span>01 / PLAYGROUND</span><span>PROJECTS + HANDS-ON LABS</span></div>
+  <div class="section-head"><h2 id="playground-heading">Try it <em>yourself.</em></h2><p>Exploration collects my projects. Technical is where you can step through code, compare algorithms, and try the demos.</p></div>
+  <div class="playground-card">
+    <div class="playground-view-tabs js-only" role="tablist" aria-label="Playground views">
+      <button type="button" role="tab" id="view-tab-exploration" data-playground-view-tab="exploration" aria-selected="true" aria-controls="exploration"><span>Exploration</span><small>{{PROJECT_COUNT}} projects &amp; case studies</small></button>
+      <button type="button" role="tab" id="view-tab-technical" data-playground-view-tab="technical" aria-selected="false" aria-controls="technical" tabindex="-1"><span>Technical</span><small>Hands-on demos</small></button>
+    </div>
+    <div class="playground-view exploration-view" data-playground-view="exploration" id="exploration">
+<section class="exploration-work" id="work" aria-labelledby="work-heading"><div class="section-head exploration-intro"><div><p class="eyebrow">01 / EXPLORATION</p><h2 id="work-heading">All projects.</h2></div><p>Browse the full catalog, open a case study, or jump into a project demo.</p></div>
 <article class="feature-case" id="flask-case" aria-labelledby="feature-title">
   <div>
     <p class="eyebrow">01 / FEATURED CASE STUDY · CSE 380</p>
@@ -57,25 +67,31 @@
 <div class="project-grid" id="project-grid">{{CARDS}}</div><div class="empty" id="project-empty" hidden><h3>Nothing here. Yet.</h3><p>Try a different search, or save a project using its bookmark button.</p><button id="reset-filters" class="btn">Show all projects</button></div>
 <div class="work-foot"><p class="mono">A MIX OF TEAM PROJECTS, COURSEWORK & MY OWN IDEAS.</p><a href="https://github.com/maxfona20" target="_blank" rel="noopener noreferrer" class="text-link">Explore my GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a></div>
 </section>
-<section class="section wrap playground" id="experiments" aria-labelledby="playground-heading">
-  <div class="section-marker mono"><span>02 / PLAYGROUND</span><span>LEARN BY TRYING</span></div>
-  <div class="section-head"><h2 id="playground-heading">Try it <em>yourself.</em></h2><p>Pick a demo to explore. You can switch without losing your place in the tools you’ve already tried.</p></div>
-  <div class="playground-card">
+    </div>
+    <div class="playground-view technical-view" data-playground-view="technical" id="technical">
+    <div class="technical-intro"><p class="eyebrow">02 / TECHNICAL</p><h3>Pick a demo.</h3><p>Trace ARM64, inspect C++ data types, compare graph algorithms, or query a sample SQLite database. You can switch tools without resetting them.</p></div>
     <div class="playground-tabs js-only" id="playground-tabs" role="tablist" aria-label="Choose a portfolio demo">
-      <button type="button" id="demo-tab-lab" role="tab" data-demo-tab="lab" aria-selected="true" aria-controls="demo-pane-lab">Flask requests</button>
-      <button type="button" id="demo-tab-arm64-demo" role="tab" data-demo-tab="arm64-demo" aria-selected="false" aria-controls="demo-pane-arm64-demo" tabindex="-1">ARM64 images</button>
+      <button type="button" id="demo-tab-arm64-demo" role="tab" data-demo-tab="arm64-demo" aria-selected="true" aria-controls="demo-pane-arm64-demo">ARM64</button>
+      <button type="button" id="demo-tab-cpp-demo" role="tab" data-demo-tab="cpp-demo" aria-selected="false" aria-controls="demo-pane-cpp-demo" tabindex="-1">C++ &amp; types</button>
+      <button type="button" id="demo-tab-algorithms-demo" role="tab" data-demo-tab="algorithms-demo" aria-selected="false" aria-controls="demo-pane-algorithms-demo" tabindex="-1">Algorithms &amp; data structures</button>
+      <button type="button" id="demo-tab-sql-demo" role="tab" data-demo-tab="sql-demo" aria-selected="false" aria-controls="demo-pane-sql-demo" tabindex="-1">SQLite</button>
+      <button type="button" id="demo-tab-lab" role="tab" data-demo-tab="lab" aria-selected="false" aria-controls="demo-pane-lab" tabindex="-1">Flask requests</button>
+      <button type="button" id="demo-tab-project-api" role="tab" data-demo-tab="project-api" aria-selected="false" aria-controls="demo-pane-project-api" tabindex="-1">Project API</button>
       <button type="button" id="demo-tab-fieldcast-demo" role="tab" data-demo-tab="fieldcast-demo" aria-selected="false" aria-controls="demo-pane-fieldcast-demo" tabindex="-1">Live weather</button>
       <button type="button" id="demo-tab-wallet-demo" role="tab" data-demo-tab="wallet-demo" aria-selected="false" aria-controls="demo-pane-wallet-demo" tabindex="-1">Sample wallet</button>
       <button type="button" id="demo-tab-notebook" role="tab" data-demo-tab="notebook" aria-selected="false" aria-controls="demo-pane-notebook" tabindex="-1">Notebook</button>
-      <button type="button" id="demo-tab-project-api" role="tab" data-demo-tab="project-api" aria-selected="false" aria-controls="demo-pane-project-api" tabindex="-1">Project API</button>
     </div>
     <div class="playground-content">
       <div id="demo-pane-lab" data-demo-panel="lab">{{LAB}}</div>
-      <div id="demo-pane-arm64-demo" data-demo-panel="arm64-demo">{{ARM_DEMO}}</div>
+      <div id="demo-pane-arm64-demo" data-demo-panel="arm64-demo">{{ARM_TRACE}}{{ARM_DEMO}}</div>
+      <div id="demo-pane-cpp-demo" data-demo-panel="cpp-demo">{{CPP_DEMO}}</div>
+      <div id="demo-pane-algorithms-demo" data-demo-panel="algorithms-demo">{{ALGO_DEMO}}</div>
+      <div id="demo-pane-sql-demo" data-demo-panel="sql-demo">{{SQL_DEMO}}</div>
       <div id="demo-pane-fieldcast-demo" data-demo-panel="fieldcast-demo">{{FIELDCAST_DEMO}}</div>
       <div id="demo-pane-wallet-demo" data-demo-panel="wallet-demo"><section id="wallet-demo" aria-labelledby="wallet-demo-title"><p class="eyebrow">SWIFTUI PROJECT / INTERACTIVE CONCEPT</p><h2 id="wallet-demo-title">Try a sample payment.</h2><p class="playground-description">A browser recreation of the payment flow from my SwiftUI prototype. No real account, funds, or network calls.</p><div id="playground-wallet"></div><noscript><p>Enable JavaScript to try the sample wallet.</p></noscript></section></div>
       <div id="demo-pane-notebook" data-demo-panel="notebook">{{NOTEBOOK}}<noscript><p>Enable JavaScript to try the local project notebook.</p></noscript></div>
       <div id="demo-pane-project-api" data-demo-panel="project-api">{{PROJECT_API}}</div>
+    </div>
     </div>
   </div>
 </section>
@@ -98,7 +114,7 @@
       <h3 id="footprint-network-title">When does it reach out?</h3>
       <ol class="footprint-trail">
         <li><strong>Open the page</strong><p>HTML, CSS, JavaScript, and the tab icon all come from this site. No remote fonts, frameworks, or bundled analytics scripts.</p></li>
-        <li><strong>Play with pixels</strong><p>The wireframe and image comparison draw in your browser. The Flask request playground simulates responses locally; it doesn’t call the course backend.</p></li>
+        <li><strong>Play with pixels</strong><p>The wireframe, image comparison, and code traces run in your browser. Flask responses are simulated. SQLite loads its engine from this site only when you run your first query.</p></li>
         <li><strong>Ask for weather</strong><p>Fieldcast sends your city search to Open-Meteo and requests a forecast after you choose a match. It doesn’t request your device location.</p></li>
       </ol>
       <a class="text-link" href="api/projects.json">Read the project catalog JSON ↗</a>
@@ -124,5 +140,5 @@
 <div id="toast" role="status" aria-live="polite" class="toast"></div>
 <dialog id="project-dialog" aria-labelledby="project-dialog-title"><div class="dialog-top mono"><span id="case-context">PROJECT NOTES</span><button class="tool" data-close="project-dialog" aria-label="Close project details">×</button></div><div id="case-content"></div></dialog>
 <dialog id="command-dialog" aria-labelledby="command-heading"><div class="dialog-top"><h2 id="command-heading">Take a shortcut.</h2><button class="tool" data-close="command-dialog" aria-label="Close command menu">×</button></div><div class="dialog-body"><label class="sr-only" for="command-input">Search destinations and actions</label><input id="command-input" type="search" autocomplete="off" placeholder="Where do you want to go?" maxlength="100"><ul id="command-list" aria-label="Commands"></ul><p id="command-empty" hidden>No matching commands.</p></div><p class="command-hint mono">↑ ↓ MOVE &nbsp; ENTER SELECT &nbsp; ESC CLOSE</p></dialog>
-<script src="projects.js"></script><script src="script.js"></script><script src="sculpture.js"></script><script src="lab.js"></script><script src="notebook.js"></script><script src="arm-demo.js"></script><script src="fieldcast-demo.js"></script>
+<script src="projects.js"></script><script src="script.js"></script><script src="sculpture.js"></script><script src="lab.js"></script><script src="notebook.js"></script><script src="arm-demo.js"></script><script src="fieldcast-demo.js"></script><script src="arm-trace.js"></script><script src="cpp-demo.js"></script><script src="algo-demo.js"></script><script src="sql-demo.js"></script>
 </body></html>
