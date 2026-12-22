@@ -246,8 +246,8 @@ dt {
 }
 html[data-motion='full'] .top .logo-outline {
   stroke-dasharray: 1;
-  /* Three slower draws with two smooth reverse passes, then a static frame. */
-  animation: logo-outline-draw 1.65s ease-in-out 5 alternate both;
+  /* Draw the outline once, then keep the completed mark static. */
+  animation: logo-outline-draw 1.65s ease-in-out 1 both;
 }
 html[data-motion='full'] .top .brand:hover .brand-mark,
 html[data-motion='full'] .top .brand:focus-visible .brand-mark {
