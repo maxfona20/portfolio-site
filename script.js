@@ -155,7 +155,8 @@ function updateScroll(){
     else break;
   }
   if(max>0&&scrollY>=max-4&&$('contact').getBoundingClientRect().top<viewport)section='contact';
-  const active=section==='experiments'?(activePlayground==='technical'?'technical':'work'):section;
+  // Projects covers the whole Playground, independent of its selected view.
+  const active=section;
   for(const link of navLinks){
     const selected=link.hash==='#'+active;
     if(selected&&!link.hasAttribute('aria-current'))link.setAttribute('aria-current','location');
