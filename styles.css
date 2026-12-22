@@ -1548,10 +1548,13 @@ sup {
   width: auto;
   height: min(185px, 88%);
   max-width: 90%;
-  aspect-ratio: 314 / 427;
+  aspect-ratio: 475 / 550;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 0 0 3px var(--line);
 }
 
 .identity-card dl {

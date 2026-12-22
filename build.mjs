@@ -90,9 +90,7 @@ portable = portable.replace(
     '\n</script>',
 );
 const iconTypes = {
-  'favicon.ico': 'image/x-icon',
-  'favicon-mf-v3.png': 'image/png',
-  'favicon-mf-v3.svg': 'image/svg+xml',
+  'favicon-mf-tab.png': 'image/png',
   'apple-touch-icon.png': 'image/png',
   'favicon-mask.svg': 'image/svg+xml',
 };

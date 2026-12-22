@@ -56,9 +56,7 @@ function renderCase(project, detail, art, brandMark) {
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article"><meta property="og:title" content="${name} | Maximilian Fona">
   <meta property="og:description" content="${description}"><meta property="og:url" content="${url}">
-  <link rel="icon" type="image/x-icon" sizes="any" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-mf-v3.png">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon-mf-v3.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-mf-tab.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="mask-icon" color="#365917" href="/favicon-mask.svg">
   <meta property="og:image" content="https://maxfona.me/social-preview.png">
