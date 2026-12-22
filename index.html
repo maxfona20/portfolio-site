@@ -57,10 +57,7 @@
         <nav id="primary-nav" aria-label="Main navigation">
           <a href="#experiments">Projects</a>
           <a href="#about">About</a>
-          <a href="#contact">
-            Contact
-            <span aria-hidden="true">↗</span>
-          </a>
+          <a href="#contact">Contact</a>
         </nav>
         <div class="tools js-only">
           <button
@@ -1602,22 +1599,26 @@ INDEX idx_projects_score ON projects(score)</code></pre>
       </section>
       <div class="wrap">
         <details class="site-details" id="under-the-hood">
-          <summary>
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="mono">PERFORMANCE, SECURITY AND IMPLEMENTATION</span>
-            <span class="mono">
-              <span class="footprint-summary-label">UNDER THE HOOD</span>
-              <span class="footprint-indicator" aria-hidden="true"></span>
+          <summary class="hood-trigger">
+            <span class="hood-trigger-copy">
+              <span class="eyebrow">SITE ENGINEERING</span>
+              <span class="hood-trigger-title">Under the Hood</span>
+              <span class="hood-trigger-description">See live security checks, performance scores, and how this site is built.</span>
+            </span>
+            <span class="hood-trigger-action" aria-hidden="true">
+              <span class="hood-action-closed">Explore details</span>
+              <span class="hood-action-open">Hide details</span>
+              <span class="footprint-indicator"></span>
             </span>
           </summary>
           <div class="site-detail-body footprint-body">
             <section class="footprint-panel footprint-payload" aria-labelledby="footprint-title">
         <p class="eyebrow">01 / BUILD SIZE</p>
         <h3 id="footprint-title">Homepage asset sizes</h3>
-        <p class="footprint-weight"><strong data-footprint-bytes="312455">305.1</strong><span>KiB raw <i aria-hidden="true">/</i> 23 files</span></p>
-        <div class="footprint-bar" aria-hidden="true"><svg viewBox="0 0 1000 12" preserveAspectRatio="none"><rect class="footprint-html" x="0" y="0" width="291" height="12"/><rect class="footprint-css" x="291" y="0" width="329" height="12"/><rect class="footprint-js" x="620" y="0" width="375" height="12"/><rect class="footprint-icon" x="995" y="0" width="5" height="12"/></svg></div>
-        <dl class="footprint-legend"><div data-kind="html" data-bytes="90930"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>88.8 KiB</dd></div><div data-kind="css" data-bytes="102744"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>100.3 KiB</dd></div><div data-kind="js" data-bytes="117195"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>14 files</small></dt><dd>114.4 KiB</dd></div><div data-kind="icon" data-bytes="1586"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Favicon variants<small>1 file</small></dt><dd>1.5 KiB</dd></div></dl>
-        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 88.8 KiB.</p>
+        <p class="footprint-weight"><strong data-footprint-bytes="314507">307.1</strong><span>KiB raw <i aria-hidden="true">/</i> 23 files</span></p>
+        <div class="footprint-bar" aria-hidden="true"><svg viewBox="0 0 1000 12" preserveAspectRatio="none"><rect class="footprint-html" x="0" y="0" width="290" height="12"/><rect class="footprint-css" x="290" y="0" width="333" height="12"/><rect class="footprint-js" x="623" y="0" width="373" height="12"/><rect class="footprint-icon" x="996" y="0" width="4" height="12"/></svg></div>
+        <dl class="footprint-legend"><div data-kind="html" data-bytes="91140"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>89.0 KiB</dd></div><div data-kind="css" data-bytes="104586"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>102.1 KiB</dd></div><div data-kind="js" data-bytes="117195"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>14 files</small></dt><dd>114.4 KiB</dd></div><div data-kind="icon" data-bytes="1586"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Favicon variants<small>1 file</small></dt><dd>1.5 KiB</dd></div></dl>
+        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 89.0 KiB.</p>
         <p class="footprint-detail">Raw build sizes for the hosted homepage, its linked styles and scripts, and favicon variants (the browser chooses an icon), before compression or caching. The résumé, project pages, SQLite engine, weather responses, the lazy-loaded About portrait, touch/pinned-tab icons and social preview are separate and aren’t included.</p>
         <p class="footprint-detail">About portrait: <code>headshot.webp</code>, at 16.5 KiB. Loaded lazily near the About section.</p>
       </section>
