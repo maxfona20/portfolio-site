@@ -87,8 +87,8 @@ portable = portable.replace(
     '\n</script>',
 );
 portable = portable.replace(
-  'href="favicon.png"',
-  'href="data:image/png;base64,' + fs.readFileSync(path.join(dir, 'favicon.png')).toString('base64') + '"',
+  'href="favicon-mf.png"',
+  'href="data:image/png;base64,' + fs.readFileSync(path.join(dir, 'favicon-mf.png')).toString('base64') + '"',
 );
 const resume = fs.readFileSync(path.join(dir, 'Maximilian-Fona-Resume.pdf')).toString('base64');
 portable = portable.replaceAll(

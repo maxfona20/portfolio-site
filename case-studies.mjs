@@ -56,7 +56,7 @@ function renderCase(project, detail, art, brandMark) {
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article"><meta property="og:title" content="${name} | Maximilian Fona">
   <meta property="og:description" content="${description}"><meta property="og:url" content="${url}">
-  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" type="image/png" href="/favicon-mf.png">
   <script src="/preferences.js"></script><link rel="stylesheet" href="/styles.css">
 </head>
 <body class="case-page">
