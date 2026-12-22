@@ -61,7 +61,7 @@ $('motion-toggle').addEventListener('click',()=>{if(root.dataset.motion==='pause
 syncTheme();
 document.addEventListener('visibilitychange',()=>root.classList.toggle('page-hidden',document.hidden));
 // Navigation preserves real URLs and works without JavaScript.
-const nav=$('primary-nav');
+const nav=$('primary-nav'),stickyHeader=document.querySelector('.top');
 function closeMenu(){nav.classList.remove('is-open');$('menu-toggle').setAttribute('aria-expanded','false');$('menu-toggle').setAttribute('aria-label','Open navigation');}
 $('menu-toggle').addEventListener('click',()=>{const open=nav.classList.toggle('is-open');$('menu-toggle').setAttribute('aria-expanded',String(open));$('menu-toggle').setAttribute('aria-label',open?'Close navigation':'Open navigation');});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
@@ -125,12 +125,16 @@ function go(id,record=true){
     (label?$(label):null)||target;
   if(!focus.matches('a,button,input,summary'))focus.tabIndex=-1;
   focus.focus({preventScroll:true});
-  position.scrollIntoView({behavior:root.dataset.motion==='paused'?'instant':'smooth',block:'start'});
+  // Align all routes to the same visible content edge. CSS scroll-padding and
+  // section-specific scroll-margin otherwise accumulate (notably Contact).
+  const headerBottom=Math.max(0,stickyHeader.getBoundingClientRect().bottom);
+  const top=Math.max(0,scrollY+position.getBoundingClientRect().top-headerBottom-16);
+  window.scrollTo({top,behavior:root.dataset.motion==='paused'?'instant':'smooth'});
+  scheduleScroll();
 }
 function route(){let id;try{id=decodeURIComponent(location.hash.slice(1));}catch{return;}const aliases={'/projects':'notebook',projects:'work','/':'home',path:'skills'};go(aliases[id]||id,false);}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const id=a.getAttribute('href').slice(1);if(!$(id))return;e.preventDefault();go(id);});
 window.addEventListener('hashchange',route);route();
-const stickyHeader=document.querySelector('.top');
 const scrollSections=['experiments','about','contact'];
 const navLinks=[...nav.querySelectorAll('a[href^="#"]')];
 function updateScroll(){
@@ -138,22 +142,24 @@ function updateScroll(){
   const max=document.documentElement.scrollHeight-innerHeight;
   const percent=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
   $('scroll-progress').style.transform=`scaleX(${percent})`;
-  // Follow what is under the real sticky header, not the last URL fragment.
-  const line=Math.min(innerHeight-1,Math.max(0,stickyHeader.getBoundingClientRect().bottom)+44);
+  // Use one consistent activation line below the actual sticky header.
+  // In short viewports a section can be visible without ever reaching the
+  // header (especially Contact at the end of the document).
+  const viewport=window.visualViewport?.height||innerHeight;
+  const headerBottom=Math.max(0,stickyHeader.getBoundingClientRect().bottom);
+  const line=Math.min(viewport-1,headerBottom+Math.min(160,Math.max(24,(viewport-headerBottom)*.20)));
   let section='';
   for(const id of scrollSections){
-    if($(id).getBoundingClientRect().top<=line)section=id;
+    const bounds=$(id).getBoundingClientRect();
+    if(bounds.top<=line)section=id;
     else break;
   }
-  if(!section){
-    const playground=$('experiments').getBoundingClientRect();
-    const entering=Math.min(innerHeight-1,line+Math.min(140,innerHeight*.17));
-    if(playground.top<=entering&&playground.bottom>line)section='experiments';
-  }
-  const active=section==='experiments'?($('technical').hidden?'work':'technical'):section;
+  if(max>0&&scrollY>=max-4&&$('contact').getBoundingClientRect().top<viewport)section='contact';
+  const active=section==='experiments'?(activePlayground==='technical'?'technical':'work'):section;
   for(const link of navLinks){
-    if(link.hash==='#'+active)link.setAttribute('aria-current','location');
-    else link.removeAttribute('aria-current');
+    const selected=link.hash==='#'+active;
+    if(selected&&!link.hasAttribute('aria-current'))link.setAttribute('aria-current','location');
+    else if(!selected&&link.hasAttribute('aria-current'))link.removeAttribute('aria-current');
   }
 }
 function scheduleScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);}
