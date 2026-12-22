@@ -33,6 +33,7 @@ function initialAssets(template, dir) {
 
 export function renderFootprint(template, dir) {
   const prepared = initialAssets(template, dir);
+  const portraitBytes = fs.statSync(path.join(dir, 'headshot.webp')).size;
   const marker = '{{FOOTPRINT_PAYLOAD}}';
   if (template.split(marker).length !== 2) throw Error('Footprint marker is missing or duplicated');
   let html = template;
@@ -56,7 +57,8 @@ export function renderFootprint(template, dir) {
         <div class="footprint-bar" aria-hidden="true">${rows.map((r) => `<span class="footprint-${r.key}" style="--footprint-weight:${r.bytes}"></span>`).join('')}</div>
         <dl class="footprint-legend">${rows.map((r) => `<div data-kind="${r.key}" data-bytes="${r.bytes}"><dt><i class="footprint-swatch footprint-${r.key}" aria-hidden="true"></i>${r.label}<small>${r.count} ${r.count === 1 ? 'file' : 'files'}</small></dt><dd>${formatKiB(r.bytes)} KiB</dd></div>`).join('')}</dl>
         <p class="footprint-detail">Largest single file: <code>${biggest.name}</code>, at ${formatKiB(biggest.bytes)} KiB.</p>
-        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé, project pages, SQLite engine, and weather responses load separately and aren’t included.</p>
+        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé, project pages, SQLite engine, weather responses, and lazy-loaded About portrait are separate and aren’t included.</p>
+        <p class="footprint-detail">About portrait: <code>headshot.webp</code>, at ${formatKiB(portraitBytes)} KiB. Loaded lazily near the About section.</p>
       </section>`,
     );
     if (next === html) return html;

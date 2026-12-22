@@ -1550,10 +1550,18 @@ sup {
   isolation: isolate;
   overflow: hidden;
 }
-.id-art .brand-mark {
-  width: min(165px, 85%);
-  height: 165px;
+/* Reserve the portrait area before the lazy image loads. */
+.id-art .headshot {
+  display: block;
+  width: auto;
+  height: min(185px, 88%);
+  max-width: 90%;
+  aspect-ratio: 314 / 427;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
 }
+
 .identity-card dl {
   margin: 0;
 }
@@ -4338,4 +4346,25 @@ html:not(.enhanced) .sculpture-bottom {
     font-size: clamp(2.65rem, 10vw, 4rem);
     max-width: 100%;
   }
+}
+
+/* Keep the longer purpose-driven contact heading readable on small screens. */
+.contact-heading h2 {
+  max-width: 22ch;
+  font-size: clamp(2.7rem, 6vw, 5.5rem);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+@media (max-width: 650px) {
+  .contact-heading h2 { font-size: clamp(2.2rem, 9vw, 3.5rem); max-width: 100%; }
+}
+
+/* Keep the profile portrait legible and the card aligned with the About text. */
+.identity-card { width: min(100%, 360px); transform: none; }
+.id-art { height: 242px; }
+.id-art .headshot { height: 220px; max-width: 90%; }
+@media (max-width: 650px) {
+  .identity-card { margin-inline: auto; }
+  .id-art { height: 222px; }
+  .id-art .headshot { height: 202px; }
 }

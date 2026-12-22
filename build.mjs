@@ -90,6 +90,10 @@ portable = portable.replace(
   'href="favicon-mf.png"',
   'href="data:image/png;base64,' + fs.readFileSync(path.join(dir, 'favicon-mf.png')).toString('base64') + '"',
 );
+portable = portable.replace(
+  'src="headshot.webp"',
+  'src="data:image/webp;base64,' + fs.readFileSync(path.join(dir, 'headshot.webp')).toString('base64') + '"',
+);
 const resume = fs.readFileSync(path.join(dir, 'Maximilian-Fona-Resume.pdf')).toString('base64');
 portable = portable.replaceAll(
   'href="Maximilian-Fona-Resume.pdf"',
