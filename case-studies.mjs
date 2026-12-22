@@ -41,7 +41,7 @@ const notes = {
   },
 };
 
-function renderCase(project, detail, art) {
+function renderCase(project, detail, art, brandMark) {
   const url = siteLink(project.casePath);
   const name = safe(project.title);
   const description = safe(detail.subtitle);
@@ -62,7 +62,7 @@ function renderCase(project, detail, art) {
 <body class="case-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="top"><div class="topbar wrap case-top">
-    <a href="/" class="brand"><span class="brand-mark" aria-hidden="true">m<span>f</span><i></i></span><span>MAXIMILIAN FONA<small>DEVELOPER &amp; CS STUDENT</small><span class="sr-only"> Home</span></span></a>
+    <a href="/" class="brand">${brandMark}<span>MAXIMILIAN FONA<small>DEVELOPER &amp; CS STUDENT</small><span class="sr-only"> Home</span></span></a>
     <a class="text-link" href="/#work">← All projects</a>
   </div></header>
   <main class="wrap case-page-wrap" id="main" tabindex="-1">
@@ -92,11 +92,11 @@ function renderCase(project, detail, art) {
       )
       .join('')}</nav>
   </main>
-  <footer class="wrap"><a href="/" class="text-link">Back to portfolio ↑</a><a href="/Maximilian-Fona-Resume.pdf" download class="text-link">Download résumé ↓</a></footer>
+  <footer class="wrap">${brandMark}<a href="/" class="text-link">Back to portfolio ↑</a><a href="/Maximilian-Fona-Resume.pdf" download class="text-link">Download résumé ↓</a></footer>
 </body></html>\n`;
 }
 
-export function writePublicPages(dir, projects, artwork) {
+export function writePublicPages(dir, projects, artwork, brandMark) {
   for (const project of projects.filter((p) => p.casePath)) {
     const detail = notes[project.id];
     if (!detail || project.casePath !== `case-studies/${project.id}/`)
@@ -106,7 +106,7 @@ export function writePublicPages(dir, projects, artwork) {
     const art =
       artwork[project.id] ??
       `<div class="evidence-art"><span class="mono">PROJECT OVERVIEW</span><ol>${project.artLines.map((line) => `<li>${safe(line)}</li>`).join('')}</ol></div>`;
-    fs.writeFileSync(path.join(target, 'index.html'), renderCase(project, detail, art));
+    fs.writeFileSync(path.join(target, 'index.html'), renderCase(project, detail, art, brandMark));
   }
   const data = {
     schema_version: 1,

@@ -235,32 +235,33 @@ dt {
   font-weight: 400;
 }
 .brand-mark {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.13em;
-  line-height: 1;
+  display: block;
+  flex: 0 0 auto;
   width: 49px;
-  height: 48px;
-  padding: 7px 8px 12px;
-  border: 1px solid var(--line);
-  border-radius: 13px 0 13px 0;
+  height: 49px;
+  overflow: visible;
 }
-.brand-mark span {
-  font-family: Georgia, serif;
-  font-style: italic;
+.top .brand-mark {
+  transition: transform 180ms ease;
 }
-.brand-mark i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  position: absolute;
-  right: 7px;
-  bottom: 9px;
+html[data-motion='full'] .top .logo-outline {
+  stroke-dasharray: 1;
+  animation: logo-outline-draw 720ms cubic-bezier(.2, .7, .25, 1) both;
 }
+html[data-motion='full'] .top .brand:hover .brand-mark,
+html[data-motion='full'] .top .brand:focus-visible .brand-mark {
+  transform: translateY(-1px) scale(1.045);
+}
+@keyframes logo-outline-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top .brand-mark { transform: none !important; transition: none !important; }
+  .top .logo-outline { stroke-dasharray: none !important; animation: none !important; }
+}
+html[data-motion='paused'] .top .logo-outline { stroke-dasharray: none; }
+
 #primary-nav {
   display: flex;
   align-items: center;
@@ -1548,34 +1549,9 @@ sup {
   isolation: isolate;
   overflow: hidden;
 }
-.id-art > span {
-  font-size: 175px;
-  letter-spacing: -0.17em;
-  line-height: 1;
-  padding-right: 20px;
-  color: var(--accent);
-  font-weight: 500;
-}
-.id-art > span > span {
-  font-style: italic;
-  font-family: Georgia, serif;
-}
-.id-orbit {
-  border: 1px solid var(--line);
-  width: 240px;
-  height: 130px;
-  border-radius: 50%;
-  position: absolute;
-  transform: rotate(-35deg);
-  z-index: -1;
-}
-.id-star {
-  position: absolute;
-  right: 44px;
-  top: 40px;
-  font-size: 36px;
-  color: var(--accent);
-  font-style: normal;
+.id-art .brand-mark {
+  width: min(165px, 85%);
+  height: 165px;
 }
 .identity-card dl {
   margin: 0;
@@ -2593,9 +2569,6 @@ html[data-motion='paused'] *::after {
   .id-art {
     height: 180px;
   }
-  .id-art > span {
-    font-size: 140px;
-  }
   .id-top,
   .id-bottom {
     font-size: 0.42rem;
@@ -2666,9 +2639,7 @@ html[data-motion='paused'] *::after {
   }
   .brand-mark {
     width: 40px;
-    height: 42px;
-    font-size: 27px;
-    padding-left: 6px;
+    height: 40px;
   }
   .brand small {
     font-size: 0.43rem;
@@ -3022,9 +2993,6 @@ html[data-motion='paused'] *::after {
   .id-art {
     height: 195px;
   }
-  .id-art > span {
-    font-size: 165px;
-  }
   .id-top,
   .id-bottom {
     font-size: 0.49rem;
@@ -3222,8 +3190,7 @@ html[data-motion='paused'] *::after {
   }
   .brand-mark {
     width: 35px;
-    height: 39px;
-    font-size: 24px;
+    height: 35px;
   }
   .hero h1 {
     font-size: 4.05rem;
@@ -4355,9 +4322,6 @@ html:not(.enhanced) .sculpture-bottom {
   .project-action {
     padding-inline: 8px;
   }
-}
-footer .brand-mark > span {
-  font: inherit;
 }
 
 /* Plain headings fit the hero at desktop and mobile widths. */

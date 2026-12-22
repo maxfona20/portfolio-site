@@ -53,8 +53,10 @@ const cards = ctx.window.PORTFOLIO_PROJECTS.map(
     </div>
   </article>`,
 ).join('\n');
+const brandMark = fs.readFileSync(path.join(dir, 'brand-mark.svg'), 'utf8').trim();
 let html = fs
   .readFileSync(path.join(dir, 'index.template.html'), 'utf8')
+  .replaceAll('{{BRAND_MARK}}', brandMark)
   .replaceAll('{{PROJECT_COUNT_PADDED}}', String(ctx.window.PORTFOLIO_PROJECTS.length).padStart(2, '0'))
   .replaceAll('{{PROJECT_COUNT}}', String(ctx.window.PORTFOLIO_PROJECTS.length))
   .replace('{{CARDS}}', cards)
@@ -70,7 +72,7 @@ let html = fs
 html = html.replace('{{PAGESPEED}}', fs.readFileSync(path.join(dir, 'pagespeed.html'), 'utf8'));
 html = renderFootprint(html, dir);
 fs.writeFileSync(path.join(dir, 'index.html'), html);
-writePublicPages(dir, ctx.window.PORTFOLIO_PROJECTS, artwork);
+writePublicPages(dir, ctx.window.PORTFOLIO_PROJECTS, artwork, brandMark);
 console.log(`Assembled ${ctx.window.PORTFOLIO_PROJECTS.length} project cards and interactive modules.`);
 // Produce a portable page as well. The résumé is embedded so downloads work offline.
 let portable = html.replace(

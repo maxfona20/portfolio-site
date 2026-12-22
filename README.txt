@@ -11,6 +11,7 @@ Edit:
   index.template.html   Homepage structure and copy
   projects.js          Project data
   styles.css           Layout, themes and responsive design
+  brand-mark.svg       Shared inline vector logo
   *-demo.html/.js/.css  Interactive labs
   case-studies.mjs     Case-study generator
   footprint.mjs       Build-time asset sizes

@@ -1,0 +1,7 @@
+<svg class="brand-mark" viewBox="0 0 80 80" width="49" height="49" fill="none" aria-hidden="true" focusable="false">
+  <path class="logo-outline" pathLength="1" d="M7 7H56L73 24V73H24L7 56Z" stroke="var(--accent)" stroke-width="2.7" stroke-linejoin="round"/>
+  <g transform="translate(9.6 9.6) scale(.76)" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M13 58V22L30 41 47 22V58" stroke="var(--text)"/>
+    <path d="M47 22H68M47 39H63" stroke="var(--accent)"/>
+  </g>
+</svg>
