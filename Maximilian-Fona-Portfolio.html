@@ -3878,7 +3878,7 @@ html:not(.enhanced) .sculpture-bottom {
   min-width: 0;
 }
 .footprint-panel > .eyebrow,
-.footprint-runtime-copy > .eyebrow {
+.security-heading .eyebrow {
   margin: 0 0 8px;
   color: var(--accent);
 }
@@ -3919,9 +3919,15 @@ html:not(.enhanced) .sculpture-bottom {
   overflow: hidden;
   background: var(--line);
 }
-.footprint-bar span {
-  flex: var(--footprint-weight) 1 0;
+.footprint-bar svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
+.footprint-bar .footprint-html { fill: var(--accent); }
+.footprint-bar .footprint-css { fill: var(--blue); }
+.footprint-bar .footprint-js { fill: var(--lilac); }
+.footprint-bar .footprint-icon { fill: var(--amber); }
 .footprint-html {
   background: var(--accent);
 }
@@ -3988,36 +3994,120 @@ html:not(.enhanced) .sculpture-bottom {
 .footprint-trail p {
   margin: 2px 0 0;
 }
-.footprint-runtime {
-  grid-column: 1/-1;
+.footprint-security {
+  grid-column: 1 / -1;
+}
+.security-heading {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 240px);
   gap: 20px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.security-heading p:not(.eyebrow) {
+  max-width: 66ch;
+}
+.security-score {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.security-score .mono {
+  font-size: .64rem;
+  color: var(--muted);
+  letter-spacing: .06em;
+}
+.security-score strong {
+  color: var(--accent);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+}
+.security-score [role="status"] {
+  font-size: .75rem;
+  color: var(--muted);
+}
+.security-checks {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.security-checks li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  min-width: 0;
+}
+.security-checks strong {
+  font-size: .85rem;
+  line-height: 1.35;
+}
+.security-checks p {
+  font-size: .75rem;
+  line-height: 1.5;
+  margin: 6px 0 0;
+}
+.security-state {
+  font: 600 .62rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 4px;
 }
-.footprint-runtime-copy p:not(.eyebrow) {
-  margin: 6px 0 12px;
+.security-state::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
 }
-.footprint-runtime .metrics {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
+.security-checks [data-result="pass"] .security-state {
+  color: var(--accent);
+  border-color: var(--accent);
 }
-.footprint-runtime .metrics dt {
-  font-size: 0.7rem;
+.security-checks [data-result="missing"] .security-state {
+  color: var(--amber);
+  border-color: var(--amber);
 }
-.footprint-runtime .metrics dd {
-  font-size: clamp(0.84rem, 2vw, 1.14rem);
-  overflow-wrap: anywhere;
+.security-foot {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
-@media (max-width: 700px) {
-  .footprint-runtime {
-    grid-template-columns: 1fr;
-  }
+.security-foot p { max-width: 95ch; }
+.security-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 12px;
 }
-@media (max-width: 350px) {
-  .footprint-runtime .metrics {
-    grid-template-columns: 1fr 1fr;
-  }
+.security-links .text-link { font-size: .72rem; }
+@media (max-width: 920px) {
+  .security-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .security-heading, .security-checks { grid-template-columns: 1fr; }
+  .security-checks li { flex-direction: row; align-items: flex-start; }
+  .security-state { flex-shrink: 0; }
+}
+@media (max-width: 360px) {
+  .security-checks li { flex-direction: column; }
 }
 
 /* One playground container; only the selected demo panel is visible with JS. */
@@ -7007,7 +7097,7 @@ INDEX idx_projects_score ON projects(score)</code></pre>
         <details class="site-details" id="under-the-hood">
           <summary>
             <span class="status-dot" aria-hidden="true"></span>
-            <span class="mono">PERFORMANCE AND IMPLEMENTATION</span>
+            <span class="mono">PERFORMANCE, SECURITY AND IMPLEMENTATION</span>
             <span class="mono">
               <span class="footprint-summary-label">UNDER THE HOOD</span>
               <span class="footprint-indicator" aria-hidden="true"></span>
@@ -7017,10 +7107,10 @@ INDEX idx_projects_score ON projects(score)</code></pre>
             <section class="footprint-panel footprint-payload" aria-labelledby="footprint-title">
         <p class="eyebrow">01 / BUILD SIZE</p>
         <h3 id="footprint-title">Homepage asset sizes</h3>
-        <p class="footprint-weight"><strong data-footprint-bytes="303890">296.8</strong><span>KiB raw <i aria-hidden="true">/</i> 22 files</span></p>
-        <div class="footprint-bar" aria-hidden="true"><span class="footprint-html" style="--footprint-weight:88175"></span><span class="footprint-css" style="--footprint-weight:100600"></span><span class="footprint-js" style="--footprint-weight:113529"></span><span class="footprint-icon" style="--footprint-weight:1586"></span></div>
-        <dl class="footprint-legend"><div data-kind="html" data-bytes="88175"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>86.1 KiB</dd></div><div data-kind="css" data-bytes="100600"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>98.2 KiB</dd></div><div data-kind="js" data-bytes="113529"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>13 files</small></dt><dd>110.9 KiB</dd></div><div data-kind="icon" data-bytes="1586"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Favicon variants<small>1 file</small></dt><dd>1.5 KiB</dd></div></dl>
-        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 86.1 KiB.</p>
+        <p class="footprint-weight"><strong data-footprint-bytes="312455">305.1</strong><span>KiB raw <i aria-hidden="true">/</i> 23 files</span></p>
+        <div class="footprint-bar" aria-hidden="true"><svg viewBox="0 0 1000 12" preserveAspectRatio="none"><rect class="footprint-html" x="0" y="0" width="291" height="12"/><rect class="footprint-css" x="291" y="0" width="329" height="12"/><rect class="footprint-js" x="620" y="0" width="375" height="12"/><rect class="footprint-icon" x="995" y="0" width="5" height="12"/></svg></div>
+        <dl class="footprint-legend"><div data-kind="html" data-bytes="90930"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>88.8 KiB</dd></div><div data-kind="css" data-bytes="102744"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>100.3 KiB</dd></div><div data-kind="js" data-bytes="117195"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>14 files</small></dt><dd>114.4 KiB</dd></div><div data-kind="icon" data-bytes="1586"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Favicon variants<small>1 file</small></dt><dd>1.5 KiB</dd></div></dl>
+        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 88.8 KiB.</p>
         <p class="footprint-detail">Raw build sizes for the hosted homepage, its linked styles and scripts, and favicon variants (the browser chooses an icon), before compression or caching. The résumé, project pages, SQLite engine, weather responses, the lazy-loaded About portrait, touch/pinned-tab icons and social preview are separate and aren’t included.</p>
         <p class="footprint-detail">About portrait: <code>headshot.webp</code>, at 16.5 KiB. Loaded lazily near the About section.</p>
       </section>
@@ -7052,38 +7142,39 @@ INDEX idx_projects_score ON projects(score)</code></pre>
               </ol>
               <a class="text-link" href="https://maxfona.me/api/projects.json">Read the project catalog JSON ↗</a>
             </section>
-            <section class="footprint-panel footprint-runtime" aria-labelledby="footprint-runtime-title">
-              <div class="footprint-runtime-copy">
-                <p class="eyebrow">03 / THIS VISIT</p>
-                <h3 id="footprint-runtime-title">Runtime measurements</h3>
-                <p>
-                  The wireframe pauses out of view or when the tab is hidden, so “Offscreen” or “Paused” down
-                  here is expected. These readings stay in this tab.
-                </p>
-                <a
-                  class="text-link"
-                  href="https://github.com/maxfona20/portfolio-site"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View portfolio source ↗
-                  <span class="sr-only">(new tab)</span>
-                </a>
+            <section class="footprint-panel footprint-security" id="security-controls" aria-labelledby="security-heading">
+              <div class="security-heading">
+                <div>
+                  <p class="eyebrow">03 / SECURITY</p>
+                  <h3 id="security-heading">Security controls</h3>
+                  <p>Browser-enforced protections for the hosted portfolio. No accounts, server-side database or payment processing.</p>
+                </div>
+                <div class="security-score" aria-label="Security header verification">
+                  <span class="mono">LIVE HEADER CHECK</span>
+                  <strong id="security-count">— / 8</strong>
+                  <span id="security-result" role="status">Open this section to verify.</span>
+                </div>
               </div>
-              <dl class="metrics">
-                <div>
-                  <dt>Canvas draw rate</dt>
-                  <dd id="fps-metric">Idle</dd>
+              <ul class="security-checks">
+                <li data-security-check="https"><div><strong>Encrypted connection</strong><p>HTTPS; Netlify manages the TLS certificate.</p></div><span class="security-state">Not checked</span></li>
+                <li data-security-check="hsts"><div><strong>HTTPS enforcement</strong><p>Strict-Transport-Security prevents HTTP downgrade on return visits.</p></div><span class="security-state">Not checked</span></li>
+                <li data-security-check="csp"><div><strong>Content Security Policy</strong><p>Local scripts only; no inline scripts or styles, unknown network destinations, or form submissions. WebAssembly allowed for SQLite.</p></div><span class="security-state">Not checked</span></li>
+                <li data-security-check="frames"><div><strong>Clickjacking defense</strong><p>Frame embedding blocked by CSP and X-Frame-Options.</p></div><span class="security-state">Not checked</span></li>
+                <li data-security-check="mime"><div><strong>MIME protection</strong><p>Browsers cannot reinterpret scripts and styles as another content type.</p></div><span class="security-state">Not checked</span></li>
+                <li data-security-check="permissions"><div><strong>Permission restrictions</strong><p>Camera, microphone, geolocation, payment and device APIs disabled where supported.</p></div><span class="security-state">Not checked</span></li>
+                <li data-security-check="referrer"><div><strong>Referrer privacy</strong><p>External sites do not receive this page’s referrer URL.</p></div><span class="security-state">Not checked</span></li>
+                <li data-security-check="opener"><div><strong>Opener isolation</strong><p>Cross-origin windows cannot share this page’s browsing context.</p></div><span class="security-state">Not checked</span></li>
+              </ul>
+              <div class="security-foot">
+                <p><strong>Application safeguards.</strong> The SQLite demo uses bound parameters and a read-only sample database. User entries stay in the browser, are validated and rendered as text; external weather requests omit credentials. SQLite loader and binary integrity are verified. Trusted Types restrict script URL creation where supported.</p>
+                <p class="footprint-detail">Checks use this page’s HTTPS status and same-origin response headers on demand. They are not a penetration test, certification or guarantee against every vulnerability. Local and offline copies may not have the hosting headers.</p>
+                <div class="security-links">
+                  <button type="button" id="security-recheck" class="text-link js-only">Recheck protections ↻</button>
+                  <a class="text-link" href="https://maxfona.me/.well-known/security.txt">Report a security issue ↗</a>
+                  <a class="text-link" href="https://github.com/maxfona20/portfolio-site/blob/main/_headers" target="_blank" rel="noopener noreferrer">View header configuration ↗ <span class="sr-only">(new tab)</span></a>
                 </div>
-                <div>
-                  <dt>Layout shifts observed</dt>
-                  <dd id="cls-metric">Not measured</dd>
-                </div>
-                <div>
-                  <dt>Motion setting</dt>
-                  <dd id="motion-metric">System preference</dd>
-                </div>
-              </dl>
+              </div>
+              <noscript><p>Live header verification requires JavaScript.</p></noscript>
             </section>
             <section class="footprint-panel footprint-audit" id="pagespeed-scorecard" aria-labelledby="pagespeed-title">
   <div class="audit-head">
@@ -7661,7 +7752,6 @@ window.PORTFOLIO_PROJECTS = [
     $('motion-toggle').setAttribute('aria-pressed', String(paused));
     $('motion-toggle').disabled = motionQuery.matches;
     $('motion-toggle').title = motionQuery.matches ? 'Reduced motion is enabled in your system settings' : '';
-    $('motion-metric').textContent = paused ? 'Reduced' : 'Enabled';
   }
   $('motion-toggle').addEventListener('click', () => {
     manualPause = !manualPause;
@@ -8268,15 +8358,6 @@ window.PORTFOLIO_PROJECTS = [
       $('copy-status').textContent = 'Copy this address: maxfona20@gmail.com';
     }
   });
-  // CLS is observed, never fabricated; unsupported browsers show an honest fallback.
-  if ('PerformanceObserver' in window && PerformanceObserver.supportedEntryTypes?.includes('layout-shift')) {
-    let cls = 0;
-    new PerformanceObserver((list) => {
-      for (const e of list.getEntries()) if (!e.hadRecentInput) cls += e.value;
-      $('cls-metric').textContent = cls.toFixed(3);
-    }).observe({ type: 'layout-shift', buffered: true });
-    $('cls-metric').textContent = '0.000';
-  } else $('cls-metric').textContent = 'Unavailable';
 })();
 
 </script>
@@ -8301,7 +8382,6 @@ window.PORTFOLIO_PROJECTS = [
   const controls = Array.from(host.querySelectorAll('[data-shape]'));
   const number = document.getElementById('formation-number');
   const state = document.getElementById('sculpture-state');
-  const metric = document.getElementById('fps-metric');
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const names = ['knot', 'globe', 'wave'];
   const titles = ['KNOT', 'ORBIT', 'WAVE'];
@@ -8332,8 +8412,6 @@ window.PORTFOLIO_PROJECTS = [
   let visible = true;
   let frame = 0;
   let lastDraw = 0;
-  let sampleStart = 0;
-  let sampleFrames = 0;
   let dragging = false;
   let pointerId = null;
   let lastX = 0;
@@ -8410,9 +8488,6 @@ window.PORTFOLIO_PROJECTS = [
   function setStatus() {
     const mode = reduced() ? 'STATIC' : document.hidden ? 'PAUSED' : !visible ? 'OFFSCREEN' : 'LIVE';
     if (state) state.textContent = titles[selected] + ' / ' + mode;
-    if (metric && mode !== 'LIVE')
-      metric.textContent = mode === 'STATIC' ? 'Static' : mode === 'PAUSED' ? 'Paused' : 'Offscreen';
-    else if (metric && !sampleFrames) metric.textContent = 'Measuring';
   }
 
   function draw() {
@@ -8521,14 +8596,6 @@ window.PORTFOLIO_PROJECTS = [
         for (let i = 0; i < current.length; i++) current[i] = origin[i] + (target[i] - origin[i]) * eased;
       }
       draw();
-      sampleFrames++;
-      if (!sampleStart) sampleStart = now;
-      if (now - sampleStart >= 1000) {
-        if (metric)
-          metric.textContent = Math.min(30, Math.round((sampleFrames * 1000) / (now - sampleStart))) + ' fps';
-        sampleStart = now;
-        sampleFrames = 0;
-      }
     }
     frame = requestAnimationFrame(tick);
   }
@@ -8537,8 +8604,6 @@ window.PORTFOLIO_PROJECTS = [
     cancelAnimationFrame(frame);
     frame = 0;
     lastDraw = 0;
-    sampleStart = 0;
-    sampleFrames = 0;
     if (reduced() && morph < 1) {
       current.set(meshes[selected]);
       morph = 1;
@@ -9434,6 +9499,7 @@ window.PORTFOLIO_PROJECTS = [
       const response = await fetch(url, {
         signal: controller.signal,
         credentials: 'omit',
+        redirect: 'error',
         referrerPolicy: 'no-referrer',
       });
       if (!response.ok) throw new Error('Service returned an error.');
@@ -10170,6 +10236,10 @@ PRAGMA query_only = ON;`;
   const status = root.querySelector('.sql-demo-status');
   const results = root.querySelector('.sql-demo-results');
   const run = form.querySelector('button[type="submit"]');
+  const loaderURL = new URL('vendor/sqlite-loader.js', document.baseURI).href;
+  const loaderIntegrity = 'sha384-HzZ1wrgVqKFMp8aj9jzgBaRyrIQL2DoO7oLR4tMeBTHLqWLhIoHja0iRb23tCwcp';
+  const wasmIntegrity = 'sha256-V6h/IoGJmzZhRIhD2gT1rxnI3gBrpj6cWSfIrlg0i1g=';
+  let scriptPolicy;
   let loading = null;
   let request = 0;
   let busy = false;
@@ -10184,7 +10254,21 @@ PRAGMA query_only = ON;`;
     if (typeof window.initSqlJs === 'function') return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL('vendor/sqlite-loader.js', document.baseURI).href;
+      script.integrity = loaderIntegrity;
+      script.crossOrigin = 'anonymous';
+      if (window.trustedTypes) {
+        scriptPolicy ??= window.trustedTypes.createPolicy('portfolio-sqlite', {
+          createScriptURL(value) {
+            if (value !== loaderURL || new URL(value).origin !== location.origin) {
+              throw new TypeError('Unexpected SQLite script URL');
+            }
+            return value;
+          },
+        });
+        script.src = scriptPolicy.createScriptURL(loaderURL);
+      } else {
+        script.src = loaderURL;
+      }
       script.onload = () =>
         typeof window.initSqlJs === 'function' ? resolve() : reject(new Error('SQLite loader unavailable'));
       script.onerror = () => {
@@ -10199,7 +10283,7 @@ PRAGMA query_only = ON;`;
     if (!loading) {
       loading = (async () => {
         const [response] = await Promise.all([
-          fetch(new URL('vendor/sqlite.wasm.gz', document.baseURI), { credentials: 'same-origin' }),
+          fetch(new URL('vendor/sqlite.wasm.gz', document.baseURI), { credentials: 'same-origin', integrity: wasmIntegrity, redirect: 'error' }),
           loadLoader(),
         ]);
         if (!response.ok || !response.body) throw new Error('SQLite binary unavailable');
@@ -10311,6 +10395,87 @@ PRAGMA query_only = ON;`;
     }
   });
   controls.disabled = false;
+})();
+
+</script>
+    <script>
+(() => {
+  'use strict';
+  const panel = document.getElementById('security-controls');
+  const details = document.getElementById('under-the-hood');
+  if (!panel || !details) return;
+  const items = [...panel.querySelectorAll('[data-security-check]')];
+  const count = document.getElementById('security-count');
+  const status = document.getElementById('security-result');
+  const button = document.getElementById('security-recheck');
+  let checked = false;
+  let checking = false;
+
+  const show = (item, result) => {
+    item.dataset.result = result;
+    item.querySelector('.security-state').textContent = {
+      pass: 'Verified', missing: 'Not verified', pending: 'Checking', unknown: 'Unavailable',
+    }[result];
+  };
+  const all = (tokens, required) => required.every((token) => tokens.includes(token));
+  function evaluate(headers) {
+    const read = (name) => (headers.get(name) || '').toLowerCase();
+    const directives = Object.fromEntries(read('content-security-policy').split(';').map((part) => {
+      const [name, ...values] = part.trim().split(/\s+/);
+      return [name, values];
+    }));
+    const rule = (name, ...values) => all(directives[name] || [], values);
+    const exact = (name, ...values) => rule(name, ...values) && directives[name].length === values.length;
+    const permission = read('permissions-policy');
+    const hstsAge = Number(read('strict-transport-security').match(/max-age\s*=\s*(\d+)/)?.[1] || 0);
+    return {
+      https: location.protocol === 'https:' && window.isSecureContext,
+      hsts: hstsAge >= 31536000,
+      csp: exact('default-src', "'none'") && exact('script-src', "'self'", "'wasm-unsafe-eval'") &&
+        exact('script-src-attr', "'none'") && exact('style-src', "'self'") &&
+        exact('style-src-attr', "'none'") && exact('connect-src', "'self'", 'https://api.open-meteo.com', 'https://geocoding-api.open-meteo.com') &&
+        exact('object-src', "'none'") && exact('base-uri', "'none'") && exact('form-action', "'none'"),
+      frames: exact('frame-ancestors', "'none'") && read('x-frame-options').trim() === 'deny',
+      mime: read('x-content-type-options').trim() === 'nosniff',
+      permissions: ['camera', 'microphone', 'geolocation', 'payment', 'usb'].every((name) =>
+        new RegExp('(?:^|,)\\s*' + name + '\\s*=\\s*\\(\\)').test(permission)),
+      referrer: read('referrer-policy').trim() === 'no-referrer',
+      opener: read('cross-origin-opener-policy').trim() === 'same-origin',
+    };
+  }
+  async function verify() {
+    if (checking) return;
+    checking = true; checked = true;
+    button.disabled = true;
+    count.textContent = '— / ' + items.length;
+    status.textContent = 'Checking hosting protections…';
+    items.forEach((item) => show(item, 'pending'));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    try {
+      if (location.protocol === 'file:') throw new Error('Offline file');
+      const response = await fetch(location.origin + '/', {
+        method: 'HEAD', cache: 'no-store', credentials: 'omit', redirect: 'error',
+        signal: controller.signal,
+      });
+      if (!response.ok) throw new Error('Header check failed');
+      const checks = evaluate(response.headers);
+      for (const item of items) show(item, checks[item.dataset.securityCheck] ? 'pass' : 'missing');
+      const passed = items.filter((item) => item.dataset.result === 'pass').length;
+      count.textContent = passed + ' / ' + items.length;
+      status.textContent = passed === items.length ? 'All listed checks verified.' : 'Some checks are not confirmed.';
+    } catch {
+      items.forEach((item) => show(item, 'unknown'));
+      status.textContent = location.protocol === 'file:' ? 'Hosted checks unavailable offline.' : 'Could not retrieve hosting headers.';
+    } finally {
+      clearTimeout(timer);
+      checking = false;
+      button.disabled = false;
+    }
+  }
+  details.addEventListener('toggle', () => { if (details.open && !checked) verify(); });
+  button.addEventListener('click', verify);
+  if (details.open) verify();
 })();
 
 </script>

@@ -47,6 +47,10 @@ PRAGMA query_only = ON;`;
   const status = root.querySelector('.sql-demo-status');
   const results = root.querySelector('.sql-demo-results');
   const run = form.querySelector('button[type="submit"]');
+  const loaderURL = new URL('vendor/sqlite-loader.js', document.baseURI).href;
+  const loaderIntegrity = 'sha384-HzZ1wrgVqKFMp8aj9jzgBaRyrIQL2DoO7oLR4tMeBTHLqWLhIoHja0iRb23tCwcp';
+  const wasmIntegrity = 'sha256-V6h/IoGJmzZhRIhD2gT1rxnI3gBrpj6cWSfIrlg0i1g=';
+  let scriptPolicy;
   let loading = null;
   let request = 0;
   let busy = false;
@@ -61,7 +65,21 @@ PRAGMA query_only = ON;`;
     if (typeof window.initSqlJs === 'function') return Promise.resolve();
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = new URL('vendor/sqlite-loader.js', document.baseURI).href;
+      script.integrity = loaderIntegrity;
+      script.crossOrigin = 'anonymous';
+      if (window.trustedTypes) {
+        scriptPolicy ??= window.trustedTypes.createPolicy('portfolio-sqlite', {
+          createScriptURL(value) {
+            if (value !== loaderURL || new URL(value).origin !== location.origin) {
+              throw new TypeError('Unexpected SQLite script URL');
+            }
+            return value;
+          },
+        });
+        script.src = scriptPolicy.createScriptURL(loaderURL);
+      } else {
+        script.src = loaderURL;
+      }
       script.onload = () =>
         typeof window.initSqlJs === 'function' ? resolve() : reject(new Error('SQLite loader unavailable'));
       script.onerror = () => {
@@ -76,7 +94,7 @@ PRAGMA query_only = ON;`;
     if (!loading) {
       loading = (async () => {
         const [response] = await Promise.all([
-          fetch(new URL('vendor/sqlite.wasm.gz', document.baseURI), { credentials: 'same-origin' }),
+          fetch(new URL('vendor/sqlite.wasm.gz', document.baseURI), { credentials: 'same-origin', integrity: wasmIntegrity, redirect: 'error' }),
           loadLoader(),
         ]);
         if (!response.ok || !response.body) throw new Error('SQLite binary unavailable');

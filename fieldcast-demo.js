@@ -55,6 +55,7 @@
       const response = await fetch(url, {
         signal: controller.signal,
         credentials: 'omit',
+        redirect: 'error',
         referrerPolicy: 'no-referrer',
       });
       if (!response.ok) throw new Error('Service returned an error.');

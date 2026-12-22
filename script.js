@@ -36,7 +36,6 @@
     $('motion-toggle').setAttribute('aria-pressed', String(paused));
     $('motion-toggle').disabled = motionQuery.matches;
     $('motion-toggle').title = motionQuery.matches ? 'Reduced motion is enabled in your system settings' : '';
-    $('motion-metric').textContent = paused ? 'Reduced' : 'Enabled';
   }
   $('motion-toggle').addEventListener('click', () => {
     manualPause = !manualPause;
@@ -643,13 +642,4 @@
       $('copy-status').textContent = 'Copy this address: maxfona20@gmail.com';
     }
   });
-  // CLS is observed, never fabricated; unsupported browsers show an honest fallback.
-  if ('PerformanceObserver' in window && PerformanceObserver.supportedEntryTypes?.includes('layout-shift')) {
-    let cls = 0;
-    new PerformanceObserver((list) => {
-      for (const e of list.getEntries()) if (!e.hadRecentInput) cls += e.value;
-      $('cls-metric').textContent = cls.toFixed(3);
-    }).observe({ type: 'layout-shift', buffered: true });
-    $('cls-metric').textContent = '0.000';
-  } else $('cls-metric').textContent = 'Unavailable';
 })();

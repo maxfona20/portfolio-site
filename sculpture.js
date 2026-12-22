@@ -18,7 +18,6 @@
   const controls = Array.from(host.querySelectorAll('[data-shape]'));
   const number = document.getElementById('formation-number');
   const state = document.getElementById('sculpture-state');
-  const metric = document.getElementById('fps-metric');
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const names = ['knot', 'globe', 'wave'];
   const titles = ['KNOT', 'ORBIT', 'WAVE'];
@@ -49,8 +48,6 @@
   let visible = true;
   let frame = 0;
   let lastDraw = 0;
-  let sampleStart = 0;
-  let sampleFrames = 0;
   let dragging = false;
   let pointerId = null;
   let lastX = 0;
@@ -127,9 +124,6 @@
   function setStatus() {
     const mode = reduced() ? 'STATIC' : document.hidden ? 'PAUSED' : !visible ? 'OFFSCREEN' : 'LIVE';
     if (state) state.textContent = titles[selected] + ' / ' + mode;
-    if (metric && mode !== 'LIVE')
-      metric.textContent = mode === 'STATIC' ? 'Static' : mode === 'PAUSED' ? 'Paused' : 'Offscreen';
-    else if (metric && !sampleFrames) metric.textContent = 'Measuring';
   }
 
   function draw() {
@@ -238,14 +232,6 @@
         for (let i = 0; i < current.length; i++) current[i] = origin[i] + (target[i] - origin[i]) * eased;
       }
       draw();
-      sampleFrames++;
-      if (!sampleStart) sampleStart = now;
-      if (now - sampleStart >= 1000) {
-        if (metric)
-          metric.textContent = Math.min(30, Math.round((sampleFrames * 1000) / (now - sampleStart))) + ' fps';
-        sampleStart = now;
-        sampleFrames = 0;
-      }
     }
     frame = requestAnimationFrame(tick);
   }
@@ -254,8 +240,6 @@
     cancelAnimationFrame(frame);
     frame = 0;
     lastDraw = 0;
-    sampleStart = 0;
-    sampleFrames = 0;
     if (reduced() && morph < 1) {
       current.set(meshes[selected]);
       morph = 1;

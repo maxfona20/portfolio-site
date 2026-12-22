@@ -48,13 +48,20 @@ export function renderFootprint(template, dir) {
       })
       .filter((group) => group.count);
     const biggest = assets.reduce((largest, a) => (a.bytes > largest.bytes ? a : largest));
+    let offset = 0;
+    const segments = rows.map((r, i) => {
+      const width = i === rows.length - 1 ? 1000 - offset : Math.round(r.bytes * 1000 / total);
+      const x = offset;
+      offset += width;
+      return `<rect class="footprint-${r.key}" x="${x}" y="0" width="${width}" height="12"/>`;
+    }).join('');
     const next = template.replace(
       marker,
       `<section class="footprint-panel footprint-payload" aria-labelledby="footprint-title">
         <p class="eyebrow">01 / BUILD SIZE</p>
         <h3 id="footprint-title">Homepage asset sizes</h3>
         <p class="footprint-weight"><strong data-footprint-bytes="${total}">${formatKiB(total)}</strong><span>KiB raw <i aria-hidden="true">/</i> ${assets.length} files</span></p>
-        <div class="footprint-bar" aria-hidden="true">${rows.map((r) => `<span class="footprint-${r.key}" style="--footprint-weight:${r.bytes}"></span>`).join('')}</div>
+        <div class="footprint-bar" aria-hidden="true"><svg viewBox="0 0 1000 12" preserveAspectRatio="none">${segments}</svg></div>
         <dl class="footprint-legend">${rows.map((r) => `<div data-kind="${r.key}" data-bytes="${r.bytes}"><dt><i class="footprint-swatch footprint-${r.key}" aria-hidden="true"></i>${r.label}<small>${r.count} ${r.count === 1 ? 'file' : 'files'}</small></dt><dd>${formatKiB(r.bytes)} KiB</dd></div>`).join('')}</dl>
         <p class="footprint-detail">Largest single file: <code>${biggest.name}</code>, at ${formatKiB(biggest.bytes)} KiB.</p>
         <p class="footprint-detail">Raw build sizes for the hosted homepage, its linked styles and scripts, and favicon variants (the browser chooses an icon), before compression or caching. The résumé, project pages, SQLite engine, weather responses, the lazy-loaded About portrait, touch/pinned-tab icons and social preview are separate and aren’t included.</p>
