@@ -1,22 +1,122 @@
-.sql-demo-board{min-width:0;padding:clamp(12px,2.5vw,26px);border:1px solid var(--line);border-radius:12px;background:var(--bg)}
-.sql-demo-form fieldset{min-width:0;margin:0;padding:0;border:0}
-.sql-demo-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr) auto;align-items:end;gap:12px;margin-bottom:16px}
-.sql-demo-controls label{display:block;margin:0 0 6px;color:var(--text);font-size:.82rem}
-.sql-demo-controls select{box-sizing:border-box;width:100%;min-height:44px;padding:7px 8px;border:1px solid var(--line);border-radius:7px;color:var(--text);background:var(--surface);font:inherit}
-.sql-demo-controls .btn{min-height:44px}
-.sql-demo-controls .btn:disabled{opacity:.55;cursor:wait}
-.sql-demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.sql-demo-query,.sql-demo-output{min-width:0;padding:13px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
-.sql-demo-query pre,.sql-demo-schema pre{max-width:100%;overflow:auto;font-size:.8rem;color:var(--text)}
-.sql-demo-note,.sql-demo-status,.sql-demo-credit{font-size:.83rem;color:var(--muted)}
-.sql-demo-results{max-width:100%;overflow:auto}
-.sql-demo-results table{width:100%;border-collapse:collapse;text-align:left;font-size:.8rem}
-.sql-demo-results caption{margin-bottom:6px;text-align:left;color:var(--muted)}
-.sql-demo-results th,.sql-demo-results td{padding:4px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
-.sql-demo-results th{color:var(--accent)}
-.sql-demo-schema{margin-top:12px;padding:8px 0}
-.sql-demo-schema summary{cursor:pointer;color:var(--text);font-size:.84rem}
-.sql-demo-credit{margin-bottom:0}
-.sql-demo-credit a{text-decoration:underline}
-@media(max-width:740px){.sql-demo-grid{grid-template-columns:1fr}}
-@media(max-width:540px){.sql-demo-controls{grid-template-columns:minmax(0,1fr) auto}.sql-demo-controls>:first-child{grid-column:1/-1}}
+.sql-demo-board {
+  min-width: 0;
+  padding: clamp(12px, 2.5vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.sql-demo-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sql-demo-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sql-demo-controls label {
+  display: block;
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: 0.82rem;
+}
+.sql-demo-controls select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--surface);
+  font: inherit;
+}
+.sql-demo-controls .btn {
+  min-height: 44px;
+}
+.sql-demo-controls .btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.sql-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.sql-demo-query,
+.sql-demo-output {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.sql-demo-query pre,
+.sql-demo-schema pre {
+  max-width: 100%;
+  overflow: auto;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+.sql-demo-note,
+.sql-demo-status,
+.sql-demo-credit {
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+.sql-demo-results {
+  max-width: 100%;
+  overflow: auto;
+}
+.sql-demo-results table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.8rem;
+}
+.sql-demo-results caption {
+  margin-bottom: 6px;
+  text-align: left;
+  color: var(--muted);
+}
+.sql-demo-results th,
+.sql-demo-results td {
+  padding: 4px 6px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.sql-demo-results th {
+  color: var(--accent);
+}
+.sql-demo-schema {
+  margin-top: 12px;
+  padding: 8px 0;
+}
+.sql-demo-schema summary {
+  cursor: pointer;
+  color: var(--text);
+  font-size: 0.84rem;
+}
+.sql-demo-credit {
+  margin-bottom: 0;
+}
+.sql-demo-credit a {
+  text-decoration: underline;
+}
+@media (max-width: 740px) {
+  .sql-demo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 540px) {
+  .sql-demo-controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .sql-demo-controls > :first-child {
+    grid-column: 1/-1;
+  }
+}

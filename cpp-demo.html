@@ -1,36 +1,105 @@
 <section class="section wrap cpp-demo" id="cpp-demo" aria-labelledby="cpp-demo-title">
-  <div class="section-marker mono"><span>DATA REPRESENTATION</span><span>C++ / SYSTEMS</span></div>
+  <div class="section-marker mono">
+    <span>DATA REPRESENTATION</span>
+    <span>C++ / SYSTEMS</span>
+  </div>
   <div class="section-head">
-    <div><p class="eyebrow">TECHNICAL / INTERACTIVE STUDY</p><h2 id="cpp-demo-title">What fits in a <em>type?</em></h2></div>
-    <p>Inspect the bits of a fixed-width integer or an IEEE 754 float, then see where its elements would sit in a C++ array. The browser illustrates the representation; it doesn’t compile or execute C++.</p>
+    <div>
+      <p class="eyebrow">TECHNICAL / INTERACTIVE STUDY</p>
+      <h2 id="cpp-demo-title">C++ data representation</h2>
+    </div>
+    <p>
+      Inspect the bits of a fixed-width integer or an IEEE 754 float, then see where its elements would sit in
+      a C++ array. The browser illustrates the representation; it doesn’t compile or execute C++.
+    </p>
   </div>
   <form class="cpp-controls" data-cpp-form hidden>
-    <div><label for="cpp-type">C++ type</label>
+    <div>
+      <label for="cpp-type">C++ type</label>
       <select id="cpp-type" name="type">
-        <option value="i8">std::int8_t</option><option value="u8">std::uint8_t</option>
-        <option value="i16">std::int16_t</option><option value="i32">std::int32_t</option>
-        <option value="u32">std::uint32_t</option><option value="f32">float (binary32)</option>
+        <option value="i8">std::int8_t</option>
+        <option value="u8">std::uint8_t</option>
+        <option value="i16">std::int16_t</option>
+        <option value="i32">std::int32_t</option>
+        <option value="u32">std::uint32_t</option>
+        <option value="f32">float (binary32)</option>
         <option value="f64">double (binary64)</option>
       </select>
     </div>
-    <div><label for="cpp-value">Value</label><input id="cpp-value" name="value" type="text" value="-5" inputmode="text" maxlength="40" spellcheck="false" autocomplete="off" aria-describedby="cpp-hint"></div>
+    <div>
+      <label for="cpp-value">Value</label>
+      <input
+        id="cpp-value"
+        name="value"
+        type="text"
+        value="-5"
+        inputmode="text"
+        maxlength="40"
+        spellcheck="false"
+        autocomplete="off"
+        aria-describedby="cpp-hint"
+      />
+    </div>
     <button class="btn primary" type="submit">Inspect value</button>
-    <div class="cpp-examples" aria-label="Example values"><span class="mono" aria-hidden="true">TRY</span><button type="button" data-cpp-example="i8|-5">−5 · int8</button><button type="button" data-cpp-example="u8|256">256 · uint8</button><button type="button" data-cpp-example="f32|0.1">0.1 · float</button></div>
-    <p class="cpp-hint" id="cpp-hint">Type a decimal integer, or use decimal notation such as 0.1 for a floating-point type.</p>
+    <div class="cpp-examples" aria-label="Example values">
+      <span class="mono" aria-hidden="true">TRY</span>
+      <button type="button" data-cpp-example="i8|-5">−5 · int8</button>
+      <button type="button" data-cpp-example="u8|256">256 · uint8</button>
+      <button type="button" data-cpp-example="f32|0.1">0.1 · float</button>
+    </div>
+    <p class="cpp-hint" id="cpp-hint">
+      Type a decimal integer, or use decimal notation such as 0.1 for a floating-point type.
+    </p>
   </form>
   <p data-cpp-status class="cpp-status" role="status" hidden></p>
   <div class="cpp-result" data-cpp-result hidden>
     <section class="cpp-panel" aria-labelledby="cpp-number-title">
       <h3 id="cpp-number-title">The value in memory</h3>
-      <dl class="cpp-metrics"><div><dt>Width</dt><dd data-cpp-width></dd></div><div><dt>Range</dt><dd data-cpp-range></dd></div><div><dt>Stored value (decimal view)</dt><dd data-cpp-stored></dd></div><div><dt>Hexadecimal</dt><dd data-cpp-hex></dd></div></dl>
+      <dl class="cpp-metrics">
+        <div>
+          <dt>Width</dt>
+          <dd data-cpp-width></dd>
+        </div>
+        <div>
+          <dt>Range</dt>
+          <dd data-cpp-range></dd>
+        </div>
+        <div>
+          <dt>Stored value (decimal view)</dt>
+          <dd data-cpp-stored></dd>
+        </div>
+        <div>
+          <dt>Hexadecimal</dt>
+          <dd data-cpp-hex></dd>
+        </div>
+      </dl>
       <p class="cpp-tag" data-cpp-layout></p>
-      <p class="cpp-code"><span>Bit pattern · high to low</span><code data-cpp-bits></code></p>
-      <p class="cpp-code"><span>Bytes in little-endian memory · low address first</span><code data-cpp-bytes></code></p>
+      <p class="cpp-code">
+        <span>Bit pattern · high to low</span>
+        <code data-cpp-bits></code>
+      </p>
+      <p class="cpp-code">
+        <span>Bytes in little-endian memory · low address first</span>
+        <code data-cpp-bytes></code>
+      </p>
     </section>
     <section class="cpp-panel" aria-labelledby="cpp-array-title">
-      <h3 id="cpp-array-title">Three elements, side by side</h3>
+      <h3 id="cpp-array-title">Array memory layout</h3>
       <p class="cpp-declaration"><code data-cpp-decl></code></p>
-      <dl class="cpp-array-grid"><div><dt>values[0]</dt><dd data-cpp-offset="0"></dd></div><div><dt>values[1]</dt><dd data-cpp-offset="1"></dd></div><div><dt>values[2]</dt><dd data-cpp-offset="2"></dd></div></dl>
+      <dl class="cpp-array-grid">
+        <div>
+          <dt>values[0]</dt>
+          <dd data-cpp-offset="0"></dd>
+        </div>
+        <div>
+          <dt>values[1]</dt>
+          <dd data-cpp-offset="1"></dd>
+        </div>
+        <div>
+          <dt>values[2]</dt>
+          <dd data-cpp-offset="2"></dd>
+        </div>
+      </dl>
       <p class="cpp-hint" data-cpp-size></p>
     </section>
   </div>

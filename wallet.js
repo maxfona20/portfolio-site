@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   let instanceCount = 0;
-  const currency = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+  const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   const money = (cents) => currency.format(cents / 100);
 
   window.initPortfolioWallet = (container) => {
@@ -67,7 +67,11 @@
     const reset = make('button', 'btn', 'Reset sample');
     reset.type = 'button';
     actions.append(send, reset);
-    const status = make('p', 'wallet-status', 'All names, funds, and activity here are fictional. Try a sample payment.');
+    const status = make(
+      'p',
+      'wallet-status',
+      'All names, funds, and activity here are fictional. Try a sample payment.',
+    );
     status.id = `${prefix}-status`;
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
@@ -79,7 +83,11 @@
     const activity = make('ol', 'wallet-history-list');
     activity.setAttribute('aria-labelledby', historyHeading.id);
     const empty = make('p', 'wallet-empty', 'Your demo payments will appear here.');
-    const footnote = make('small', 'wallet-note', 'Up to 10 sample transactions. The sample resets when you reload the page or choose Reset sample.');
+    const footnote = make(
+      'small',
+      'wallet-note',
+      'Up to 10 sample transactions. The sample resets when you reload the page or choose Reset sample.',
+    );
     history.append(historyHeading, empty, activity, footnote);
     form.append(people, amountGroup, actions, status);
     wallet.append(top, form, history);
@@ -93,13 +101,18 @@
     function renderActivity() {
       balanceValue.textContent = money(balance);
       empty.hidden = transactions.length > 0;
-      activity.replaceChildren(...transactions.slice().reverse().map((transaction) => {
-        const item = make('li', 'wallet-transaction');
-        const label = make('span', '', `Sample payment to ${transaction.recipient}`);
-        const value = make('strong', 'mono', money(transaction.cents));
-        item.append(label, value);
-        return item;
-      }));
+      activity.replaceChildren(
+        ...transactions
+          .slice()
+          .reverse()
+          .map((transaction) => {
+            const item = make('li', 'wallet-transaction');
+            const label = make('span', '', `Sample payment to ${transaction.recipient}`);
+            const value = make('strong', 'mono', money(transaction.cents));
+            item.append(label, value);
+            return item;
+          }),
+      );
       send.disabled = transactions.length >= 10;
     }
 
@@ -112,7 +125,12 @@
       const rawAmount = amount.value.trim();
       const numberAmount = Number(rawAmount);
       const cents = Math.round(numberAmount * 100);
-      if (!/^(?:\d+|\d*\.\d{1,2})$/.test(rawAmount) || !Number.isFinite(numberAmount) || cents < 1 || cents > 10000) {
+      if (
+        !/^(?:\d+|\d*\.\d{1,2})$/.test(rawAmount) ||
+        !Number.isFinite(numberAmount) ||
+        cents < 1 ||
+        cents > 10000
+      ) {
         amount.setAttribute('aria-invalid', 'true');
         showStatus('Enter an amount from $0.01 to $100.00, using no more than two decimal places.', true);
         amount.focus();
@@ -120,7 +138,10 @@
       }
       if (cents > balance) {
         amount.setAttribute('aria-invalid', 'true');
-        showStatus(`Your sample balance is ${money(balance)}. Choose that amount or less, or reset the sample.`, true);
+        showStatus(
+          `Your sample balance is ${money(balance)}. Choose that amount or less, or reset the sample.`,
+          true,
+        );
         amount.focus();
         return;
       }
@@ -131,10 +152,15 @@
       }
       amount.removeAttribute('aria-invalid');
       balance -= cents;
-      transactions.push({recipient, cents});
+      transactions.push({ recipient, cents });
       renderActivity();
-      const limitNote = transactions.length === 10 ? ' You have reached 10 sample transactions. Use Reset sample to start over.' : '';
-      showStatus(`Demo complete: ${money(cents)} sent to ${recipient}. Sample balance: ${money(balance)}.${limitNote}`);
+      const limitNote =
+        transactions.length === 10
+          ? ' You have reached 10 sample transactions. Use Reset sample to start over.'
+          : '';
+      showStatus(
+        `Demo complete: ${money(cents)} sent to ${recipient}. Sample balance: ${money(balance)}.${limitNote}`,
+      );
     });
 
     amount.addEventListener('input', () => amount.removeAttribute('aria-invalid'));
@@ -143,7 +169,9 @@
       transactions = [];
       amount.value = '12';
       amount.removeAttribute('aria-invalid');
-      radios.forEach((radio, index) => { radio.checked = index === 0; });
+      radios.forEach((radio, index) => {
+        radio.checked = index === 0;
+      });
       renderActivity();
       showStatus('Sample reset. The balance is $125.00, and the activity list is clear.');
     });

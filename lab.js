@@ -7,17 +7,41 @@
   const find = (id) => root.querySelector(`#${id}`);
   const ui = {
     console: root.querySelector('.lab-console'),
-    endpoint: find('lab-endpoint'), auth: find('lab-auth'),
-    send: find('lab-send'), reset: find('lab-reset'),
-    service: find('lab-service-name'), request: find('lab-request'),
-    response: find('lab-response'), status: find('lab-response-status'),
-    result: find('lab-result'), count: find('lab-run-count')
+    endpoint: find('lab-endpoint'),
+    auth: find('lab-auth'),
+    send: find('lab-send'),
+    reset: find('lab-reset'),
+    service: find('lab-service-name'),
+    request: find('lab-request'),
+    response: find('lab-response'),
+    status: find('lab-response-status'),
+    result: find('lab-result'),
+    count: find('lab-run-count'),
   };
-  const nodes = Object.fromEntries([...root.querySelectorAll('[data-phase]')].map((node) => [node.dataset.phase, node]));
+  const nodes = Object.fromEntries(
+    [...root.querySelectorAll('[data-phase]')].map((node) => [node.dataset.phase, node]),
+  );
   const endpoints = {
-    documents: {path: '/api/documents', service: 'documents.service', body: {documents: [{id: 'demo-01', title: 'Security notes'}, {id: 'demo-02', title: 'Service architecture'}]}},
-    users: {path: '/api/users/me', service: 'users.service', body: {user: {id: 'demo-user', name: 'Demo visitor', role: 'reader'}}},
-    search: {path: '/api/search?q=security', service: 'search.service', body: {query: 'security', matches: [{id: 'demo-01', title: 'Security notes'}]}}
+    documents: {
+      path: '/api/documents',
+      service: 'documents.service',
+      body: {
+        documents: [
+          { id: 'demo-01', title: 'Security notes' },
+          { id: 'demo-02', title: 'Service architecture' },
+        ],
+      },
+    },
+    users: {
+      path: '/api/users/me',
+      service: 'users.service',
+      body: { user: { id: 'demo-user', name: 'Demo visitor', role: 'reader' } },
+    },
+    search: {
+      path: '/api/search?q=security',
+      service: 'search.service',
+      body: { query: 'security', matches: [{ id: 'demo-01', title: 'Security notes' }] },
+    },
   };
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const timers = new Set();
@@ -60,7 +84,7 @@
     ['auth', 'service', 'log'].forEach((phase) => setNode(phase, 'waiting', 'Waiting for request'));
     ui.status.textContent = 'Awaiting request';
     ui.status.dataset.result = 'ready';
-    ui.response.textContent = JSON.stringify({message: 'Send a request to explore the flow.'}, null, 2);
+    ui.response.textContent = JSON.stringify({ message: 'Send a request to explore the flow.' }, null, 2);
     ui.result.textContent = message;
   }
 
@@ -68,15 +92,31 @@
     if (active !== request) return;
     stopTimers();
     setNode('client', 'success', 'Request sent');
-    setNode('auth', request.authenticated ? 'success' : 'blocked', request.authenticated ? 'Demo token accepted' : 'Token missing');
-    setNode('service', request.authenticated ? 'success' : 'skipped', request.authenticated ? 'Response prepared' : 'Skipped: access denied');
+    setNode(
+      'auth',
+      request.authenticated ? 'success' : 'blocked',
+      request.authenticated ? 'Demo token accepted' : 'Token missing',
+    );
+    setNode(
+      'service',
+      request.authenticated ? 'success' : 'skipped',
+      request.authenticated ? 'Response prepared' : 'Skipped: access denied',
+    );
     setNode('log', 'success', request.authenticated ? 'Success recorded' : 'Rejection recorded');
     const code = request.authenticated ? 200 : 401;
     ui.status.textContent = `${code} ${request.authenticated ? 'OK' : 'Unauthorized'}`;
     ui.status.dataset.result = String(code);
-    ui.response.textContent = JSON.stringify(request.authenticated
-      ? {demo: true, ...request.endpoint.body}
-      : {demo: true, error: 'unauthorized', message: 'A token is required before this service can respond.'}, null, 2);
+    ui.response.textContent = JSON.stringify(
+      request.authenticated
+        ? { demo: true, ...request.endpoint.body }
+        : {
+            demo: true,
+            error: 'unauthorized',
+            message: 'A token is required before this service can respond.',
+          },
+      null,
+      2,
+    );
     ui.result.textContent = request.authenticated
       ? `200 OK. The demo token passed the check, ${request.endpoint.service} returned sample data, and the event was logged.`
       : '401 Unauthorized. The request was rejected before reaching the service. Turn on the demo token and try again.';
@@ -99,7 +139,10 @@
     if (active || document.hidden) return;
     resetFlow('Request in progress.');
     updateRequest();
-    const request = {endpoint: endpoints[ui.endpoint.value] || endpoints.documents, authenticated: ui.auth.checked};
+    const request = {
+      endpoint: endpoints[ui.endpoint.value] || endpoints.documents,
+      authenticated: ui.auth.checked,
+    };
     active = request;
     setBusy(true);
     ui.status.textContent = 'Processing';
@@ -114,8 +157,16 @@
       setNode('auth', 'active', 'Checking demo token');
     });
     later(800, () => {
-      setNode('auth', request.authenticated ? 'success' : 'blocked', request.authenticated ? 'Demo token accepted' : 'Token missing');
-      setNode('service', request.authenticated ? 'active' : 'skipped', request.authenticated ? 'Preparing sample data' : 'Skipped: access denied');
+      setNode(
+        'auth',
+        request.authenticated ? 'success' : 'blocked',
+        request.authenticated ? 'Demo token accepted' : 'Token missing',
+      );
+      setNode(
+        'service',
+        request.authenticated ? 'active' : 'skipped',
+        request.authenticated ? 'Preparing sample data' : 'Skipped: access denied',
+      );
     });
     later(1220, () => {
       if (request.authenticated) setNode('service', 'success', 'Response prepared');
@@ -133,12 +184,15 @@
     resetFlow('Demo reset. Choose an endpoint, then send a request.');
     updateRequest();
   });
-  [ui.endpoint, ui.auth].forEach((control) => control.addEventListener('change', () => {
-    resetFlow('Request updated. Send it to see what happens.');
-    updateRequest();
-  }));
+  [ui.endpoint, ui.auth].forEach((control) =>
+    control.addEventListener('change', () => {
+      resetFlow('Request updated. Send it to see what happens.');
+      updateRequest();
+    }),
+  );
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && active) resetFlow('The demo paused while this tab was hidden. Send another request to restart.');
+    if (document.hidden && active)
+      resetFlow('The demo paused while this tab was hidden. Send another request to restart.');
   });
   window.addEventListener('pagehide', () => {
     if (active) resetFlow('The demo stopped. Send another request to restart.');
@@ -147,7 +201,10 @@
     if (active && motionOff()) finish(active);
   };
   reducedMotion.addEventListener('change', applyMotionPreference);
-  new MutationObserver(applyMotionPreference).observe(document.documentElement, {attributes: true, attributeFilter: ['data-motion']});
+  new MutationObserver(applyMotionPreference).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-motion'],
+  });
   ui.send.disabled = false;
   ui.reset.disabled = false;
   updateRequest();

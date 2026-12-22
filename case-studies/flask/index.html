@@ -27,14 +27,14 @@
       </div>
       <div class="case-page-visual" aria-hidden="true"><div class="flow-preview"><div class="mini-top">GET /api/documents</div><div class="flow-client">JWT / AUTH</div><div class="flow-stem"></div><div class="flow-branches"><span>users.py</span><span>docs.py</span><span>search.py</span></div><div class="flow-base">DOCKER CONTAINERS / CONNECTED SERVICES</div></div></div>
     </div>
-    <p class="case-visual-note mono">CONCEPT ILLUSTRATION / NOT AN APP SCREENSHOT</p>
+    <p class="case-visual-note mono">SYSTEM DIAGRAM</p>
     <div class="case-page-grid">
       <section class="case-page-panel" aria-labelledby="contribution"><h2 id="contribution">What I built</h2><ul><li>Containerized Flask services and connected them through Docker networking.</li><li>Implemented JWT authentication and REST communication between services.</li><li>Exposed REST endpoints for user management, document handling, and full-text search.</li><li>Added a dedicated logging service to keep a record of application requests.</li></ul></section>
-      <section class="case-page-panel" aria-labelledby="decision"><h2 id="decision">One technical decision</h2><p>I separated the application by responsibility. User management, document operations, full-text search, and logging each had a clear role. Docker networking let the services communicate through REST instead of sharing one code path.</p></section>
+      <section class="case-page-panel" aria-labelledby="decision"><h2 id="decision">Implementation</h2><p>I separated the application by responsibility. User management, document operations, full-text search, and logging each had a clear role. Docker networking let the services communicate through REST instead of sharing one code path.</p></section>
     </div>
     <div class="case-page-grid case-bottom-grid">
-      <section class="case-page-panel" aria-labelledby="walkthrough"><h2 id="walkthrough">A closer look</h2><p>The request playground illustrates what an authentication check does before a request reaches a Flask service. Try the same example with and without the demo token to see the difference. It uses simulated responses, not the original course backend.</p></section>
-      <section class="case-page-panel" aria-labelledby="project-flow"><h2 id="project-flow">At a glance</h2><ol class="case-flow"><li>Client request</li><li>JWT authentication</li><li>Flask service</li><li>Request log</li></ol></section>
+      <section class="case-page-panel" aria-labelledby="walkthrough"><h2 id="walkthrough">Demo and testing</h2><p>The request playground illustrates what an authentication check does before a request reaches a Flask service. Try the same example with and without the demo token to see the difference. It uses simulated responses, not the original course backend.</p></section>
+      <section class="case-page-panel" aria-labelledby="project-flow"><h2 id="project-flow">Request or user flow</h2><ol class="case-flow"><li>Client request</li><li>JWT authentication</li><li>Flask service</li><li>Request log</li></ol></section>
     </div>
     <nav class="case-links" aria-label="More case studies"><a href="/case-studies/manoo/">Manoo marketplace ↗</a><a href="/case-studies/fieldcast/">Fieldcast Weather Atlas ↗</a></nav>
   </main>

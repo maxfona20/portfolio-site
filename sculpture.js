@@ -6,7 +6,11 @@
   if (!host || !canvas) return;
 
   let ctx;
-  try { ctx = canvas.getContext('2d', { alpha: true }); } catch (_) { return; }
+  try {
+    ctx = canvas.getContext('2d', { alpha: true });
+  } catch (_) {
+    return;
+  }
   if (!ctx) return;
 
   const root = document.documentElement;
@@ -58,7 +62,7 @@
     const points = new Float32Array(count * 3);
     const edges = [];
     for (let u = 0; u < U; u++) {
-      const angle = u / U * TAU;
+      const angle = (u / U) * TAU;
       for (let v = 0; v < V; v++) {
         const index = (u * V + v) * 3;
         let x, y, z;
@@ -81,7 +85,7 @@
           const bx = -tz * ny;
           const by = tz * nx;
           const bz = tx * ny - ty * nx;
-          const tubeAngle = v / V * TAU;
+          const tubeAngle = (v / V) * TAU;
           const a = Math.cos(tubeAngle) * 0.175;
           const b = Math.sin(tubeAngle) * 0.175;
           x = (r * ca + nx * a + bx * b) / 1.43;
@@ -123,7 +127,8 @@
   function setStatus() {
     const mode = reduced() ? 'STATIC' : document.hidden ? 'PAUSED' : !visible ? 'OFFSCREEN' : 'LIVE';
     if (state) state.textContent = titles[selected] + ' / ' + mode;
-    if (metric && mode !== 'LIVE') metric.textContent = mode === 'STATIC' ? 'Static' : mode === 'PAUSED' ? 'Paused' : 'Offscreen';
+    if (metric && mode !== 'LIVE')
+      metric.textContent = mode === 'STATIC' ? 'Static' : mode === 'PAUSED' ? 'Paused' : 'Offscreen';
     else if (metric && !sampleFrames) metric.textContent = 'Measuring';
   }
 
@@ -204,14 +209,20 @@
     ctx.globalAlpha = 1;
     if (!rendered) {
       rendered = true;
-      if (fallback) { fallback.hidden = true; fallback.style.display = 'none'; }
+      if (fallback) {
+        fallback.hidden = true;
+        fallback.style.display = 'none';
+      }
       host.classList.add('sculpture-ready');
     }
   }
 
   function tick(now) {
     frame = 0;
-    if (!running()) { setStatus(); return; }
+    if (!running()) {
+      setStatus();
+      return;
+    }
     const elapsed = now - lastDraw;
     if (!lastDraw || elapsed >= 1000 / 30 - 0.3) {
       const delta = lastDraw ? Math.min(elapsed / 1000, 0.065) : 1 / 30;
@@ -230,7 +241,8 @@
       sampleFrames++;
       if (!sampleStart) sampleStart = now;
       if (now - sampleStart >= 1000) {
-        if (metric) metric.textContent = Math.min(30, Math.round(sampleFrames * 1000 / (now - sampleStart))) + ' fps';
+        if (metric)
+          metric.textContent = Math.min(30, Math.round((sampleFrames * 1000) / (now - sampleStart))) + ' fps';
         sampleStart = now;
         sampleFrames = 0;
       }
@@ -258,7 +270,10 @@
     const box = host.getBoundingClientRect();
     width = box.width;
     height = box.height;
-    if (!width || !height) { synchronize(); return; }
+    if (!width || !height) {
+      synchronize();
+      return;
+    }
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -276,17 +291,22 @@
     selected = next;
     morph = reduced() ? 1 : 0;
     if (morph === 1) current.set(meshes[selected]);
-    controls.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.shape === name)));
+    controls.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.shape === name)));
     if (number) number.textContent = '[ 00' + (selected + 1) + ' ]';
     synchronize();
   }
 
   controls.forEach((button, index) => {
     button.addEventListener('click', () => selectShape(button.dataset.shape));
-    button.addEventListener('keydown', event => {
+    button.addEventListener('keydown', (event) => {
       if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
       event.preventDefault();
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? controls.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + controls.length) % controls.length;
+      const next =
+        event.key === 'Home'
+          ? 0
+          : event.key === 'End'
+            ? controls.length - 1
+            : (index + (event.key === 'ArrowRight' ? 1 : -1) + controls.length) % controls.length;
       controls[next].focus();
       controls[next].click();
     });
@@ -294,16 +314,20 @@
 
   canvas.style.touchAction = 'pan-y';
   canvas.style.cursor = 'grab';
-  canvas.addEventListener('pointerdown', event => {
+  canvas.addEventListener('pointerdown', (event) => {
     if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
     pointerId = event.pointerId;
     dragging = true;
     lastX = event.clientX;
     lastY = event.clientY;
     canvas.style.cursor = 'grabbing';
-    try { canvas.setPointerCapture(pointerId); } catch (_) { /* A canceled touch can already be gone. */ }
+    try {
+      canvas.setPointerCapture(pointerId);
+    } catch (_) {
+      /* A canceled touch can already be gone. */
+    }
   });
-  canvas.addEventListener('pointermove', event => {
+  canvas.addEventListener('pointermove', (event) => {
     if (!dragging || event.pointerId !== pointerId) return;
     yaw += (event.clientX - lastX) * 0.008;
     pitch += (event.clientY - lastY) * 0.008;
@@ -323,12 +347,18 @@
   document.addEventListener('visibilitychange', synchronize);
   if (motionPreference.addEventListener) motionPreference.addEventListener('change', synchronize);
   else motionPreference.addListener(synchronize);
-  new MutationObserver(synchronize).observe(root, { attributes: true, attributeFilter: ['data-motion', 'data-theme'] });
+  new MutationObserver(synchronize).observe(root, {
+    attributes: true,
+    attributeFilter: ['data-motion', 'data-theme'],
+  });
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      visible = entries[0].isIntersecting;
-      synchronize();
-    }, { threshold: 0.01 }).observe(host);
+    new IntersectionObserver(
+      (entries) => {
+        visible = entries[0].isIntersecting;
+        synchronize();
+      },
+      { threshold: 0.01 },
+    ).observe(host);
   }
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(host);
   else window.addEventListener('resize', resize, { passive: true });

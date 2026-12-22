@@ -1,107 +1,527 @@
 <!doctype html>
 <html lang="en" data-theme="dark" data-motion="full">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#10120f">
-<meta name="description" content="Maximilian Fona, Michigan State computer science student (May 2028) focused on cybersecurity and software engineering. Explore my Flask, React, JavaScript, and ARM64 projects.">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="canonical" href="https://maxfona.me/">
-<link rel="alternate" type="application/json" title="Project catalog" href="api/projects.json">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Maximilian Fona | Computer Science &amp; Cybersecurity">
-<meta property="og:description" content="Maximilian Fona, Michigan State computer science student (May 2028) focused on cybersecurity and software engineering. Explore my Flask, React, JavaScript, and ARM64 projects.">
-<meta property="og:url" content="https://maxfona.me/">
-<title>Maximilian Fona | Computer Science &amp; Cybersecurity</title>
-<script src="preferences.js"></script><link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="arm-demo.css"><link rel="stylesheet" href="fieldcast-demo.css">
-<link rel="stylesheet" href="arm-trace.css"><link rel="stylesheet" href="cpp-demo.css"><link rel="stylesheet" href="algo-demo.css"><link rel="stylesheet" href="sql-demo.css">
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="topbar wrap">
-<a href="#home" class="brand"><span class="brand-mark" aria-hidden="true">m<span>f</span><i></i></span><span>MAXIMILIAN FONA<small>DEVELOPER &amp; CS STUDENT</small><span class="sr-only"> Home</span></span></a>
-<nav id="primary-nav" aria-label="Main navigation"><a href="#experiments">Projects</a><a href="#about">About</a><a href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
-<div class="tools js-only"><button id="command-open" class="tool command-trigger" aria-label="⌘ K: Open command menu" aria-keyshortcuts="Control+K Meta+K" aria-haspopup="dialog"><span aria-hidden="true">⌘</span><kbd aria-hidden="true">K</kbd></button><button id="theme-toggle" class="tool" aria-label="Use light theme" aria-pressed="false"><span aria-hidden="true">◐</span></button><button id="menu-toggle" class="tool menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span aria-hidden="true">☰</span></button></div>
-</div><div id="scroll-progress" aria-hidden="true"></div></header>
-<main id="main" tabindex="-1">
-<section class="hero wrap" id="home" aria-labelledby="hero-heading">
-<div class="hero-meta mono"><span><i class="status-dot"></i> SEEKING SUMMER 2027 INTERNSHIPS</span><span class="edition">PERSONAL PORTFOLIO / 2026</span></div>
-<div class="hero-grid">
-<div class="hero-copy"><p class="eyebrow">MICHIGAN STATE CS ’28 <span aria-hidden="true">·</span> CYBERSECURITY</p><h1 id="hero-heading">A curious<br>mind. A<br>builder’s <em>instinct.</em></h1><div class="hero-intro"><span class="cross" aria-hidden="true">✳</span><div><p>I build secure APIs, web apps, and interactive tools. I’m looking for a Summer 2027 internship in cybersecurity or software engineering.</p><div class="actions"><a class="btn primary" href="case-studies/flask/">View Flask case study <span aria-hidden="true">↗</span></a><a class="text-link" href="Maximilian-Fona-Resume.pdf" download="Maximilian-Fona-Resume.pdf">Download résumé <span aria-hidden="true">↓</span></a></div></div></div></div>
-<div class="sculpture" id="sculpture"><div class="sculpture-top mono"><span>FORM FOLLOWS CURIOSITY</span><span id="formation-number">[ 001 ]</span></div><canvas id="hero-canvas" aria-hidden="true"></canvas><div class="sculpture-fallback" aria-hidden="true"><span></span><span></span><span></span></div><span class="axis axis-x mono" aria-hidden="true">X / INTERFACES</span><span class="axis axis-y mono" aria-hidden="true">Y / SYSTEMS</span><div class="orb-label mono"><i class="status-dot"></i><span id="sculpture-state">GENERATIVE STUDY</span></div><div class="sculpture-bottom js-only"><div class="shape-controls" role="group" aria-label="Sculpture shape"><button data-shape="knot" aria-pressed="true">01 / Knot</button><button data-shape="globe" aria-pressed="false">02 / Orbit</button><button data-shape="wave" aria-pressed="false">03 / Wave</button></div><p class="mono">Drag to rotate <span aria-hidden="true">↔</span></p></div></div>
-</div>
-<div class="hero-foot mono"><span>MICHIGAN STATE UNIVERSITY <span class="muted">/</span> CLASS OF 2028</span><span>BASED IN ILLINOIS + MICHIGAN</span><a href="#technical">TRY THE TECHNICAL DEMOS <span aria-hidden="true">↓</span></a></div>
-</section>
-<div class="ticker" aria-hidden="true"><div><span>THOUGHTFUL INTERFACES</span><i>✳</i><span>SECURE SYSTEMS</span><i>✳</i><span>CREATIVE EXPERIMENTS</span><i>✳</i><span>ALWAYS LEARNING</span><i>✳</i><span>THOUGHTFUL INTERFACES</span><i>✳</i><span>SECURE SYSTEMS</span><i>✳</i><span>CREATIVE EXPERIMENTS</span><i>✳</i><span>ALWAYS LEARNING</span><i>✳</i></div></div>
-<section class="section wrap playground" id="experiments" aria-labelledby="playground-heading">
-  <div class="section-marker mono"><span>01 / PLAYGROUND</span><span>PROJECTS + HANDS-ON LABS</span></div>
-  <div class="section-head"><h2 id="playground-heading">Try it <em>yourself.</em></h2><p>Exploration collects my projects. Technical is where you can step through code, compare algorithms, and try the demos.</p></div>
-  <div class="playground-card">
-    <div class="playground-view-tabs js-only" role="tablist" aria-label="Playground views">
-      <button type="button" role="tab" id="view-tab-exploration" data-playground-view-tab="exploration" aria-selected="true" aria-controls="exploration"><span>Exploration</span><small>8 projects &amp; case studies</small></button>
-      <button type="button" role="tab" id="view-tab-technical" data-playground-view-tab="technical" aria-selected="false" aria-controls="technical" tabindex="-1"><span>Technical</span><small>Hands-on demos</small></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#10120f" />
+    <meta
+      name="description"
+      content="Maximilian Fona, Michigan State computer science student (May 2028) focused on cybersecurity and software engineering. Explore my Flask, React, JavaScript, and ARM64 projects."
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="canonical" href="https://maxfona.me/" />
+    <link rel="alternate" type="application/json" title="Project catalog" href="api/projects.json" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Maximilian Fona | Computer Science &amp; Cybersecurity" />
+    <meta
+      property="og:description"
+      content="Maximilian Fona, Michigan State computer science student (May 2028) focused on cybersecurity and software engineering. Explore my Flask, React, JavaScript, and ARM64 projects."
+    />
+    <meta property="og:url" content="https://maxfona.me/" />
+    <title>Maximilian Fona | Computer Science &amp; Cybersecurity</title>
+    <script src="preferences.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="arm-demo.css" />
+    <link rel="stylesheet" href="fieldcast-demo.css" />
+    <link rel="stylesheet" href="arm-trace.css" />
+    <link rel="stylesheet" href="cpp-demo.css" />
+    <link rel="stylesheet" href="algo-demo.css" />
+    <link rel="stylesheet" href="sql-demo.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="topbar wrap">
+        <a href="#home" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            m
+            <span>f</span>
+            <i></i>
+          </span>
+          <span>
+            MAXIMILIAN FONA
+            <small>DEVELOPER &amp; CS STUDENT</small>
+            <span class="sr-only">Home</span>
+          </span>
+        </a>
+        <nav id="primary-nav" aria-label="Main navigation">
+          <a href="#experiments">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">
+            Contact
+            <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+        <div class="tools js-only">
+          <button
+            id="command-open"
+            class="tool command-trigger"
+            aria-label="⌘ K: Open command menu"
+            aria-keyshortcuts="Control+K Meta+K"
+            aria-haspopup="dialog"
+          >
+            <span aria-hidden="true">⌘</span>
+            <kbd aria-hidden="true">K</kbd>
+          </button>
+          <button id="theme-toggle" class="tool" aria-label="Use light theme" aria-pressed="false">
+            <span aria-hidden="true">◐</span>
+          </button>
+          <button
+            id="menu-toggle"
+            class="tool menu-toggle"
+            aria-label="Open navigation"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+      <div id="scroll-progress" aria-hidden="true"></div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero wrap" id="home" aria-labelledby="hero-heading">
+        <div class="hero-meta mono">
+          <span>
+            <i class="status-dot"></i>
+            SEEKING SUMMER 2027 INTERNSHIPS
+          </span>
+          <span class="edition">PERSONAL PORTFOLIO / 2026</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              MICHIGAN STATE CS ’28
+              <span aria-hidden="true">·</span>
+              CYBERSECURITY
+            </p>
+            <h1 id="hero-heading">Software engineering and cybersecurity</h1>
+            <div class="hero-intro">
+              <div>
+                <p>
+                  I’m a computer science student at Michigan State. My projects focus on web development,
+                  APIs, systems programming, and security. I’m seeking a Summer 2027 internship.
+                </p>
+                <div class="actions">
+                  <a class="btn primary" href="#experiments">
+                    View projects
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    class="text-link"
+                    href="Maximilian-Fona-Resume.pdf"
+                    download="Maximilian-Fona-Resume.pdf"
+                  >
+                    Download résumé
+                    <span aria-hidden="true">↓</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sculpture" id="sculpture">
+            <div class="sculpture-top mono">
+              <span>INTERACTIVE WIREFRAME</span>
+              <span id="formation-number">[ 001 ]</span>
+            </div>
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+            <div class="sculpture-fallback" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="axis axis-x mono" aria-hidden="true">X AXIS</span>
+            <span class="axis axis-y mono" aria-hidden="true">Y AXIS</span>
+            <div class="orb-label mono">
+              <i class="status-dot"></i>
+              <span id="sculpture-state">CANVAS DEMO</span>
+            </div>
+            <div class="sculpture-bottom js-only">
+              <div class="shape-controls" role="group" aria-label="Sculpture shape">
+                <button data-shape="knot" aria-pressed="true">01 / Knot</button>
+                <button data-shape="globe" aria-pressed="false">02 / Orbit</button>
+                <button data-shape="wave" aria-pressed="false">03 / Wave</button>
+              </div>
+              <p class="mono">
+                Drag to rotate
+                <span aria-hidden="true">↔</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-foot mono">
+          <span>
+            MICHIGAN STATE UNIVERSITY
+            <span class="muted">/</span>
+            CLASS OF 2028
+          </span>
+          <span>BASED IN ILLINOIS + MICHIGAN</span>
+          <a href="#technical">
+            TRY THE TECHNICAL DEMOS
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+      <section class="section wrap playground" id="experiments" aria-labelledby="playground-heading">
+        <div class="section-marker mono">
+          <span>01 / PROJECTS</span>
+          <span>PROJECT CATALOG AND DEMOS</span>
+        </div>
+        <div class="section-head">
+          <h2 id="playground-heading">Projects and technical labs</h2>
+          <p>Browse project case studies in Exploration, or use Technical to try one lab at a time.</p>
+        </div>
+        <div class="playground-card">
+          <div class="playground-view-tabs js-only" role="tablist" aria-label="Playground views">
+            <button
+              type="button"
+              role="tab"
+              id="view-tab-exploration"
+              data-playground-view-tab="exploration"
+              aria-selected="true"
+              aria-controls="exploration"
+            >
+              <span>Exploration</span>
+              <small>8 projects &amp; case studies</small>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="view-tab-technical"
+              data-playground-view-tab="technical"
+              aria-selected="false"
+              aria-controls="technical"
+              tabindex="-1"
+            >
+              <span>Technical</span>
+              <small>Hands-on demos</small>
+            </button>
+          </div>
+          <div class="playground-view exploration-view" data-playground-view="exploration" id="exploration">
+            <section class="exploration-work" id="work" aria-labelledby="work-heading">
+              <div class="section-head exploration-intro">
+                <div>
+                  <p class="eyebrow">01 / EXPLORATION</p>
+                  <h2 id="work-heading">Project catalog</h2>
+                </div>
+                <p>Browse the full catalog, open a case study, or jump into a project demo.</p>
+              </div>
+              <div class="project-toolbar js-only">
+                <div class="filters" role="group" aria-label="Filter projects">
+                  <button data-filter="all" aria-pressed="true">All work</button>
+                  <button data-filter="web" aria-pressed="false">Web</button>
+                  <button data-filter="systems" aria-pressed="false">Systems</button>
+                  <button data-filter="mobile" aria-pressed="false">Mobile</button>
+                  <button data-filter="creative" aria-pressed="false">Creative</button>
+                  <button data-filter="saved" aria-pressed="false">
+                    Saved
+                    <span id="saved-count">0</span>
+                  </button>
+                </div>
+                <div class="search-wrap">
+                  <label for="project-search" class="sr-only">Search projects and technologies</label>
+                  <span aria-hidden="true">⌕</span>
+                  <input
+                    id="project-search"
+                    type="search"
+                    placeholder="Find a project or technology"
+                    maxlength="100"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+              <div class="project-results js-only">
+                <p id="project-count" role="status" aria-live="polite">
+                  8 projects to explore
+                </p>
+                <button id="view-toggle" class="text-link" aria-pressed="false">
+                  List view
+                  <span aria-hidden="true">☷</span>
+                </button>
+              </div>
+              <div class="project-grid" id="project-grid"><article id="flask-case" class="project-card" data-project="flask" data-accent="blue" aria-labelledby="title-flask">
+      <div class="project-preview">
+      <div aria-hidden="true" class="preview-index">[ 01 ]</div>
+      <button class="bookmark js-only" data-save="flask" aria-pressed="false" aria-label="Save Dockerized Flask microservices">◇</button>
+      <div class="art-container" aria-hidden="true"><div class="flow-preview"><div class="mini-top">GET /api/documents</div><div class="flow-client">JWT / AUTH</div><div class="flow-stem"></div><div class="flow-branches"><span>users.py</span><span>docs.py</span><span>search.py</span></div><div class="flow-base">DOCKER CONTAINERS / CONNECTED SERVICES</div></div></div>
+      <div class="preview-note"><span>SYSTEM DIAGRAM</span><span>SYSTEMS</span></div></div>
+      <div class="project-info">
+      <div class="project-kicker"><span>CSE 380 · Michigan State</span><span>systems</span></div>
+      <div class="project-title-row"><h3 id="title-flask">Dockerized Flask microservices</h3></div><p>A containerized application with separate services for users, documents, full-text search, and logging.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">REST APIs</span><span class="tag">JWT</span></div>
+      <div class="project-actions"><a class="project-action project-action-primary" href="case-studies/flask/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Dockerized Flask microservices</span></a><a class="project-action" href="#lab">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for Dockerized Flask microservices</span></a><button class="project-action js-only" data-case="flask" type="button">Quick view<span class="sr-only"> of Dockerized Flask microservices</span></button></div>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Containerized Flask services and connected them through Docker networking.</li><li>Implemented JWT authentication and REST communication between services.</li><li>Exposed REST endpoints for user management, document handling, and full-text search.</li><li>Added a dedicated logging service to keep a record of application requests.</li></ul></details>
     </div>
-    <div class="playground-view exploration-view" data-playground-view="exploration" id="exploration">
-<section class="exploration-work" id="work" aria-labelledby="work-heading"><div class="section-head exploration-intro"><div><p class="eyebrow">01 / EXPLORATION</p><h2 id="work-heading">All projects.</h2></div><p>Browse the full catalog, open a case study, or jump into a project demo.</p></div>
-<article class="feature-case" id="flask-case" aria-labelledby="feature-title">
-  <div>
-    <p class="eyebrow">01 / FEATURED CASE STUDY · CSE 380</p>
-    <h3 id="feature-title">Dockerized Flask microservices</h3>
-    <p>I built a containerized Flask application with separate services for user management, documents, full-text search, and request logging. I used REST for service interfaces and JWTs for authentication.</p>
-    <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">JWT</span></div>
-    <div class="feature-actions"><a class="btn primary" href="case-studies/flask/" aria-label="Full case study: Dockerized Flask microservices">Full case study <span aria-hidden="true">↗</span></a><a class="text-link" href="#lab">Try the simulated request <span aria-hidden="true">↓</span></a></div>
+  </article>
+<article class="project-card" data-project="manoo" data-accent="mint" aria-labelledby="title-manoo">
+      <div class="project-preview">
+      <div aria-hidden="true" class="preview-index">[ 02 ]</div>
+      <button class="bookmark js-only" data-save="manoo" aria-pressed="false" aria-label="Save Manoo rental marketplace">◇</button>
+      <div class="art-container" aria-hidden="true"><div class="mock-window"><div class="mock-window-top"><b>manoo.</b><span>Rental marketplace</span></div><div class="mock-window-body"><strong>Browse rentals</strong><small>Available nearby</small><div class="rental-items"><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="11" width="31" height="21" rx="3"/><path d="M13 11l3-6h12l3 6"/><circle cx="22" cy="21" r="7"/></svg></div><span>Camera listing</span><small>Camera</small></div><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9h23v13H16l-2 13H7l3-17H5V11h3z"/><path d="M31 12h11m-11 7h9M11 9V5h13v4"/></svg></div><span>Drill listing</span><small>Power drill</small></div><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="11" y="3" width="24" height="34" rx="3"/><circle cx="23" cy="12" r="4"/><circle cx="23" cy="26" r="6"/></svg></div><span>Speaker listing</span><small>Speaker</small></div></div></div></div></div>
+      <div class="preview-note"><span>UI PROTOTYPE</span><span>WEB</span></div></div>
+      <div class="project-info">
+      <div class="project-kicker"><span>Technical internship · Team project</span><span>web</span></div>
+      <div class="project-title-row"><h3 id="title-manoo">Manoo rental marketplace</h3></div><p>A rental marketplace that connects neighbors through item listings, payments, and local pickup hubs.</p>
+      <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">UI/UX</span><span class="tag">Gamification</span></div>
+      <div class="project-actions"><a class="project-action project-action-primary" href="case-studies/manoo/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Manoo rental marketplace</span></a><button class="project-action js-only" data-case="manoo" type="button">Quick view<span class="sr-only"> of Manoo rental marketplace</span></button></div>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Built marketplace features with the team, including listings, in-app payments, and hub pickup and dropoff.</li><li>Implemented XP, levels, streaks, achievements, and leaderboards.</li><li>Refined the component design system, branding, and interactive features using stakeholder feedback.</li><li>Contributed to carbon footprint tracking that measures and visualizes users’ environmental impact.</li></ul></details>
+    </div>
+  </article>
+<article class="project-card" data-project="fieldcast" data-accent="blue" aria-labelledby="title-fieldcast">
+      <div class="project-preview">
+      <div aria-hidden="true" class="preview-index">[ 03 ]</div>
+      <button class="bookmark js-only" data-save="fieldcast" aria-pressed="false" aria-label="Save Fieldcast Weather Atlas">◇</button>
+      <div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Weather dashboard</span><ol><li>CITY SEARCH</li><li>5-DAY FORECAST</li><li>COUNTRY CONTEXT</li></ol></div></div>
+      <div class="preview-note"><span>PROJECT OVERVIEW</span><span>WEB</span></div></div>
+      <div class="project-info">
+      <div class="project-kicker"><span>Web development coursework</span><span>web</span></div>
+      <div class="project-title-row"><h3 id="title-fieldcast">Fieldcast Weather Atlas</h3></div><p>A responsive weather dashboard with city search, five-day forecasts, and country context.</p>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Responsive design</span></div>
+      <div class="project-actions"><a class="project-action project-action-primary" href="case-studies/fieldcast/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Fieldcast Weather Atlas</span></a><a class="project-action" href="#fieldcast-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for Fieldcast Weather Atlas</span></a><button class="project-action js-only" data-case="fieldcast" type="button">Quick view<span class="sr-only"> of Fieldcast Weather Atlas</span></button><a class="project-action" href="https://github.com/maxfona20/field-cast-lab11.5" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Fieldcast Weather Atlas (new tab)</span></a></div>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Combined Open-Meteo city search and forecasts with country data from the World Bank API.</li><li>Added keyboard-driven city search, labels to distinguish cities with the same name, and Celsius and Fahrenheit views.</li></ul></details>
+    </div>
+  </article>
+<article class="project-card" data-project="arm64" data-accent="mint" aria-labelledby="title-arm64">
+      <div class="project-preview">
+      <div aria-hidden="true" class="preview-index">[ 04 ]</div>
+      <button class="bookmark js-only" data-save="arm64" aria-pressed="false" aria-label="Save ARM64 image processing and puzzles">◇</button>
+      <div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Systems coursework</span><ol><li>C INTERFACE</li><li>ARM64 ROUTINES</li><li>PIXELS &amp; GRID STATE</li></ol></div></div>
+      <div class="preview-note"><span>SYSTEM DIAGRAM</span><span>SYSTEMS</span></div></div>
+      <div class="project-info">
+      <div class="project-kicker"><span>CSE 320 · Michigan State</span><span>systems</span></div>
+      <div class="project-title-row"><h3 id="title-arm64">ARM64 image processing and puzzles</h3></div><p>Assembly routines behind image transformations and an interactive grid puzzle.</p>
+      <div class="tags"><span class="tag">ARM64 assembly</span><span class="tag">C</span><span class="tag">Linux</span></div>
+      <div class="project-actions"><a class="project-action project-action-primary" href="#arm64-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for ARM64 image processing and puzzles</span></a><button class="project-action js-only" data-case="arm64" type="button">Quick view<span class="sr-only"> of ARM64 image processing and puzzles</span></button></div>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Used ARM64 assembly and C interfaces for image allocation, pixel access, grayscale, and 8-by-8 pixelation.</li><li>Built programs on Linux and checked generated PNGs.</li><li>Tested an assembly-backed grid puzzle for board rendering, cell validation, and win detection.</li></ul></details>
+    </div>
+  </article>
+<article class="project-card" data-project="portfolio" data-accent="mint" aria-labelledby="title-portfolio">
+      <div class="project-preview">
+      <div aria-hidden="true" class="preview-index">[ 05 ]</div>
+      <button class="bookmark js-only" data-save="portfolio" aria-pressed="false" aria-label="Save Maxfona.me portfolio">◇</button>
+      <div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Project and systems portfolio</span><ol><li>EXPLORATION / PROJECTS</li><li>TECHNICAL / LIVE DEMOS</li><li>PUBLIC JSON CATALOG</li></ol></div></div>
+      <div class="preview-note"><span>PROJECT OVERVIEW</span><span>WEB</span></div></div>
+      <div class="project-info">
+      <div class="project-kicker"><span>Independent project · Public website</span><span>web</span></div>
+      <div class="project-title-row"><h3 id="title-portfolio">Maxfona.me portfolio</h3></div><p>A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Netlify</span></div>
+      <div class="project-actions"><button class="project-action js-only project-action-primary" data-case="portfolio" type="button">Quick view<span class="sr-only"> of Maxfona.me portfolio</span></button><a class="project-action" href="https://github.com/maxfona20/portfolio-site" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Maxfona.me portfolio (new tab)</span></a></div>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.</li><li>Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.</li><li>Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API.</li></ul></details>
+    </div>
+  </article>
+<article class="project-card" data-project="venmo" data-accent="lilac" aria-labelledby="title-venmo">
+      <div class="project-preview">
+      <div aria-hidden="true" class="preview-index">[ 06 ]</div>
+      <button class="bookmark js-only" data-save="venmo" aria-pressed="false" aria-label="Save Mock Venmo app">◇</button>
+      <div class="art-container" aria-hidden="true"><span class="phone-caption">INTERFACE / STATE / INTERACTION</span><div class="phone-preview"><div class="phone-notch"></div><small>Sample balance</small><strong>$125.00</strong><div class="phone-buttons"><span>Pay ↗</span><span>Request ↓</span></div><small>Sample activity</small><div class="phone-row"><i>A</i><span>Alex</span><span>− $12</span></div><div class="phone-row"><i>J</i><span>Jamie</span><span>+ $24</span></div><div class="phone-row"><i>S</i><span>Sam</span><span>− $8</span></div></div></div>
+      <div class="preview-note"><span>UI PROTOTYPE</span><span>SIMULATED PAYMENTS</span></div></div>
+      <div class="project-info">
+      <div class="project-kicker"><span>Independent project · iOS prototype</span><span>mobile</span></div>
+      <div class="project-title-row"><h3 id="title-venmo">Mock Venmo app</h3></div><p>A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.</p>
+      <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">State management</span><span class="tag">Accessibility</span></div>
+      <div class="project-actions"><a class="project-action project-action-primary" href="#wallet-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for Mock Venmo app</span></a><button class="project-action js-only" data-case="venmo" type="button">Quick view<span class="sr-only"> of Mock Venmo app</span></button></div>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Recreated payment transfer flows, transaction history, and profile screens with clear navigation.</li><li>Built custom components and animations with attention to visual hierarchy and responsive layouts.</li><li>Practiced state management, accessibility, and user flow design.</li><li>Kept payments simulated as part of a front-end learning project.</li></ul></details>
+    </div>
+  </article>
+<article class="project-card" data-project="learning" data-accent="lilac" aria-labelledby="title-learning">
+      <div class="project-preview">
+      <div aria-hidden="true" class="preview-index">[ 07 ]</div>
+      <button class="bookmark js-only" data-save="learning" aria-pressed="false" aria-label="Save Google Study learning dashboard">◇</button>
+      <div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Learning dashboard concept</span><ol><li>LEARNING ACTIVITIES</li><li>TOPIC FILTERS</li><li>SAVED PROGRESS</li></ol></div></div>
+      <div class="preview-note"><span>PROJECT OVERVIEW</span><span>WEB</span></div></div>
+      <div class="project-info">
+      <div class="project-kicker"><span>Web development coursework · Independent prototype</span><span>web</span></div>
+      <div class="project-title-row"><h3 id="title-learning">Google Study learning dashboard</h3></div><p>A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.</p>
+      <div class="tags"><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">Local storage</span></div>
+      <div class="project-actions"><button class="project-action js-only project-action-primary" data-case="learning" type="button">Quick view<span class="sr-only"> of Google Study learning dashboard</span></button><a class="project-action" href="https://github.com/maxfona20/framework-challenge" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Google Study learning dashboard (new tab)</span></a></div>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Built six learning activities and added filters to make them easier to find.</li><li>Used browser local storage to retain saved sessions and completion progress between visits.</li></ul></details>
+    </div>
+  </article>
+<article class="project-card" data-project="ai" data-accent="amber" aria-labelledby="title-ai">
+      <div class="project-preview">
+      <div aria-hidden="true" class="preview-index">[ 08 ]</div>
+      <button class="bookmark js-only" data-save="ai" aria-pressed="false" aria-label="Save AI media production">◇</button>
+      <div class="art-container" aria-hidden="true"><div class="creative-preview"><div class="creative-orbit"></div><div class="creative-number">40K<span>+</span></div><div class="creative-caption">INSTAGRAM FOLLOWERS</div><div class="creative-steps"><span>IDEA</span><i>→</i><span>GENERATE</span><i>→</i><span>PUBLISH</span></div></div></div>
+      <div class="preview-note"><span>WORKFLOW SUMMARY</span><span>CREATIVE</span></div></div>
+      <div class="project-info">
+      <div class="project-kicker"><span>Independent project · Founder and manager</span><span>creative</span></div>
+      <div class="project-title-row"><h3 id="title-ai">AI media production</h3></div><p>An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.</p>
+      <div class="tags"><span class="tag">Leonardo AI</span><span class="tag">Hedra</span><span class="tag">ElevenLabs</span><span class="tag">Kling AI</span><span class="tag">CapCut</span></div>
+      <div class="project-actions"><button class="project-action js-only project-action-primary" data-case="ai" type="button">Quick view<span class="sr-only"> of AI media production</span></button></div>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Managed content strategy, production, publishing, and audience growth.</li><li>Built an AI content workflow for a recurring short video series.</li><li>Developed an AI news broadcast format with scripting, generated visuals and voice, and editing.</li><li>Independently maintained the content calendar and publishing schedule.</li></ul></details>
+    </div>
+  </article></div>
+              <div class="empty" id="project-empty" hidden>
+                <h3>No matching projects</h3>
+                <p>Try a different search, or save a project using its bookmark button.</p>
+                <button id="reset-filters" class="btn">Show all projects</button>
+              </div>
+              <div class="work-foot">
+                <p class="mono">INTERNSHIPS, COURSEWORK AND PERSONAL PROJECTS</p>
+                <a
+                  href="https://github.com/maxfona20"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-link"
+                >
+                  Explore my GitHub
+                  <span aria-hidden="true">↗</span>
+                  <span class="sr-only">(new tab)</span>
+                </a>
+              </div>
+            </section>
+          </div>
+          <div class="playground-view technical-view" data-playground-view="technical" id="technical" hidden>
+            <div class="technical-intro">
+              <p class="eyebrow">02 / TECHNICAL</p>
+              <h3>Technical labs</h3>
+              <p>Choose a lab. Each tab has one interactive demo and retains its state when you switch.</p>
+            </div>
+            <div
+              class="playground-tabs js-only"
+              id="playground-tabs"
+              role="tablist"
+              aria-label="Choose a portfolio demo"
+            >
+              <button
+                type="button"
+                id="demo-tab-arm64-demo"
+                role="tab"
+                data-demo-tab="arm64-demo"
+                aria-selected="true"
+                aria-controls="demo-pane-arm64-demo"
+              >
+                ARM64 images
+              </button>
+              <button
+                type="button"
+                id="demo-tab-arm64-trace"
+                role="tab"
+                data-demo-tab="arm64-trace"
+                aria-selected="false"
+                aria-controls="demo-pane-arm64-trace"
+                tabindex="-1"
+              >
+                ARM64 registers
+              </button>
+              <button
+                type="button"
+                id="demo-tab-cpp-demo"
+                role="tab"
+                data-demo-tab="cpp-demo"
+                aria-selected="false"
+                aria-controls="demo-pane-cpp-demo"
+                tabindex="-1"
+              >
+                C++ &amp; types
+              </button>
+              <button
+                type="button"
+                id="demo-tab-algorithms-demo"
+                role="tab"
+                data-demo-tab="algorithms-demo"
+                aria-selected="false"
+                aria-controls="demo-pane-algorithms-demo"
+                tabindex="-1"
+              >
+                Algorithms &amp; data structures
+              </button>
+              <button
+                type="button"
+                id="demo-tab-sql-demo"
+                role="tab"
+                data-demo-tab="sql-demo"
+                aria-selected="false"
+                aria-controls="demo-pane-sql-demo"
+                tabindex="-1"
+              >
+                SQLite
+              </button>
+              <button
+                type="button"
+                id="demo-tab-lab"
+                role="tab"
+                data-demo-tab="lab"
+                aria-selected="false"
+                aria-controls="demo-pane-lab"
+                tabindex="-1"
+              >
+                Flask requests
+              </button>
+              <button
+                type="button"
+                id="demo-tab-project-api"
+                role="tab"
+                data-demo-tab="project-api"
+                aria-selected="false"
+                aria-controls="demo-pane-project-api"
+                tabindex="-1"
+              >
+                Project API
+              </button>
+              <button
+                type="button"
+                id="demo-tab-fieldcast-demo"
+                role="tab"
+                data-demo-tab="fieldcast-demo"
+                aria-selected="false"
+                aria-controls="demo-pane-fieldcast-demo"
+                tabindex="-1"
+              >
+                Live weather
+              </button>
+              <button
+                type="button"
+                id="demo-tab-wallet-demo"
+                role="tab"
+                data-demo-tab="wallet-demo"
+                aria-selected="false"
+                aria-controls="demo-pane-wallet-demo"
+                tabindex="-1"
+              >
+                Sample wallet
+              </button>
+              <button
+                type="button"
+                id="demo-tab-notebook"
+                role="tab"
+                data-demo-tab="notebook"
+                aria-selected="false"
+                aria-controls="demo-pane-notebook"
+                tabindex="-1"
+              >
+                Notebook
+              </button>
+            </div>
+            <div class="playground-content">
+              <div
+                id="demo-pane-lab"
+                data-demo-panel="lab"
+                role="tabpanel"
+                aria-labelledby="demo-tab-lab"
+                tabindex="0"
+                hidden
+              >
+                <section id="lab" class="section lab-section" aria-labelledby="lab-heading">
+  <div class="section-marker mono">
+    <span>02 / PLAYGROUND</span>
+    <span>SIMULATED REST REQUESTS</span>
   </div>
-  <figure class="request-map" aria-labelledby="request-map-caption">
-    <figcaption id="request-map-caption" class="mono">SIMPLIFIED REQUEST FLOW</figcaption>
-    <ol>
-      <li><strong>01 / Client</strong><span>Sends a request to a REST endpoint.</span></li>
-      <li><strong>02 / Authentication</strong><span>Checks the request’s token.</span></li>
-      <li><strong>03 / Flask services</strong><span>Handle users, documents, or full-text search.</span></li>
-      <li><strong>04 / Request logging</strong><span>Records request activity.</span></li>
-    </ol>
-    <p>In the browser demo, compare the response with the demo token on and off. The responses are simulated, not results from the course backend.</p>
-  </figure>
-</article>
-<div class="project-toolbar js-only"><div class="filters" role="group" aria-label="Filter projects"><button data-filter="all" aria-pressed="true">All work <sup>08</sup></button><button data-filter="web" aria-pressed="false">Web</button><button data-filter="systems" aria-pressed="false">Systems</button><button data-filter="mobile" aria-pressed="false">Mobile</button><button data-filter="creative" aria-pressed="false">Creative</button><button data-filter="saved" aria-pressed="false">Saved <span id="saved-count">0</span></button></div><div class="search-wrap"><label for="project-search" class="sr-only">Search projects and technologies</label><span aria-hidden="true">⌕</span><input id="project-search" type="search" placeholder="Find a project or technology" maxlength="100" autocomplete="off"></div></div>
-<div class="project-results js-only"><p id="project-count" role="status" aria-live="polite">8 projects to explore</p><button id="view-toggle" class="text-link" aria-pressed="false">List view <span aria-hidden="true">☷</span></button></div>
-<div class="project-grid" id="project-grid"><article class="project-card" data-project="flask" data-accent="blue" aria-labelledby="title-flask"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 01 ]</div><button class="bookmark js-only" data-save="flask" aria-pressed="false" aria-label="Save Dockerized Flask microservices">◇</button><div class="art-container" aria-hidden="true"><div class="flow-preview"><div class="mini-top">GET /api/documents</div><div class="flow-client">JWT / AUTH</div><div class="flow-stem"></div><div class="flow-branches"><span>users.py</span><span>docs.py</span><span>search.py</span></div><div class="flow-base">DOCKER CONTAINERS / CONNECTED SERVICES</div></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>SYSTEMS</span></div></div><div class="project-info"><div class="project-kicker"><span>CSE 380 · Michigan State</span><span>systems</span></div><div class="project-title-row"><h3 id="title-flask">Dockerized Flask microservices</h3></div><p>A containerized application with separate services for users, documents, full-text search, and logging.</p><div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">REST APIs</span><span class="tag">JWT</span></div><div class="project-actions"><a class="project-action project-action-primary" href="case-studies/flask/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Dockerized Flask microservices</span></a><button class="project-action js-only" data-case="flask" type="button">Quick view<span class="sr-only"> of Dockerized Flask microservices</span></button></div><details class="project-details"><summary>My contribution</summary><ul><li>Containerized Flask services and connected them through Docker networking.</li><li>Implemented JWT authentication and REST communication between services.</li><li>Exposed REST endpoints for user management, document handling, and full-text search.</li><li>Added a dedicated logging service to keep a record of application requests.</li></ul></details></div></article>
-<article class="project-card" data-project="manoo" data-accent="mint" aria-labelledby="title-manoo"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 02 ]</div><button class="bookmark js-only" data-save="manoo" aria-pressed="false" aria-label="Save Manoo rental marketplace">◇</button><div class="art-container" aria-hidden="true"><div class="mock-window"><div class="mock-window-top"><b>manoo.</b><span>Good things, shared. ↗</span></div><div class="mock-window-body"><strong>Borrow nearby.<br>Make more possible.</strong><small>Useful things. People around you.</small><div class="rental-items"><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="11" width="31" height="21" rx="3"/><path d="M13 11l3-6h12l3 6"/><circle cx="22" cy="21" r="7"/></svg></div><span>Capture the day</span><small>Camera</small></div><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9h23v13H16l-2 13H7l3-17H5V11h3z"/><path d="M31 12h11m-11 7h9M11 9V5h13v4"/></svg></div><span>Build something</span><small>Power drill</small></div><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="11" y="3" width="24" height="34" rx="3"/><circle cx="23" cy="12" r="4"/><circle cx="23" cy="26" r="6"/></svg></div><span>Set the mood</span><small>Speaker</small></div></div></div></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Technical internship · Team project</span><span>web</span></div><div class="project-title-row"><h3 id="title-manoo">Manoo rental marketplace</h3></div><p>A rental marketplace that connects neighbors through item listings, payments, and local pickup hubs.</p><div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">UI/UX</span><span class="tag">Gamification</span></div><div class="project-actions"><a class="project-action project-action-primary" href="case-studies/manoo/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Manoo rental marketplace</span></a><button class="project-action js-only" data-case="manoo" type="button">Quick view<span class="sr-only"> of Manoo rental marketplace</span></button></div><details class="project-details"><summary>My contribution</summary><ul><li>Built marketplace features with the team, including listings, in-app payments, and hub pickup and dropoff.</li><li>Implemented XP, levels, streaks, achievements, and leaderboards.</li><li>Refined the component design system, branding, and interactive features using stakeholder feedback.</li><li>Contributed to carbon footprint tracking that measures and visualizes users’ environmental impact.</li></ul></details></div></article>
-<article class="project-card" data-project="fieldcast" data-accent="blue" aria-labelledby="title-fieldcast"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 03 ]</div><button class="bookmark js-only" data-save="fieldcast" aria-pressed="false" aria-label="Save Fieldcast Weather Atlas">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Weather dashboard</span><ol><li>CITY SEARCH</li><li>5-DAY FORECAST</li><li>COUNTRY CONTEXT</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Web development coursework</span><span>web</span></div><div class="project-title-row"><h3 id="title-fieldcast">Fieldcast Weather Atlas</h3></div><p>A responsive weather dashboard with city search, five-day forecasts, and country context.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Responsive design</span></div><div class="project-actions"><a class="project-action project-action-primary" href="case-studies/fieldcast/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Fieldcast Weather Atlas</span></a><a class="project-action" href="#fieldcast-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for Fieldcast Weather Atlas</span></a><button class="project-action js-only" data-case="fieldcast" type="button">Quick view<span class="sr-only"> of Fieldcast Weather Atlas</span></button><a class="project-action" href="https://github.com/maxfona20/field-cast-lab11.5" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Fieldcast Weather Atlas (new tab)</span></a></div><details class="project-details"><summary>My contribution</summary><ul><li>Combined Open-Meteo city search and forecasts with country data from the World Bank API.</li><li>Added keyboard-driven city search, labels to distinguish cities with the same name, and Celsius and Fahrenheit views.</li></ul></details></div></article>
-<article class="project-card" data-project="arm64" data-accent="mint" aria-labelledby="title-arm64"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 04 ]</div><button class="bookmark js-only" data-save="arm64" aria-pressed="false" aria-label="Save ARM64 image processing and puzzles">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Systems coursework</span><ol><li>C INTERFACE</li><li>ARM64 ROUTINES</li><li>PIXELS &amp; GRID STATE</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>SYSTEMS</span></div></div><div class="project-info"><div class="project-kicker"><span>CSE 320 · Michigan State</span><span>systems</span></div><div class="project-title-row"><h3 id="title-arm64">ARM64 image processing and puzzles</h3></div><p>Assembly routines behind image transformations and an interactive grid puzzle.</p><div class="tags"><span class="tag">ARM64 assembly</span><span class="tag">C</span><span class="tag">Linux</span></div><div class="project-actions"><a class="project-action project-action-primary" href="#arm64-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for ARM64 image processing and puzzles</span></a><button class="project-action js-only" data-case="arm64" type="button">Quick view<span class="sr-only"> of ARM64 image processing and puzzles</span></button></div><details class="project-details"><summary>My contribution</summary><ul><li>Used ARM64 assembly and C interfaces for image allocation, pixel access, grayscale, and 8-by-8 pixelation.</li><li>Built programs on Linux and checked generated PNGs.</li><li>Tested an assembly-backed grid puzzle for board rendering, cell validation, and win detection.</li></ul></details></div></article>
-<article class="project-card" data-project="portfolio" data-accent="mint" aria-labelledby="title-portfolio"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 05 ]</div><button class="bookmark js-only" data-save="portfolio" aria-pressed="false" aria-label="Save Maxfona.me portfolio">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Project and systems portfolio</span><ol><li>EXPLORATION / PROJECTS</li><li>TECHNICAL / LIVE DEMOS</li><li>PUBLIC JSON CATALOG</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Independent project · Public website</span><span>web</span></div><div class="project-title-row"><h3 id="title-portfolio">Maxfona.me portfolio</h3></div><p>A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Netlify</span></div><div class="project-actions"><button class="project-action js-only project-action-primary" data-case="portfolio" type="button">Quick view<span class="sr-only"> of Maxfona.me portfolio</span></button><a class="project-action" href="https://github.com/maxfona20/portfolio-site" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Maxfona.me portfolio (new tab)</span></a></div><details class="project-details"><summary>My contribution</summary><ul><li>Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.</li><li>Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.</li><li>Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API.</li></ul></details></div></article>
-<article class="project-card" data-project="venmo" data-accent="lilac" aria-labelledby="title-venmo"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 06 ]</div><button class="bookmark js-only" data-save="venmo" aria-pressed="false" aria-label="Save Mock Venmo app">◇</button><div class="art-container" aria-hidden="true"><span class="phone-caption">INTERFACE / STATE / INTERACTION</span><div class="phone-preview"><div class="phone-notch"></div><small>Sample balance</small><strong>$125.00</strong><div class="phone-buttons"><span>Pay ↗</span><span>Request ↓</span></div><small>Sample activity</small><div class="phone-row"><i>A</i><span>Alex</span><span>− $12</span></div><div class="phone-row"><i>J</i><span>Jamie</span><span>+ $24</span></div><div class="phone-row"><i>S</i><span>Sam</span><span>− $8</span></div></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>SIMULATED PAYMENTS</span></div></div><div class="project-info"><div class="project-kicker"><span>Independent project · iOS prototype</span><span>mobile</span></div><div class="project-title-row"><h3 id="title-venmo">Mock Venmo app</h3></div><p>A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.</p><div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">State management</span><span class="tag">Accessibility</span></div><div class="project-actions"><a class="project-action project-action-primary" href="#wallet-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for Mock Venmo app</span></a><button class="project-action js-only" data-case="venmo" type="button">Quick view<span class="sr-only"> of Mock Venmo app</span></button></div><details class="project-details"><summary>My contribution</summary><ul><li>Recreated payment transfer flows, transaction history, and profile screens with clear navigation.</li><li>Built custom components and animations with attention to visual hierarchy and responsive layouts.</li><li>Practiced state management, accessibility, and user flow design.</li><li>Kept payments simulated as part of a front-end learning project.</li></ul></details></div></article>
-<article class="project-card" data-project="learning" data-accent="lilac" aria-labelledby="title-learning"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 07 ]</div><button class="bookmark js-only" data-save="learning" aria-pressed="false" aria-label="Save Google Study learning dashboard">◇</button><div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Learning dashboard concept</span><ol><li>LEARNING ACTIVITIES</li><li>TOPIC FILTERS</li><li>SAVED PROGRESS</li></ol></div></div><div class="preview-note"><span>CONCEPT VISUAL / NOT AN APP SCREENSHOT</span><span>WEB</span></div></div><div class="project-info"><div class="project-kicker"><span>Web development coursework · Independent prototype</span><span>web</span></div><div class="project-title-row"><h3 id="title-learning">Google Study learning dashboard</h3></div><p>A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.</p><div class="tags"><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">Local storage</span></div><div class="project-actions"><button class="project-action js-only project-action-primary" data-case="learning" type="button">Quick view<span class="sr-only"> of Google Study learning dashboard</span></button><a class="project-action" href="https://github.com/maxfona20/framework-challenge" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Google Study learning dashboard (new tab)</span></a></div><details class="project-details"><summary>My contribution</summary><ul><li>Built six learning activities and added filters to make them easier to find.</li><li>Used browser local storage to retain saved sessions and completion progress between visits.</li></ul></details></div></article>
-<article class="project-card" data-project="ai" data-accent="amber" aria-labelledby="title-ai"><div class="project-preview"><div aria-hidden="true" class="preview-index">[ 08 ]</div><button class="bookmark js-only" data-save="ai" aria-pressed="false" aria-label="Save AI media, from script to screen">◇</button><div class="art-container" aria-hidden="true"><div class="creative-preview"><div class="creative-orbit"></div><div class="creative-number">40K<span>+</span></div><div class="creative-caption">INSTAGRAM FOLLOWERS</div><div class="creative-steps"><span>IDEA</span><i>→</i><span>GENERATE</span><i>→</i><span>PUBLISH</span></div></div></div><div class="preview-note"><span>INDEPENDENT CREATIVE PROJECT</span><span>CREATIVE</span></div></div><div class="project-info"><div class="project-kicker"><span>Independent project · Founder and manager</span><span>creative</span></div><div class="project-title-row"><h3 id="title-ai">AI media, from script to screen</h3></div><p>An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.</p><div class="tags"><span class="tag">Leonardo AI</span><span class="tag">Hedra</span><span class="tag">ElevenLabs</span><span class="tag">Kling AI</span><span class="tag">CapCut</span></div><div class="project-actions"><button class="project-action js-only project-action-primary" data-case="ai" type="button">Quick view<span class="sr-only"> of AI media, from script to screen</span></button></div><details class="project-details"><summary>My contribution</summary><ul><li>Managed content strategy, production, publishing, and audience growth.</li><li>Built an AI content workflow for a recurring short video series.</li><li>Developed an AI news broadcast format with scripting, generated visuals and voice, and editing.</li><li>Independently maintained the content calendar and publishing schedule.</li></ul></details></div></article></div><div class="empty" id="project-empty" hidden><h3>Nothing here. Yet.</h3><p>Try a different search, or save a project using its bookmark button.</p><button id="reset-filters" class="btn">Show all projects</button></div>
-<div class="work-foot"><p class="mono">A MIX OF TEAM PROJECTS, COURSEWORK & MY OWN IDEAS.</p><a href="https://github.com/maxfona20" target="_blank" rel="noopener noreferrer" class="text-link">Explore my GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (new tab)</span></a></div>
-</section>
-    </div>
-    <div class="playground-view technical-view" data-playground-view="technical" id="technical">
-    <div class="technical-intro"><p class="eyebrow">02 / TECHNICAL</p><h3>Pick a demo.</h3><p>Trace ARM64, inspect C++ data types, compare graph algorithms, or query a sample SQLite database. You can switch tools without resetting them.</p></div>
-    <div class="playground-tabs js-only" id="playground-tabs" role="tablist" aria-label="Choose a portfolio demo">
-      <button type="button" id="demo-tab-arm64-demo" role="tab" data-demo-tab="arm64-demo" aria-selected="true" aria-controls="demo-pane-arm64-demo">ARM64</button>
-      <button type="button" id="demo-tab-cpp-demo" role="tab" data-demo-tab="cpp-demo" aria-selected="false" aria-controls="demo-pane-cpp-demo" tabindex="-1">C++ &amp; types</button>
-      <button type="button" id="demo-tab-algorithms-demo" role="tab" data-demo-tab="algorithms-demo" aria-selected="false" aria-controls="demo-pane-algorithms-demo" tabindex="-1">Algorithms &amp; data structures</button>
-      <button type="button" id="demo-tab-sql-demo" role="tab" data-demo-tab="sql-demo" aria-selected="false" aria-controls="demo-pane-sql-demo" tabindex="-1">SQLite</button>
-      <button type="button" id="demo-tab-lab" role="tab" data-demo-tab="lab" aria-selected="false" aria-controls="demo-pane-lab" tabindex="-1">Flask requests</button>
-      <button type="button" id="demo-tab-project-api" role="tab" data-demo-tab="project-api" aria-selected="false" aria-controls="demo-pane-project-api" tabindex="-1">Project API</button>
-      <button type="button" id="demo-tab-fieldcast-demo" role="tab" data-demo-tab="fieldcast-demo" aria-selected="false" aria-controls="demo-pane-fieldcast-demo" tabindex="-1">Live weather</button>
-      <button type="button" id="demo-tab-wallet-demo" role="tab" data-demo-tab="wallet-demo" aria-selected="false" aria-controls="demo-pane-wallet-demo" tabindex="-1">Sample wallet</button>
-      <button type="button" id="demo-tab-notebook" role="tab" data-demo-tab="notebook" aria-selected="false" aria-controls="demo-pane-notebook" tabindex="-1">Notebook</button>
-    </div>
-    <div class="playground-content">
-      <div id="demo-pane-lab" data-demo-panel="lab"><section id="lab" class="section lab-section" aria-labelledby="lab-heading">
-  <div class="section-marker mono"><span>02 / PLAYGROUND</span><span>A SMALL LOOK UNDER THE SURFACE</span></div>
   <div class="section-head">
     <div>
       <p class="eyebrow">Interactive concept demo</p>
-      <h2 id="lab-heading">Follow the request.</h2>
+      <h2 id="lab-heading">Flask request flow</h2>
     </div>
-    <p>One request. A few moving parts. Explore a small, browser-only model inspired by my Docker and Flask microservices project.</p>
+    <p>Trace a simulated REST request through authentication, a Flask service, and request logging.</p>
   </div>
 
   <div class="lab-console" data-lab-state="ready">
     <div class="lab-console-top">
-      <span class="mono lab-console-title"><span class="lab-status-dot" aria-hidden="true"></span> request_playground</span>
+      <span class="mono lab-console-title">
+        <span class="lab-status-dot" aria-hidden="true"></span>
+        request_playground
+      </span>
       <span class="tag">Runs locally</span>
     </div>
     <div class="lab-controls">
@@ -114,67 +534,196 @@
         </select>
       </div>
       <label class="lab-auth-control" for="lab-auth">
-        <input type="checkbox" id="lab-auth" checked>
+        <input type="checkbox" id="lab-auth" checked />
         <span class="lab-toggle" aria-hidden="true"></span>
-        <span>Include demo token<small>Try turning this off</small></span>
+        <span>
+          Include demo token
+          <small>Try turning this off</small>
+        </span>
       </label>
       <div class="lab-actions">
-        <button id="lab-send" class="btn primary" type="button" disabled>Send request <span aria-hidden="true">↗</span></button>
+        <button id="lab-send" class="btn primary" type="button" disabled>
+          Send request
+          <span aria-hidden="true">↗</span>
+        </button>
         <button id="lab-reset" class="btn lab-reset" type="button" disabled>Reset</button>
       </div>
     </div>
 
     <ol class="lab-flow" aria-label="Request journey">
       <li class="lab-node" data-phase="client" data-state="waiting">
-        <div class="lab-node-top"><span class="lab-node-number mono" aria-hidden="true">01</span><span class="lab-node-mark" aria-hidden="true">↗</span></div>
-        <h3>Client</h3><span class="lab-node-sub mono">your browser</span>
+        <div class="lab-node-top">
+          <span class="lab-node-number mono" aria-hidden="true">01</span>
+          <span class="lab-node-mark" aria-hidden="true">↗</span>
+        </div>
+        <h3>Client</h3>
+        <span class="lab-node-sub mono">your browser</span>
         <p class="lab-phase-status">Ready to send</p>
       </li>
       <li class="lab-node" data-phase="auth" data-state="waiting">
-        <div class="lab-node-top"><span class="lab-node-number mono" aria-hidden="true">02</span><span class="lab-node-mark" aria-hidden="true">⌁</span></div>
-        <h3>Auth check</h3><span class="lab-node-sub mono">token gate</span>
+        <div class="lab-node-top">
+          <span class="lab-node-number mono" aria-hidden="true">02</span>
+          <span class="lab-node-mark" aria-hidden="true">⌁</span>
+        </div>
+        <h3>Auth check</h3>
+        <span class="lab-node-sub mono">token gate</span>
         <p class="lab-phase-status">Waiting for request</p>
       </li>
       <li class="lab-node" data-phase="service" data-state="waiting">
-        <div class="lab-node-top"><span class="lab-node-number mono" aria-hidden="true">03</span><span class="lab-node-mark" aria-hidden="true">{ }</span></div>
-        <h3>Flask service</h3><span id="lab-service-name" class="lab-node-sub mono">documents.service</span>
+        <div class="lab-node-top">
+          <span class="lab-node-number mono" aria-hidden="true">03</span>
+          <span class="lab-node-mark" aria-hidden="true">{ }</span>
+        </div>
+        <h3>Flask service</h3>
+        <span id="lab-service-name" class="lab-node-sub mono">documents.service</span>
         <p class="lab-phase-status">Waiting for request</p>
       </li>
       <li class="lab-node" data-phase="log" data-state="waiting">
-        <div class="lab-node-top"><span class="lab-node-number mono" aria-hidden="true">04</span><span class="lab-node-mark" aria-hidden="true">≡</span></div>
-        <h3>Event log</h3><span class="lab-node-sub mono">request record</span>
+        <div class="lab-node-top">
+          <span class="lab-node-number mono" aria-hidden="true">04</span>
+          <span class="lab-node-mark" aria-hidden="true">≡</span>
+        </div>
+        <h3>Event log</h3>
+        <span class="lab-node-sub mono">request record</span>
         <p class="lab-phase-status">Waiting for request</p>
       </li>
     </ol>
 
     <div class="lab-code-grid">
       <div class="lab-code-panel">
-        <div class="lab-panel-label mono"><span>Request</span><span>HTTP</span></div>
+        <div class="lab-panel-label mono">
+          <span>Request</span>
+          <span>HTTP</span>
+        </div>
         <pre tabindex="0" aria-label="Example HTTP request"><code id="lab-request">GET /api/documents HTTP/1.1
 Host: demo.local
 Authorization: Bearer [demo token]</code></pre>
       </div>
       <div class="lab-code-panel">
-        <div class="lab-panel-label mono"><span>Response</span><span id="lab-response-status" data-result="ready">Awaiting request</span></div>
+        <div class="lab-panel-label mono">
+          <span>Response</span>
+          <span id="lab-response-status" data-result="ready">Awaiting request</span>
+        </div>
         <pre tabindex="0" aria-label="Simulated JSON response"><code id="lab-response">{
   "message": "Send a request to explore the flow."
 }</code></pre>
       </div>
     </div>
     <div class="lab-footer">
-      <p id="lab-result" class="lab-result" role="status" aria-live="polite" aria-atomic="true">Choose an endpoint, then send a request.</p>
+      <p id="lab-result" class="lab-result" role="status" aria-live="polite" aria-atomic="true">
+        Choose an endpoint, then send a request.
+      </p>
       <span id="lab-run-count" class="mono lab-run-count">0 demo runs</span>
     </div>
   </div>
-  <p class="lab-footnote">A simplified concept demo, not a live backend. All responses are simulated. No real tokens, accounts, or network requests are used.</p>
-  <noscript><p class="lab-footnote">Enable JavaScript to try the request demo. The flow above shows how a request moves through a client, an authentication check, a service, and logging.</p></noscript>
+  <p class="lab-footnote">
+    A simplified concept demo, not a live backend. All responses are simulated. No real tokens, accounts, or
+    network requests are used.
+  </p>
+  <noscript>
+    <p class="lab-footnote">
+      Enable JavaScript to try the request demo. The flow above shows how a request moves through a client, an
+      authentication check, a service, and logging.
+    </p>
+  </noscript>
 </section>
-</div>
-      <div id="demo-pane-arm64-demo" data-demo-panel="arm64-demo"><section class="arm-trace" id="arm64-trace" aria-labelledby="arm-trace-title">
+
+              </div>
+              <div
+                id="demo-pane-arm64-demo"
+                data-demo-panel="arm64-demo"
+                role="tabpanel"
+                aria-labelledby="demo-tab-arm64-demo"
+                tabindex="0"
+              >
+                <section class="section wrap arm-demo" id="arm64-demo" aria-labelledby="arm-demo-title">
+  <div class="section-marker mono">
+    <span>IMAGE PROCESSING LAB</span>
+    <span>CSE 320 / ARM64</span>
+  </div>
+  <div class="arm-demo__intro">
+    <div>
+      <p class="eyebrow">SYSTEMS / INTERACTIVE STUDY</p>
+      <h2 id="arm-demo-title">ARM64 image processing</h2>
+    </div>
+    <p>
+      See what changes when you turn a color image grayscale or treat 64 pixels as one block. This browser
+      demo illustrates the image transforms from my CSE 320 project; it does not run the original assembly
+      code.
+    </p>
+  </div>
+  <div class="arm-demo__panel" data-arm-panel hidden>
+    <fieldset class="arm-demo__modes">
+      <legend>Image effect</legend>
+      <label>
+        <input type="radio" name="arm-effect" value="pixelated" checked />
+        <span>8 × 8 pixelation</span>
+      </label>
+      <label>
+        <input type="radio" name="arm-effect" value="grayscale" />
+        <span>Grayscale</span>
+      </label>
+    </fieldset>
+    <figure class="arm-demo__figure">
+      <div class="arm-demo__frame">
+        <canvas
+          width="480"
+          height="280"
+          role="img"
+          aria-label="Sample illustration of an orange train at blue hour, split between the original and processed image"
+        ></canvas>
+        <span class="arm-demo__badge arm-demo__badge--left" aria-hidden="true">ORIGINAL</span>
+        <span class="arm-demo__badge arm-demo__badge--right" data-arm-badge aria-hidden="true">
+          8 × 8 PIXELATION
+        </span>
+      </div>
+      <figcaption>Original sample artwork, drawn in the browser.</figcaption>
+    </figure>
+    <div class="arm-demo__compare">
+      <label for="arm-demo-split">Compare original and processed</label>
+      <output for="arm-demo-split" data-arm-output aria-hidden="true">50% original</output>
+      <input
+        id="arm-demo-split"
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        value="50"
+        aria-describedby="arm-demo-hint"
+        aria-valuetext="50% original, 50% processed"
+      />
+      <span id="arm-demo-hint">
+        Drag the slider or use arrow keys. Left shows more of the effect; right shows more of the original.
+      </span>
+    </div>
+    <p class="arm-demo__explanation" aria-live="polite" data-arm-explanation>
+      Pixelation averages the colors in each 8 × 8 tile and paints the whole tile with that one color.
+    </p>
+  </div>
+  <p class="arm-demo__fallback" data-arm-fallback>
+    Grayscale replaces each pixel’s color with a brightness value. Pixelation groups neighboring pixels into
+    larger tiles. The interactive comparison requires JavaScript and Canvas.
+  </p>
+</section>
+
+              </div>
+              <div
+                id="demo-pane-arm64-trace"
+                data-demo-panel="arm64-trace"
+                role="tabpanel"
+                aria-labelledby="demo-tab-arm64-trace"
+                tabindex="0"
+                hidden
+              >
+                <section class="arm-trace" id="arm64-trace" aria-labelledby="arm-trace-title">
   <header class="arm-trace__header">
     <p class="eyebrow">CSE 320 / REGISTER LAB</p>
-    <h2 id="arm-trace-title">Step through an array update.</h2>
-    <p>Follow one ARM64 instruction at a time to see how <code>values[1] += 5</code> changes registers and memory.</p>
+    <h2 id="arm-trace-title">ARM64 register and memory trace</h2>
+    <p>
+      Follow one ARM64 instruction at a time to see how
+      <code>values[1] += 5</code>
+      changes registers and memory.
+    </p>
   </header>
   <div class="arm-trace__panel" data-trace-panel hidden>
     <div class="arm-trace__body">
@@ -191,19 +740,56 @@ Authorization: Bearer [demo token]</code></pre>
         <table class="arm-trace__table">
           <caption>Register values</caption>
           <tbody>
-            <tr><th scope="row"><code>X0</code></th><td>0x1000</td><td>Array address</td></tr>
-            <tr data-trace-register="w1"><th scope="row"><code>W1</code></th><td data-trace-value>0</td><td>Element index</td></tr>
-            <tr data-trace-register="w2"><th scope="row"><code>W2</code></th><td data-trace-value>0</td><td>Loaded value</td></tr>
-            <tr data-trace-register="w3"><th scope="row"><code>W3</code></th><td data-trace-value>0</td><td>Updated value</td></tr>
+            <tr>
+              <th scope="row"><code>X0</code></th>
+              <td>0x1000</td>
+              <td>Array address</td>
+            </tr>
+            <tr data-trace-register="w1">
+              <th scope="row"><code>W1</code></th>
+              <td data-trace-value>0</td>
+              <td>Element index</td>
+            </tr>
+            <tr data-trace-register="w2">
+              <th scope="row"><code>W2</code></th>
+              <td data-trace-value>0</td>
+              <td>Loaded value</td>
+            </tr>
+            <tr data-trace-register="w3">
+              <th scope="row"><code>W3</code></th>
+              <td data-trace-value>0</td>
+              <td>Updated value</td>
+            </tr>
           </tbody>
         </table>
         <table class="arm-trace__table">
-          <caption>Memory: <code>values</code></caption>
-          <thead><tr><th scope="col">Address</th><th scope="col">Index</th><th scope="col">Value</th></tr></thead>
+          <caption>
+            Memory:
+            <code>values</code>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Address</th>
+              <th scope="col">Index</th>
+              <th scope="col">Value</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><th scope="row"><code>0x1000</code></th><td>0</td><td>12</td></tr>
-            <tr data-trace-memory><th scope="row"><code>0x1004</code></th><td>1</td><td data-trace-value>27</td></tr>
-            <tr><th scope="row"><code>0x1008</code></th><td>2</td><td>41</td></tr>
+            <tr>
+              <th scope="row"><code>0x1000</code></th>
+              <td>0</td>
+              <td>12</td>
+            </tr>
+            <tr data-trace-memory>
+              <th scope="row"><code>0x1004</code></th>
+              <td>1</td>
+              <td data-trace-value>27</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>0x1008</code></th>
+              <td>2</td>
+              <td>41</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -218,97 +804,183 @@ Authorization: Bearer [demo token]</code></pre>
       <button class="text-link" type="button" data-trace-action="reset">Reset</button>
     </div>
   </div>
-  <p class="arm-trace__note">This browser visualization models a fixed example. It does not execute ARM64 machine code. <code>X</code> registers hold 64 bits; <code>W</code> names the low 32 bits of the same register. Writing to <code>W</code> clears the corresponding <code>X</code> register’s high 32 bits.</p>
-  <noscript><p>The step-through requires JavaScript. The code loads the second element at address <code>0x1004</code>, adds 5 to the starting value of 27, and stores 32 at the same address.</p></noscript>
+  <p class="arm-trace__note">
+    This browser visualization models a fixed example. It does not execute ARM64 machine code.
+    <code>X</code>
+    registers hold 64 bits;
+    <code>W</code>
+    names the low 32 bits of the same register. Writing to
+    <code>W</code>
+    clears the corresponding
+    <code>X</code>
+    register’s high 32 bits.
+  </p>
+  <noscript>
+    <p>
+      The step-through requires JavaScript. The code loads the second element at address
+      <code>0x1004</code>
+      , adds 5 to the starting value of 27, and stores 32 at the same address.
+    </p>
+  </noscript>
 </section>
-<section class="section wrap arm-demo" id="arm64-demo" aria-labelledby="arm-demo-title">
-  <div class="section-marker mono"><span>IMAGE PROCESSING LAB</span><span>CSE 320 / ARM64</span></div>
-  <div class="arm-demo__intro">
-    <div>
-      <p class="eyebrow">SYSTEMS / INTERACTIVE STUDY</p>
-      <h2 id="arm-demo-title">Pixels, up close.</h2>
-    </div>
-    <p>See what changes when you turn a color image grayscale or treat 64 pixels as one block. This browser demo illustrates the image transforms from my CSE 320 project; it does not run the original assembly code.</p>
+
+              </div>
+              <div
+                id="demo-pane-cpp-demo"
+                data-demo-panel="cpp-demo"
+                role="tabpanel"
+                aria-labelledby="demo-tab-cpp-demo"
+                tabindex="0"
+                hidden
+              >
+                <section class="section wrap cpp-demo" id="cpp-demo" aria-labelledby="cpp-demo-title">
+  <div class="section-marker mono">
+    <span>DATA REPRESENTATION</span>
+    <span>C++ / SYSTEMS</span>
   </div>
-  <div class="arm-demo__panel" data-arm-panel hidden>
-    <fieldset class="arm-demo__modes">
-      <legend>Image effect</legend>
-      <label><input type="radio" name="arm-effect" value="pixelated" checked><span>8 × 8 pixelation</span></label>
-      <label><input type="radio" name="arm-effect" value="grayscale"><span>Grayscale</span></label>
-    </fieldset>
-    <figure class="arm-demo__figure">
-      <div class="arm-demo__frame">
-        <canvas width="480" height="280" role="img" aria-label="Sample illustration of an orange train at blue hour, split between the original and processed image"></canvas>
-        <span class="arm-demo__badge arm-demo__badge--left" aria-hidden="true">ORIGINAL</span>
-        <span class="arm-demo__badge arm-demo__badge--right" data-arm-badge aria-hidden="true">8 × 8 PIXELATION</span>
-      </div>
-      <figcaption>Original sample artwork, drawn in the browser.</figcaption>
-    </figure>
-    <div class="arm-demo__compare">
-      <label for="arm-demo-split">Compare original and processed</label>
-      <output for="arm-demo-split" data-arm-output aria-hidden="true">50% original</output>
-      <input id="arm-demo-split" type="range" min="0" max="100" step="1" value="50" aria-describedby="arm-demo-hint" aria-valuetext="50% original, 50% processed">
-      <span id="arm-demo-hint">Drag the slider or use arrow keys. Left shows more of the effect; right shows more of the original.</span>
-    </div>
-    <p class="arm-demo__explanation" aria-live="polite" data-arm-explanation>Pixelation averages the colors in each 8 × 8 tile and paints the whole tile with that one color.</p>
-  </div>
-  <p class="arm-demo__fallback" data-arm-fallback>Grayscale replaces each pixel’s color with a brightness value. Pixelation groups neighboring pixels into larger tiles. The interactive comparison requires JavaScript and Canvas.</p>
-</section>
-</div>
-      <div id="demo-pane-cpp-demo" data-demo-panel="cpp-demo"><section class="section wrap cpp-demo" id="cpp-demo" aria-labelledby="cpp-demo-title">
-  <div class="section-marker mono"><span>DATA REPRESENTATION</span><span>C++ / SYSTEMS</span></div>
   <div class="section-head">
-    <div><p class="eyebrow">TECHNICAL / INTERACTIVE STUDY</p><h2 id="cpp-demo-title">What fits in a <em>type?</em></h2></div>
-    <p>Inspect the bits of a fixed-width integer or an IEEE 754 float, then see where its elements would sit in a C++ array. The browser illustrates the representation; it doesn’t compile or execute C++.</p>
+    <div>
+      <p class="eyebrow">TECHNICAL / INTERACTIVE STUDY</p>
+      <h2 id="cpp-demo-title">C++ data representation</h2>
+    </div>
+    <p>
+      Inspect the bits of a fixed-width integer or an IEEE 754 float, then see where its elements would sit in
+      a C++ array. The browser illustrates the representation; it doesn’t compile or execute C++.
+    </p>
   </div>
   <form class="cpp-controls" data-cpp-form hidden>
-    <div><label for="cpp-type">C++ type</label>
+    <div>
+      <label for="cpp-type">C++ type</label>
       <select id="cpp-type" name="type">
-        <option value="i8">std::int8_t</option><option value="u8">std::uint8_t</option>
-        <option value="i16">std::int16_t</option><option value="i32">std::int32_t</option>
-        <option value="u32">std::uint32_t</option><option value="f32">float (binary32)</option>
+        <option value="i8">std::int8_t</option>
+        <option value="u8">std::uint8_t</option>
+        <option value="i16">std::int16_t</option>
+        <option value="i32">std::int32_t</option>
+        <option value="u32">std::uint32_t</option>
+        <option value="f32">float (binary32)</option>
         <option value="f64">double (binary64)</option>
       </select>
     </div>
-    <div><label for="cpp-value">Value</label><input id="cpp-value" name="value" type="text" value="-5" inputmode="text" maxlength="40" spellcheck="false" autocomplete="off" aria-describedby="cpp-hint"></div>
+    <div>
+      <label for="cpp-value">Value</label>
+      <input
+        id="cpp-value"
+        name="value"
+        type="text"
+        value="-5"
+        inputmode="text"
+        maxlength="40"
+        spellcheck="false"
+        autocomplete="off"
+        aria-describedby="cpp-hint"
+      />
+    </div>
     <button class="btn primary" type="submit">Inspect value</button>
-    <div class="cpp-examples" aria-label="Example values"><span class="mono" aria-hidden="true">TRY</span><button type="button" data-cpp-example="i8|-5">−5 · int8</button><button type="button" data-cpp-example="u8|256">256 · uint8</button><button type="button" data-cpp-example="f32|0.1">0.1 · float</button></div>
-    <p class="cpp-hint" id="cpp-hint">Type a decimal integer, or use decimal notation such as 0.1 for a floating-point type.</p>
+    <div class="cpp-examples" aria-label="Example values">
+      <span class="mono" aria-hidden="true">TRY</span>
+      <button type="button" data-cpp-example="i8|-5">−5 · int8</button>
+      <button type="button" data-cpp-example="u8|256">256 · uint8</button>
+      <button type="button" data-cpp-example="f32|0.1">0.1 · float</button>
+    </div>
+    <p class="cpp-hint" id="cpp-hint">
+      Type a decimal integer, or use decimal notation such as 0.1 for a floating-point type.
+    </p>
   </form>
   <p data-cpp-status class="cpp-status" role="status" hidden></p>
   <div class="cpp-result" data-cpp-result hidden>
     <section class="cpp-panel" aria-labelledby="cpp-number-title">
       <h3 id="cpp-number-title">The value in memory</h3>
-      <dl class="cpp-metrics"><div><dt>Width</dt><dd data-cpp-width></dd></div><div><dt>Range</dt><dd data-cpp-range></dd></div><div><dt>Stored value (decimal view)</dt><dd data-cpp-stored></dd></div><div><dt>Hexadecimal</dt><dd data-cpp-hex></dd></div></dl>
+      <dl class="cpp-metrics">
+        <div>
+          <dt>Width</dt>
+          <dd data-cpp-width></dd>
+        </div>
+        <div>
+          <dt>Range</dt>
+          <dd data-cpp-range></dd>
+        </div>
+        <div>
+          <dt>Stored value (decimal view)</dt>
+          <dd data-cpp-stored></dd>
+        </div>
+        <div>
+          <dt>Hexadecimal</dt>
+          <dd data-cpp-hex></dd>
+        </div>
+      </dl>
       <p class="cpp-tag" data-cpp-layout></p>
-      <p class="cpp-code"><span>Bit pattern · high to low</span><code data-cpp-bits></code></p>
-      <p class="cpp-code"><span>Bytes in little-endian memory · low address first</span><code data-cpp-bytes></code></p>
+      <p class="cpp-code">
+        <span>Bit pattern · high to low</span>
+        <code data-cpp-bits></code>
+      </p>
+      <p class="cpp-code">
+        <span>Bytes in little-endian memory · low address first</span>
+        <code data-cpp-bytes></code>
+      </p>
     </section>
     <section class="cpp-panel" aria-labelledby="cpp-array-title">
-      <h3 id="cpp-array-title">Three elements, side by side</h3>
+      <h3 id="cpp-array-title">Array memory layout</h3>
       <p class="cpp-declaration"><code data-cpp-decl></code></p>
-      <dl class="cpp-array-grid"><div><dt>values[0]</dt><dd data-cpp-offset="0"></dd></div><div><dt>values[1]</dt><dd data-cpp-offset="1"></dd></div><div><dt>values[2]</dt><dd data-cpp-offset="2"></dd></div></dl>
+      <dl class="cpp-array-grid">
+        <div>
+          <dt>values[0]</dt>
+          <dd data-cpp-offset="0"></dd>
+        </div>
+        <div>
+          <dt>values[1]</dt>
+          <dd data-cpp-offset="1"></dd>
+        </div>
+        <div>
+          <dt>values[2]</dt>
+          <dd data-cpp-offset="2"></dd>
+        </div>
+      </dl>
       <p class="cpp-hint" data-cpp-size></p>
     </section>
   </div>
   <noscript><p>Enable JavaScript to explore integer and floating-point representations.</p></noscript>
 </section>
-</div>
-      <div id="demo-pane-algorithms-demo" data-demo-panel="algorithms-demo"><section class="section wrap algo-lab" id="algorithms-demo" aria-labelledby="algo-demo-heading">
-  <div class="section-marker mono"><span>GRAPH ALGORITHMS</span><span>CSE 331 / DATA STRUCTURES</span></div>
+
+              </div>
+              <div
+                id="demo-pane-algorithms-demo"
+                data-demo-panel="algorithms-demo"
+                role="tabpanel"
+                aria-labelledby="demo-tab-algorithms-demo"
+                tabindex="0"
+                hidden
+              >
+                <section class="section wrap algo-lab" id="algorithms-demo" aria-labelledby="algo-demo-heading">
+  <div class="section-marker mono">
+    <span>GRAPH ALGORITHMS</span>
+    <span>CSE 331 / DATA STRUCTURES</span>
+  </div>
   <header class="algo-lab-intro">
     <p class="eyebrow">BFS / DIJKSTRA</p>
-    <h2 id="algo-demo-heading">Same graph. Different routes.</h2>
-    <p>Is the best route the one with the fewest edges or the smallest total weight? Step through both algorithms to find out.</p>
+    <h2 id="algo-demo-heading">Graph search algorithms</h2>
+    <p>Compare breadth-first search and Dijkstra’s algorithm on the same graph.</p>
   </header>
-  <p class="algo-fallback" data-algo-fallback>Breadth-first search uses a queue to minimize edge count. Dijkstra’s algorithm uses a priority queue to minimize total weight when every edge weight is nonnegative. Enable JavaScript to step through them.</p>
+  <p class="algo-fallback" data-algo-fallback>
+    Breadth-first search uses a queue to minimize edge count. Dijkstra’s algorithm uses a priority queue to
+    minimize total weight when every edge weight is nonnegative. Enable JavaScript to step through them.
+  </p>
   <div class="algo-board" data-algo-board hidden>
     <form class="algo-settings" aria-label="Trace settings">
-      <label for="algo-mode">Algorithm<select id="algo-mode">
-        <option value="bfs">Breadth-first search</option><option value="dijkstra">Dijkstra’s algorithm</option>
-      </select></label>
-      <label for="algo-start">Start<select id="algo-start" aria-label="Start vertex"></select></label>
-      <label for="algo-goal">Goal<select id="algo-goal" aria-label="Goal vertex"></select></label>
+      <label for="algo-mode">
+        Algorithm
+        <select id="algo-mode">
+          <option value="bfs">Breadth-first search</option>
+          <option value="dijkstra">Dijkstra’s algorithm</option>
+        </select>
+      </label>
+      <label for="algo-start">
+        Start
+        <select id="algo-start" aria-label="Start vertex"></select>
+      </label>
+      <label for="algo-goal">
+        Goal
+        <select id="algo-goal" aria-label="Goal vertex"></select>
+      </label>
     </form>
     <div class="algo-progress">
       <div class="algo-steps">
@@ -321,19 +993,38 @@ Authorization: Bearer [demo token]</code></pre>
     </div>
     <div class="algo-readout">
       <figure class="algo-graph">
-        <svg viewBox="0 0 390 232" role="img" aria-label="Six vertices labeled A through F joined by weighted edges. The full list of edges follows."></svg>
+        <svg
+          viewBox="0 0 390 232"
+          role="img"
+          aria-label="Six vertices labeled A through F joined by weighted edges. The full list of edges follows."
+        ></svg>
         <figcaption>Undirected network · each edge label is its cost.</figcaption>
-        <details><summary>List graph edges</summary><p data-algo-edges></p></details>
+        <details>
+          <summary>List graph edges</summary>
+          <p data-algo-edges></p>
+        </details>
       </figure>
       <div class="algo-trace">
         <p class="algo-status" role="status" data-algo-status></p>
         <dl class="algo-queue">
-          <div><dt data-algo-frontier-name>Queue</dt><dd data-algo-frontier>—</dd></div>
-          <div><dt data-algo-visited-name>Processed</dt><dd data-algo-visited>—</dd></div>
+          <div>
+            <dt data-algo-frontier-name>Queue</dt>
+            <dd data-algo-frontier>—</dd>
+          </div>
+          <div>
+            <dt data-algo-visited-name>Processed</dt>
+            <dd data-algo-visited>—</dd>
+          </div>
         </dl>
         <table class="algo-table">
           <caption>Best values found so far</caption>
-          <thead><tr><th scope="col">Vertex</th><th scope="col" data-algo-distance>Hops</th><th scope="col">Previous</th></tr></thead>
+          <thead>
+            <tr>
+              <th scope="col">Vertex</th>
+              <th scope="col" data-algo-distance>Hops</th>
+              <th scope="col">Previous</th>
+            </tr>
+          </thead>
           <tbody></tbody>
         </table>
       </div>
@@ -341,19 +1032,35 @@ Authorization: Bearer [demo token]</code></pre>
     <p class="algo-complexity" data-algo-complexity></p>
   </div>
 </section>
-</div>
-      <div id="demo-pane-sql-demo" data-demo-panel="sql-demo"><section class="section wrap sql-demo" id="sql-demo" aria-labelledby="sql-demo-heading">
-  <div class="section-marker mono"><span>DATABASE LAB</span><span>SQLITE / WEBASSEMBLY</span></div>
+
+              </div>
+              <div
+                id="demo-pane-sql-demo"
+                data-demo-panel="sql-demo"
+                role="tabpanel"
+                aria-labelledby="demo-tab-sql-demo"
+                tabindex="0"
+                hidden
+              >
+                <section class="section wrap sql-demo" id="sql-demo" aria-labelledby="sql-demo-heading">
+  <div class="section-marker mono">
+    <span>DATABASE LAB</span>
+    <span>SQLITE / WEBASSEMBLY</span>
+  </div>
   <div class="section-head">
-    <h2 id="sql-demo-heading">Ask the <em>database.</em></h2>
-    <p>Run SQL on a small, fictional project catalog. SQLite runs in your browser, and the page only downloads the engine when you first run a query.</p>
+    <h2 id="sql-demo-heading">SQLite query lab</h2>
+    <p>
+      Run SQL on a small, fictional project catalog. SQLite runs in your browser, and the page only downloads
+      the engine when you first run a query.
+    </p>
   </div>
   <div class="sql-demo-board">
     <form class="sql-demo-form">
       <fieldset disabled>
         <legend class="sr-only">Run a sample SQL query</legend>
         <div class="sql-demo-controls">
-          <div><label for="sql-demo-preset">Choose a query</label>
+          <div>
+            <label for="sql-demo-preset">Choose a query</label>
             <select id="sql-demo-preset">
               <option value="filter">SELECT · filter and sort</option>
               <option value="join">JOIN · connect two tables</option>
@@ -361,39 +1068,78 @@ Authorization: Bearer [demo token]</code></pre>
               <option value="index">EXPLAIN QUERY PLAN · inspect an index</option>
             </select>
           </div>
-          <div class="sql-demo-parameter"><label for="sql-demo-min">Minimum score</label>
-            <select id="sql-demo-min"><option value="60">60</option><option value="75" selected>75</option><option value="85">85</option><option value="92">92</option><option value="100">100</option></select>
+          <div class="sql-demo-parameter">
+            <label for="sql-demo-min">Minimum score</label>
+            <select id="sql-demo-min">
+              <option value="60">60</option>
+              <option value="75" selected>75</option>
+              <option value="85">85</option>
+              <option value="92">92</option>
+              <option value="100">100</option>
+            </select>
           </div>
-          <button type="submit" class="btn primary">Run query <span aria-hidden="true">↗</span></button>
+          <button type="submit" class="btn primary">
+            Run query
+            <span aria-hidden="true">↗</span>
+          </button>
         </div>
       </fieldset>
     </form>
     <div class="sql-demo-grid">
-      <div class="sql-demo-query"><p class="eyebrow">QUERY PREVIEW</p><pre><code class="sql-demo-code">SELECT title, score
+      <div class="sql-demo-query">
+        <p class="eyebrow">QUERY PREVIEW</p>
+        <pre><code class="sql-demo-code">SELECT title, score
 FROM projects
 WHERE score &gt;= :minimum
 ORDER BY score DESC, title;</code></pre>
-        <p class="sql-demo-note">Filter the rows, then order the results by score. The score is a bound parameter, not concatenated into the SQL.</p>
+        <p class="sql-demo-note">
+          Filter the rows, then order the results by score. The score is a bound parameter, not concatenated
+          into the SQL.
+        </p>
       </div>
       <div class="sql-demo-output">
         <p class="eyebrow">RESULT</p>
-        <p class="sql-demo-status" role="status">Pick a query and press Run. No live portfolio data is used.</p>
+        <p class="sql-demo-status" role="status">
+          Pick a query and press Run. No live portfolio data is used.
+        </p>
         <div class="sql-demo-results" hidden></div>
       </div>
     </div>
-    <details class="sql-demo-schema"><summary>Look inside the sample schema</summary><pre><code>tracks(id PRIMARY KEY, label)
+    <details class="sql-demo-schema">
+      <summary>Look inside the sample schema</summary>
+      <pre><code>tracks(id PRIMARY KEY, label)
 projects(id PRIMARY KEY, title, track_id REFERENCES tracks(id), score)
-INDEX idx_projects_score ON projects(score)</code></pre></details>
+INDEX idx_projects_score ON projects(score)</code></pre>
+    </details>
     <noscript><p>Enable JavaScript to run a query in the hosted portfolio.</p></noscript>
-    <p class="sql-demo-credit">Runs locally with <a href="https://github.com/sql-js/sql.js">sql.js</a> and a read-only query menu. Nothing is uploaded.</p>
+    <p class="sql-demo-credit">
+      Runs locally with
+      <a href="https://github.com/sql-js/sql.js">sql.js</a>
+      and a read-only query menu. Nothing is uploaded.
+    </p>
   </div>
 </section>
-</div>
-      <div id="demo-pane-fieldcast-demo" data-demo-panel="fieldcast-demo"><section class="section wrap fieldcast" id="fieldcast-demo" aria-labelledby="fieldcast-heading">
-  <div class="section-marker mono"><span>LIVE API DEMO</span><span>FIELDCAST WEATHER ATLAS</span></div>
+
+              </div>
+              <div
+                id="demo-pane-fieldcast-demo"
+                data-demo-panel="fieldcast-demo"
+                role="tabpanel"
+                aria-labelledby="demo-tab-fieldcast-demo"
+                tabindex="0"
+                hidden
+              >
+                <section class="section wrap fieldcast" id="fieldcast-demo" aria-labelledby="fieldcast-heading">
+  <div class="section-marker mono">
+    <span>LIVE API DEMO</span>
+    <span>FIELDCAST WEATHER ATLAS</span>
+  </div>
   <div class="section-head">
-    <h2 id="fieldcast-heading">Weather, <em>in context.</em></h2>
-    <p>Search a city and choose the right match to see its local five-day forecast. This is a live preview of Fieldcast’s city search and weather flow.</p>
+    <h2 id="fieldcast-heading">Live weather forecasts</h2>
+    <p>
+      Search a city and choose the right match to see its local five-day forecast. This is a live preview of
+      Fieldcast’s city search and weather flow.
+    </p>
   </div>
   <div class="fieldcast-board">
     <form class="fieldcast-form">
@@ -401,8 +1147,21 @@ INDEX idx_projects_score ON projects(score)</code></pre></details>
         <legend class="sr-only">City search</legend>
         <label for="fieldcast-city">City name</label>
         <div class="fieldcast-search">
-          <input id="fieldcast-city" name="city" type="search" placeholder="e.g. Chicago or Paris, France" minlength="2" maxlength="70" autocomplete="off" enterkeyhint="search" required>
-          <button type="submit" class="btn primary">Find a city <span aria-hidden="true">↗</span></button>
+          <input
+            id="fieldcast-city"
+            name="city"
+            type="search"
+            placeholder="e.g. Chicago or Paris, France"
+            minlength="2"
+            maxlength="70"
+            autocomplete="off"
+            enterkeyhint="search"
+            required
+          />
+          <button type="submit" class="btn primary">
+            Find a city
+            <span aria-hidden="true">↗</span>
+          </button>
         </div>
         <div class="fieldcast-quick" aria-label="Example cities">
           <span class="mono" aria-hidden="true">QUICK SEARCH</span>
@@ -412,14 +1171,20 @@ INDEX idx_projects_score ON projects(score)</code></pre></details>
         </div>
       </fieldset>
     </form>
-    <p class="fieldcast-status" role="status">Search for a city to request live weather. Your search is sent to Open-Meteo; your device location isn’t requested.</p>
+    <p class="fieldcast-status" role="status">
+      Search for a city to request live weather. Your search is sent to Open-Meteo; your device location isn’t
+      requested.
+    </p>
     <div class="fieldcast-choices" hidden>
       <h3 class="fieldcast-small-heading" tabindex="-1">Choose a location</h3>
       <ul class="fieldcast-results"></ul>
     </div>
     <div class="fieldcast-forecast" hidden>
       <div class="fieldcast-bar">
-        <div><span class="eyebrow">FIVE-DAY FORECAST</span><h3 class="fieldcast-place" tabindex="-1"></h3></div>
+        <div>
+          <span class="eyebrow">FIVE-DAY FORECAST</span>
+          <h3 class="fieldcast-place" tabindex="-1"></h3>
+        </div>
         <div class="fieldcast-units" role="group" aria-label="Temperature units">
           <button type="button" data-unit="f" aria-pressed="true">°F</button>
           <button type="button" data-unit="c" aria-pressed="false">°C</button>
@@ -428,125 +1193,644 @@ INDEX idx_projects_score ON projects(score)</code></pre></details>
       <p class="fieldcast-meta"></p>
       <ol class="fieldcast-days"></ol>
     </div>
-    <noscript><p class="fieldcast-meta">Enable JavaScript to search cities and request a live forecast.</p></noscript>
-    <p class="fieldcast-credit">Weather and geocoding by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Location data from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>. Weather data under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
-  </div>
-</section>
-</div>
-      <div id="demo-pane-wallet-demo" data-demo-panel="wallet-demo"><section id="wallet-demo" aria-labelledby="wallet-demo-title"><p class="eyebrow">SWIFTUI PROJECT / INTERACTIVE CONCEPT</p><h2 id="wallet-demo-title">Try a sample payment.</h2><p class="playground-description">A browser recreation of the payment flow from my SwiftUI prototype. No real account, funds, or network calls.</p><div id="playground-wallet"></div><noscript><p>Enable JavaScript to try the sample wallet.</p></noscript></section></div>
-      <div id="demo-pane-notebook" data-demo-panel="notebook"><section class="notebook js-only" id="notebook" aria-labelledby="notebook-heading"><div class="notebook-body"><p class="eyebrow">LOCAL STORAGE DEMO</p><h2 id="notebook-heading">Try the project notebook.</h2><p>A small browser-storage demo. Add, edit, export, or remove your own project notes. They stay in this browser and don’t change the portfolio above or publish anything. Export a backup before changing browsers or clearing site data.</p><p class="storage-note" id="storage-note" role="status"></p><div class="note-grid">
- <form id="project-form" class="project-form" aria-describedby="form-error"><div class="field"><label for="pf-title">Project title (required)</label><input id="pf-title" name="projectTitle" maxlength="80" required autocomplete="off"></div><div class="field"><label for="pf-desc">Description</label><textarea id="pf-desc" name="description" maxlength="500" rows="3"></textarea></div><div class="field"><label for="pf-tags">Technologies</label><input id="pf-tags" name="tags" maxlength="200" autocomplete="off" aria-describedby="tag-hint"><small id="tag-hint">Comma-separated, up to 8 tags.</small></div><div class="field"><label for="pf-link">Project URL (optional)</label><input id="pf-link" name="projectUrl" type="url" maxlength="1000" placeholder="https://…" autocomplete="off" aria-describedby="url-hint"><small id="url-hint">A complete http:// or https:// address.</small></div><p id="form-error" class="form-error" role="alert"></p><div class="actions"><button class="btn primary" type="submit" id="save-project">Add project</button><button class="btn" type="button" id="cancel-edit" hidden>Cancel edit</button></div></form>
- <div><div class="local-toolbar"><span class="mono muted" id="local-count">0 saved projects</span><button class="btn small-btn" id="export-projects" type="button">Export JSON</button></div><ul class="local-list" id="local-list"></ul><p class="muted" id="local-empty">Your notebook is empty. Add a project to try it.</p><p id="notebook-status" class="notice" role="status" aria-live="polite"></p><button class="btn small-btn" type="button" id="undo-delete" hidden>Undo last deletion</button></div>
- </div></div></section>
-<noscript><p>Enable JavaScript to try the local project notebook.</p></noscript></div>
-      <div id="demo-pane-project-api" data-demo-panel="project-api"><section class="wrap experiments-api" id="project-api" aria-labelledby="project-api-heading">
-  <div>
-    <p class="eyebrow">FOR DEVELOPERS · PUBLIC JSON</p>
-    <h2 id="project-api-heading">Read the project catalog.</h2>
-    <p>A read-only endpoint generated from this site’s project data. It returns titles, categories, technologies, and case-study, demo, or source links where available. No key needed.</p>
-    <a class="btn" href="api/projects.json">Open project JSON <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="api-example"><p class="mono">SAMPLE REQUEST</p><pre><code>GET /api/projects.json</code></pre><p class="mono">RESPONSE · APPLICATION/JSON</p><pre><code>{
-  "schema_version": 1,
-  "projects": [ … ]
-}</code></pre></div>
-</section>
-</div>
-    </div>
-    </div>
-  </div>
-</section>
-<section class="section wrap" id="about" aria-labelledby="about-heading"><div class="section-marker mono"><span>03 / THE PERSON BEHIND THE CODE</span><span>STILL CURIOUS. STILL BUILDING.</span></div><div class="about-grid"><div><h2 id="about-heading">There’s always<br><em>another layer.</em></h2><p class="about-lead">I like figuring out how things work.<br>Then seeing what I can do with them.</p><p>I’m pursuing a B.S. in Computer Science at Michigan State, with a Cybersecurity concentration and an Information Technology minor. I’m interested in how services authenticate requests, how interfaces make complex systems easier to use, and what happens below the application layer.</p><p>I’m also looking for undergraduate research opportunities and graduate-level coursework in computer science.</p><div class="about-links"><a class="text-link" href="Maximilian-Fona-Resume.pdf" download>Read the full résumé ↗</a><span class="mono">ENGLISH / ROMANIAN</span></div></div>
-<div class="identity-card"><div class="id-top mono"><span>STUDENT / BUILDER / EXPLORER</span><span>MF — 2028</span></div><div class="id-art" aria-hidden="true"><span>m<span>f</span></span><div class="id-orbit"></div><i class="id-star">✳</i></div><dl><div><dt>University</dt><dd>Michigan State</dd></div><div><dt>Degree</dt><dd>B.S. Computer Science</dd></div><div><dt>Focus</dt><dd>Cybersecurity + IT minor</dd></div><div><dt>Graduation</dt><dd>May 2028 / GPA 3.5</dd></div></dl><div class="id-bottom mono">EAST LANSING, MI <span>42.73° N / 84.48° W</span></div></div></div>
-<div class="journey" id="experience"><div class="journey-heading"><p class="eyebrow">EXPERIENCE</p><h3>Learning by doing.</h3><p>The work, and the teams, that shaped how I build.</p></div><div class="timeline"><details open><summary><span class="timeline-date mono">JUL – OCT 2026</span><span><strong>Manoo</strong><small>Technical Intern / Remote</small></span><span class="detail-plus" aria-hidden="true">+</span></summary><div class="timeline-body"><p>Contributed React features to a team-built rental marketplace, including listings, payments, and hub-based pickup and drop-off. I also implemented XP, levels, streaks, achievements, and leaderboards, and contributed to a carbon footprint tracker.</p><div class="tags"><span class="tag">React</span><span class="tag">UI/UX</span><span class="tag">Team development</span></div></div></details><details><summary><span class="timeline-date mono">MAY – AUG 2024</span><span><strong>Sekady Capital</strong><small>Website Developer Intern / Remote</small></span><span class="detail-plus" aria-hidden="true">+</span></summary><div class="timeline-body"><p>Built a login system and landing page with HTML, CSS, and JavaScript. I worked with teammates on requirements and reviewed code for maintainability.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">Code review</span></div></div></details><details><summary><span class="timeline-date mono">SEP 2021 – AUG 2026</span><span><strong>Chipy Café</strong><small>Waiter & Busboy / Lincolnshire, IL</small></span><span class="detail-plus" aria-hidden="true">+</span></summary><div class="timeline-body"><p>Balanced customer and kitchen requests during busy service, handled payments, and learned to stay organized and communicate clearly under pressure.</p></div></details></div></div>
-<div class="toolkit" id="skills"><div class="section-head"><h3>A toolkit that keeps growing.</h3><p>Choose a highlighted skill to find the projects behind it.</p></div><div class="toolkit-grid"><div><p class="eyebrow">LANGUAGES & INTERFACES</p><div class="skill-cloud"><a href="#work" data-tech="Python">Python</a><a href="#work" data-tech="React">React</a><a href="#work" data-tech="JavaScript">JavaScript</a><a href="#work" data-tech="SwiftUI">SwiftUI</a><span>TypeScript</span><span>C / C++</span><span>Java</span><span>Swift</span><span>HTML / CSS</span><span>SQL</span><a href="#work" data-tech="ARM64">ARM64 assembly</a></div></div><div><p class="eyebrow">SYSTEMS & SECURITY</p><div class="skill-cloud"><a href="#work" data-tech="Docker">Docker</a><a href="#work" data-tech="Flask">Flask</a><a href="#work" data-tech="JWT">JWT authentication</a><a href="#work" data-tech="REST">REST APIs</a><span>Git</span><span>SQLite</span><span>Encryption fundamentals</span><span>Relational modeling</span></div></div><div class="learning"><p class="eyebrow">CURRENTLY STUDYING</p><div><span>CompTIA Network+</span><small>TARGET: JAN 2027</small></div><div><span>CompTIA Security+</span><small>TARGET: JUN 2027</small></div><p>Building networking and security knowledge alongside my coursework.</p></div></div><div class="evidence-grid">
-  <div><h4>Data Structures &amp; Algorithms</h4><p>Big-O time and space complexity, hash tables, red-black trees, dynamic programming, BFS, DFS, Dijkstra’s algorithm, A* search, and minimum spanning trees.</p></div>
-  <div><h4>Data &amp; spreadsheets</h4><p>SQLite, SQL joins and indexing, ER diagrams, and relational modeling. Excel and Google Sheets: formulas, sorting and filtering, charts, and formatting.</p></div>
-  <div><h4>Development workflow</h4><p>Git, GitHub, Codespaces, Visual Studio Code, Netlify, code reviews, and deployment troubleshooting.</p></div>
-</div></div>
-</section>
-<section class="contact-section" id="contact" aria-labelledby="contact-heading"><div class="wrap"><div class="section-marker mono"><span>04 / THE NEXT GOOD IDEA</span><span>STARTS WITH A CONVERSATION</span></div><div class="contact-heading"><h2 id="contact-heading">Let’s make<br><em>something click.</em></h2><a class="contact-arrow" href="mailto:maxfona20@gmail.com" aria-label="Email Maximilian Fona">↗</a></div><div class="contact-bottom"><div><p>I’m looking for Summer 2027 cybersecurity and software engineering internships, and I’m open to computer science research opportunities.</p><div class="email-row"><a href="mailto:maxfona20@gmail.com">maxfona20@gmail.com</a><button class="tool js-only" id="copy-email" aria-label="Copy email address">⧉</button></div><p id="copy-status" role="status" class="copy-status"></p></div><div class="social-links"><a href="https://github.com/maxfona20" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (new tab)</span></a><a href="https://www.linkedin.com/in/maximilian-fona" target="_blank" rel="noopener noreferrer">LinkedIn ↗<span class="sr-only"> (new tab)</span></a><a href="Maximilian-Fona-Resume.pdf" download>Résumé ↓</a><a href="tel:+12247153708">(224) 715 3708 ↗</a></div></div></div></section>
-<div class="wrap"><details class="site-details" id="under-the-hood">
-  <summary><span class="status-dot" aria-hidden="true"></span><span class="mono">SITE FOOTPRINT / BUILT TO EXPLORE</span><span class="mono"><span class="footprint-summary-label">UNDER THE HOOD</span> <span class="footprint-indicator" aria-hidden="true"></span></span></summary>
-  <div class="site-detail-body footprint-body">
-    <section class="footprint-panel footprint-payload" aria-labelledby="footprint-title">
-        <p class="eyebrow">01 / WHAT SHIPS</p>
-        <h3 id="footprint-title">The homepage, weighed.</h3>
-        <p class="footprint-weight"><strong data-footprint-bytes="255630">249.6</strong><span>KiB raw <i aria-hidden="true">/</i> 22 files</span></p>
-        <div class="footprint-bar" aria-hidden="true"><span class="footprint-html" style="--footprint-weight:70542"></span><span class="footprint-css" style="--footprint-weight:80228"></span><span class="footprint-js" style="--footprint-weight:101685"></span><span class="footprint-icon" style="--footprint-weight:3175"></span></div>
-        <dl class="footprint-legend"><div data-kind="html" data-bytes="70542"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>68.9 KiB</dd></div><div data-kind="css" data-bytes="80228"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>78.3 KiB</dd></div><div data-kind="js" data-bytes="101685"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>13 files</small></dt><dd>99.3 KiB</dd></div><div data-kind="icon" data-bytes="3175"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Tab icon<small>1 file</small></dt><dd>3.1 KiB</dd></div></dl>
-        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 68.9 KiB.</p>
-        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé, project pages, SQLite engine, and weather responses load separately and aren’t included.</p>
-      </section>
-    <section class="footprint-panel footprint-network" aria-labelledby="footprint-network-title">
-      <p class="eyebrow">02 / NETWORK TRAIL</p>
-      <h3 id="footprint-network-title">When does it reach out?</h3>
-      <ol class="footprint-trail">
-        <li><strong>Open the page</strong><p>HTML, CSS, JavaScript, and the tab icon all come from this site. No remote fonts, frameworks, or bundled analytics scripts.</p></li>
-        <li><strong>Play with pixels</strong><p>The wireframe, image comparison, and code traces run in your browser. Flask responses are simulated. SQLite loads its engine from this site only when you run your first query.</p></li>
-        <li><strong>Ask for weather</strong><p>Fieldcast sends your city search to Open-Meteo and requests a forecast after you choose a match. It doesn’t request your device location.</p></li>
-      </ol>
-      <a class="text-link" href="api/projects.json">Read the project catalog JSON ↗</a>
-    </section>
-    <section class="footprint-panel footprint-runtime" aria-labelledby="footprint-runtime-title">
-      <div class="footprint-runtime-copy">
-        <p class="eyebrow">03 / THIS VISIT</p>
-        <h3 id="footprint-runtime-title">Watch the browser work.</h3>
-        <p>The wireframe pauses out of view or when the tab is hidden, so “Offscreen” or “Paused” down here is expected. These readings stay in this tab.</p>
-        <a class="text-link" href="https://github.com/maxfona20/portfolio-site" target="_blank" rel="noopener noreferrer">View portfolio source ↗<span class="sr-only"> (new tab)</span></a>
-      </div>
-      <dl class="metrics">
-        <div><dt>Canvas draw rate</dt><dd id="fps-metric">Idle</dd></div>
-        <div><dt>Layout shifts observed</dt><dd id="cls-metric">Not measured</dd></div>
-        <div><dt>Motion setting</dt><dd id="motion-metric">System preference</dd></div>
-      </dl>
-    </section>
-    <section class="footprint-panel footprint-audit" id="pagespeed-scorecard" aria-labelledby="pagespeed-title">
-  <div class="audit-head">
-    <div>
-      <p class="eyebrow">04 / INDEPENDENT LAB TEST</p>
-      <h3 id="pagespeed-title">PageSpeed Insights</h3>
-      <p>Google Lighthouse 13.7.0 tested the homepage on <time datetime="2026-12-12T07:54:54Z">December 12, 2026, at 2:54 a.m. EST</time>.</p>
-    </div>
-    <a class="text-link" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fmaxfona.me%2F">Run a fresh audit ↗</a>
-  </div>
-  <div class="audit-tables">
-    <table class="audit-table audit-scores">
-      <caption>Audit scores <span>out of 100</span></caption>
-      <thead><tr><th scope="col">Category</th><th scope="col">Mobile</th><th scope="col">Desktop</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Performance</th><td><strong>100</strong></td><td><strong>100</strong></td></tr>
-        <tr><th scope="row">Accessibility</th><td><strong>100</strong></td><td><strong>100</strong></td></tr>
-        <tr><th scope="row">Best practices</th><td><strong>100</strong></td><td><strong>100</strong></td></tr>
-        <tr><th scope="row">SEO</th><td><strong>100</strong></td><td><strong>100</strong></td></tr>
-      </tbody>
-    </table>
-    <table class="audit-table audit-metrics">
-      <caption>Page-load measurements</caption>
-      <thead><tr><th scope="col">Lab metric</th><th scope="col">Mobile</th><th scope="col">Desktop</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">First Contentful Paint</th><td>1.3 s</td><td>0.4 s</td></tr>
-        <tr><th scope="row">Largest Contentful Paint</th><td>1.3 s</td><td>0.4 s</td></tr>
-        <tr><th scope="row">Speed Index</th><td>1.4 s</td><td>0.5 s</td></tr>
-        <tr><th scope="row">Total Blocking Time</th><td>0 ms</td><td>0 ms</td></tr>
-        <tr><th scope="row">Cumulative Layout Shift</th><td>0</td><td>0</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="audit-note">This is a dated lab snapshot, not live visitor data. Google showed no real-user data for either profile. The accessibility score reflects automated checks, not a full accessibility review.</p>
-  <div class="audit-links">
-    <a class="text-link" href="https://pagespeed.web.dev/analysis/https-maxfona-me/6n2fcj2cv78q7wb73zgyk8?form_factor=mobile">View Google’s mobile report ↗</a>
-    <a class="text-link" href="https://pagespeed.web.dev/analysis/https-maxfona-me/6n2fcj2cv78q7wb73zgyk8?form_factor=desktop">View Google’s desktop report ↗</a>
+    <noscript>
+      <p class="fieldcast-meta">Enable JavaScript to search cities and request a live forecast.</p>
+    </noscript>
+    <p class="fieldcast-credit">
+      Weather and geocoding by
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+      . Location data from
+      <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a>
+      . Weather data under
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">
+        CC BY 4.0
+      </a>
+      .
+    </p>
   </div>
 </section>
 
+              </div>
+              <div
+                id="demo-pane-wallet-demo"
+                data-demo-panel="wallet-demo"
+                role="tabpanel"
+                aria-labelledby="demo-tab-wallet-demo"
+                tabindex="0"
+                hidden
+              >
+                <section id="wallet-demo" aria-labelledby="wallet-demo-title">
+                  <p class="eyebrow">SWIFTUI PROTOTYPE</p>
+                  <h2 id="wallet-demo-title">Simulated payments</h2>
+                  <p class="playground-description">
+                    A browser recreation of the payment flow from my SwiftUI prototype. No real account,
+                    funds, or network calls.
+                  </p>
+                  <div id="playground-wallet"></div>
+                  <noscript><p>Enable JavaScript to try the sample wallet.</p></noscript>
+                </section>
+              </div>
+              <div
+                id="demo-pane-notebook"
+                data-demo-panel="notebook"
+                role="tabpanel"
+                aria-labelledby="demo-tab-notebook"
+                tabindex="0"
+                hidden
+              >
+                <section class="notebook js-only" id="notebook" aria-labelledby="notebook-heading">
+  <div class="notebook-body">
+    <p class="eyebrow">LOCAL STORAGE DEMO</p>
+    <h2 id="notebook-heading">Local storage notebook</h2>
+    <p>
+      A small browser-storage demo. Add, edit, export, or remove your own project notes. They stay in this
+      browser and don’t change the portfolio above or publish anything. Export a backup before changing
+      browsers or clearing site data.
+    </p>
+    <p class="storage-note" id="storage-note" role="status"></p>
+    <div class="note-grid">
+      <form id="project-form" class="project-form" aria-describedby="form-error">
+        <div class="field">
+          <label for="pf-title">Project title (required)</label>
+          <input id="pf-title" name="projectTitle" maxlength="80" required autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="pf-desc">Description</label>
+          <textarea id="pf-desc" name="description" maxlength="500" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label for="pf-tags">Technologies</label>
+          <input id="pf-tags" name="tags" maxlength="200" autocomplete="off" aria-describedby="tag-hint" />
+          <small id="tag-hint">Comma-separated, up to 8 tags.</small>
+        </div>
+        <div class="field">
+          <label for="pf-link">Project URL (optional)</label>
+          <input
+            id="pf-link"
+            name="projectUrl"
+            type="url"
+            maxlength="1000"
+            placeholder="https://…"
+            autocomplete="off"
+            aria-describedby="url-hint"
+          />
+          <small id="url-hint">A complete http:// or https:// address.</small>
+        </div>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <div class="actions">
+          <button class="btn primary" type="submit" id="save-project">Add project</button>
+          <button class="btn" type="button" id="cancel-edit" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <div>
+        <div class="local-toolbar">
+          <span class="mono muted" id="local-count">0 saved projects</span>
+          <button class="btn small-btn" id="export-projects" type="button">Export JSON</button>
+        </div>
+        <ul class="local-list" id="local-list"></ul>
+        <p class="muted" id="local-empty">Your notebook is empty. Add a project to try it.</p>
+        <p id="notebook-status" class="notice" role="status" aria-live="polite"></p>
+        <button class="btn small-btn" type="button" id="undo-delete" hidden>Undo last deletion</button>
+      </div>
+    </div>
   </div>
-</details></div>
-<noscript><p class="wrap noscript">All project summaries, experience, contact links, and the résumé work without JavaScript. Enable it to try the sculpture, filters, case studies, and interactive lab.</p></noscript>
-</main>
-<footer class="wrap"><span class="brand-mark" aria-hidden="true">mf<i></i></span><span class="mono">© 2026 MAXIMILIAN FONA</span><div class="footer-tools"><button class="text-link js-only" id="motion-toggle" aria-pressed="false">Pause motion Ⅱ</button><a href="#home" class="text-link">Back to top ↑</a></div></footer>
-<div id="toast" role="status" aria-live="polite" class="toast"></div>
-<dialog id="project-dialog" aria-labelledby="project-dialog-title"><div class="dialog-top mono"><span id="case-context">PROJECT NOTES</span><button class="tool" data-close="project-dialog" aria-label="Close project details">×</button></div><div id="case-content"></div></dialog>
-<dialog id="command-dialog" aria-labelledby="command-heading"><div class="dialog-top"><h2 id="command-heading">Take a shortcut.</h2><button class="tool" data-close="command-dialog" aria-label="Close command menu">×</button></div><div class="dialog-body"><label class="sr-only" for="command-input">Search destinations and actions</label><input id="command-input" type="search" autocomplete="off" placeholder="Where do you want to go?" maxlength="100"><ul id="command-list" aria-label="Commands"></ul><p id="command-empty" hidden>No matching commands.</p></div><p class="command-hint mono">↑ ↓ MOVE &nbsp; ENTER SELECT &nbsp; ESC CLOSE</p></dialog>
-<script src="wallet.js"></script><script src="projects.js"></script><script src="script.js"></script><script src="sculpture.js"></script><script src="lab.js"></script><script src="notebook.js"></script><script src="arm-demo.js"></script><script src="fieldcast-demo.js"></script><script src="arm-trace.js"></script><script src="cpp-demo.js"></script><script src="algo-demo.js"></script><script src="sql-demo.js"></script>
-</body></html>
+</section>
+
+                <noscript><p>Enable JavaScript to try the local project notebook.</p></noscript>
+              </div>
+              <div
+                id="demo-pane-project-api"
+                data-demo-panel="project-api"
+                role="tabpanel"
+                aria-labelledby="demo-tab-project-api"
+                tabindex="0"
+                hidden
+              >
+                <section class="wrap experiments-api" id="project-api" aria-labelledby="project-api-heading">
+  <div>
+    <p class="eyebrow">FOR DEVELOPERS · PUBLIC JSON</p>
+    <h2 id="project-api-heading">Project catalog API</h2>
+    <p>
+      A read-only endpoint generated from this site’s project data. It returns titles, categories,
+      technologies, and case-study, demo, or source links where available. No key needed.
+    </p>
+    <a class="btn" href="api/projects.json">
+      Open project JSON
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="api-example">
+    <p class="mono">SAMPLE REQUEST</p>
+    <pre><code>GET /api/projects.json</code></pre>
+    <p class="mono">RESPONSE · APPLICATION/JSON</p>
+    <pre><code>{
+  "schema_version": 1,
+  "projects": [ … ]
+}</code></pre>
+  </div>
+</section>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section wrap" id="about" aria-labelledby="about-heading">
+        <div class="section-marker mono">
+          <span>02 / ABOUT</span>
+          <span>EDUCATION AND EXPERIENCE</span>
+        </div>
+        <div class="about-grid">
+          <div>
+            <h2 id="about-heading">Background and experience</h2>
+            <p>
+              I’m pursuing a B.S. in Computer Science at Michigan State, with a Cybersecurity concentration
+              and an Information Technology minor. My coursework covers data structures, computer
+              architecture, and software development. I’m interested in application security, backend
+              services, and enterprise IT.
+            </p>
+            <p>
+              I’m also looking for undergraduate research opportunities and graduate-level coursework in
+              computer science.
+            </p>
+            <div class="about-links">
+              <a class="text-link" href="Maximilian-Fona-Resume.pdf" download>Download résumé ↗</a>
+              <span class="mono">ENGLISH / ROMANIAN</span>
+            </div>
+          </div>
+          <div class="identity-card">
+            <div class="id-top mono">
+              <span>STUDENT PROFILE</span>
+              <span>MF — 2028</span>
+            </div>
+            <div class="id-art" aria-hidden="true">
+              <span>
+                m
+                <span>f</span>
+              </span>
+              <div class="id-orbit"></div>
+              <i class="id-star">✳</i>
+            </div>
+            <dl>
+              <div>
+                <dt>University</dt>
+                <dd>Michigan State</dd>
+              </div>
+              <div>
+                <dt>Degree</dt>
+                <dd>B.S. Computer Science</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>Cybersecurity + IT minor</dd>
+              </div>
+              <div>
+                <dt>Graduation</dt>
+                <dd>May 2028 / GPA 3.5</dd>
+              </div>
+            </dl>
+            <div class="id-bottom mono">
+              EAST LANSING, MI
+              <span>42.73° N / 84.48° W</span>
+            </div>
+          </div>
+        </div>
+        <div class="journey" id="experience">
+          <div class="journey-heading">
+            <p class="eyebrow">EXPERIENCE</p>
+            <h3>Work experience</h3>
+            <p>Software internships and other work experience.</p>
+          </div>
+          <div class="timeline">
+            <details open>
+              <summary>
+                <span class="timeline-date mono">JUL – OCT 2026</span>
+                <span>
+                  <strong>Manoo</strong>
+                  <small>Technical Intern / Remote</small>
+                </span>
+                <span class="detail-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="timeline-body">
+                <p>
+                  Contributed React features to a team-built rental marketplace, including listings, payments,
+                  and hub-based pickup and drop-off. I also implemented XP, levels, streaks, achievements, and
+                  leaderboards, and contributed to a carbon footprint tracker.
+                </p>
+                <div class="tags">
+                  <span class="tag">React</span>
+                  <span class="tag">UI/UX</span>
+                  <span class="tag">Team development</span>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <span class="timeline-date mono">MAY – AUG 2024</span>
+                <span>
+                  <strong>Sekady Capital</strong>
+                  <small>Website Developer Intern / Remote</small>
+                </span>
+                <span class="detail-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="timeline-body">
+                <p>
+                  Built a login system and landing page with HTML, CSS, and JavaScript. I worked with
+                  teammates on requirements and reviewed code for maintainability.
+                </p>
+                <div class="tags">
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">HTML/CSS</span>
+                  <span class="tag">Code review</span>
+                </div>
+              </div>
+            </details>
+            <details>
+              <summary>
+                <span class="timeline-date mono">SEP 2021 – AUG 2026</span>
+                <span>
+                  <strong>Chipy Café</strong>
+                  <small>Assistant Manager / Waiter / Busser · Lincolnshire, IL</small>
+                </span>
+                <span class="detail-plus" aria-hidden="true">+</span>
+              </summary>
+              <div class="timeline-body">
+                <p>Helped manage restaurant operations, coordinate service, and assist customers.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div class="toolkit" id="skills">
+          <div class="section-head">
+            <h3>Skills and certifications</h3>
+            <p>Choose a highlighted skill to find the projects behind it.</p>
+          </div>
+          <div class="toolkit-grid">
+            <div>
+              <p class="eyebrow">LANGUAGES & INTERFACES</p>
+              <div class="skill-cloud">
+                <a href="#work" data-tech="Python">Python</a>
+                <a href="#work" data-tech="React">React</a>
+                <a href="#work" data-tech="JavaScript">JavaScript</a>
+                <a href="#work" data-tech="SwiftUI">SwiftUI</a>
+                <span>TypeScript</span>
+                <span>C / C++</span>
+                <span>Java</span>
+                <span>Swift</span>
+                <span>HTML / CSS</span>
+                <span>SQL</span>
+                <a href="#work" data-tech="ARM64">ARM64 assembly</a>
+              </div>
+            </div>
+            <div>
+              <p class="eyebrow">SYSTEMS & SECURITY</p>
+              <div class="skill-cloud">
+                <a href="#work" data-tech="Docker">Docker</a>
+                <a href="#work" data-tech="Flask">Flask</a>
+                <a href="#work" data-tech="JWT">JWT authentication</a>
+                <a href="#work" data-tech="REST">REST APIs</a>
+                <span>Git</span>
+                <span>SQLite</span>
+                <span>Encryption fundamentals</span>
+                <span>Relational modeling</span>
+              </div>
+            </div>
+            <div class="learning">
+              <p class="eyebrow">CURRENTLY STUDYING</p>
+              <div>
+                <span>CompTIA Network+</span>
+                <small>TARGET: JAN 2027</small>
+              </div>
+              <div>
+                <span>CompTIA Security+</span>
+                <small>TARGET: JUN 2027</small>
+              </div>
+              <p>Building networking and security knowledge alongside my coursework.</p>
+            </div>
+          </div>
+          <div class="evidence-grid">
+            <div>
+              <h4>Data Structures &amp; Algorithms</h4>
+              <p>
+                Big-O time and space complexity, hash tables, red-black trees, dynamic programming, BFS, DFS,
+                Dijkstra’s algorithm, A* search, and minimum spanning trees.
+              </p>
+            </div>
+            <div>
+              <h4>Data &amp; spreadsheets</h4>
+              <p>
+                SQLite, SQL joins and indexing, ER diagrams, and relational modeling. Excel and Google Sheets:
+                formulas, sorting and filtering, charts, and formatting.
+              </p>
+            </div>
+            <div>
+              <h4>Development workflow</h4>
+              <p>
+                Git, GitHub, Codespaces, Visual Studio Code, Netlify, code reviews, and deployment
+                troubleshooting.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="contact-section" id="contact" aria-labelledby="contact-heading">
+        <div class="wrap">
+          <div class="section-marker mono">
+            <span>03 / CONTACT</span>
+            <span>EMAIL AND PROFESSIONAL LINKS</span>
+          </div>
+          <div class="contact-heading">
+            <h2 id="contact-heading">Contact</h2>
+            <a class="contact-arrow" href="mailto:maxfona20@gmail.com" aria-label="Email Maximilian Fona">
+              ↗
+            </a>
+          </div>
+          <div class="contact-bottom">
+            <div>
+              <p>
+                I’m looking for Summer 2027 cybersecurity and software engineering internships, and I’m open
+                to computer science research opportunities.
+              </p>
+              <div class="email-row">
+                <a href="mailto:maxfona20@gmail.com">maxfona20@gmail.com</a>
+                <button class="tool js-only" id="copy-email" aria-label="Copy email address">⧉</button>
+              </div>
+              <p id="copy-status" role="status" class="copy-status"></p>
+            </div>
+            <div class="social-links">
+              <a href="https://github.com/maxfona20" target="_blank" rel="noopener noreferrer">
+                GitHub ↗
+                <span class="sr-only">(new tab)</span>
+              </a>
+              <a href="https://www.linkedin.com/in/maximilian-fona" target="_blank" rel="noopener noreferrer">
+                LinkedIn ↗
+                <span class="sr-only">(new tab)</span>
+              </a>
+              <a href="Maximilian-Fona-Resume.pdf" download>Résumé ↓</a>
+              <a href="tel:+12247153708">(224) 715 3708 ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap">
+        <details class="site-details" id="under-the-hood">
+          <summary>
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="mono">PERFORMANCE AND IMPLEMENTATION</span>
+            <span class="mono">
+              <span class="footprint-summary-label">UNDER THE HOOD</span>
+              <span class="footprint-indicator" aria-hidden="true"></span>
+            </span>
+          </summary>
+          <div class="site-detail-body footprint-body">
+            <section class="footprint-panel footprint-payload" aria-labelledby="footprint-title">
+        <p class="eyebrow">01 / BUILD SIZE</p>
+        <h3 id="footprint-title">Homepage asset sizes</h3>
+        <p class="footprint-weight"><strong data-footprint-bytes="300191">293.2</strong><span>KiB raw <i aria-hidden="true">/</i> 22 files</span></p>
+        <div class="footprint-bar" aria-hidden="true"><span class="footprint-html" style="--footprint-weight:85829"></span><span class="footprint-css" style="--footprint-weight:97666"></span><span class="footprint-js" style="--footprint-weight:113521"></span><span class="footprint-icon" style="--footprint-weight:3175"></span></div>
+        <dl class="footprint-legend"><div data-kind="html" data-bytes="85829"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>83.8 KiB</dd></div><div data-kind="css" data-bytes="97666"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>95.4 KiB</dd></div><div data-kind="js" data-bytes="113521"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>13 files</small></dt><dd>110.9 KiB</dd></div><div data-kind="icon" data-bytes="3175"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Tab icon<small>1 file</small></dt><dd>3.1 KiB</dd></div></dl>
+        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 83.8 KiB.</p>
+        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé, project pages, SQLite engine, and weather responses load separately and aren’t included.</p>
+      </section>
+            <section class="footprint-panel footprint-network" aria-labelledby="footprint-network-title">
+              <p class="eyebrow">02 / NETWORK TRAIL</p>
+              <h3 id="footprint-network-title">Network requests</h3>
+              <ol class="footprint-trail">
+                <li>
+                  <strong>Open the page</strong>
+                  <p>
+                    HTML, CSS, JavaScript, and the tab icon all come from this site. No remote fonts,
+                    frameworks, or bundled analytics scripts.
+                  </p>
+                </li>
+                <li>
+                  <strong>Run a local demo</strong>
+                  <p>
+                    The wireframe, image comparison, and code traces run in your browser. Flask responses are
+                    simulated. SQLite loads its engine from this site only when you run your first query.
+                  </p>
+                </li>
+                <li>
+                  <strong>Search for weather</strong>
+                  <p>
+                    Fieldcast sends your city search to Open-Meteo and requests a forecast after you choose a
+                    match. It doesn’t request your device location.
+                  </p>
+                </li>
+              </ol>
+              <a class="text-link" href="api/projects.json">Read the project catalog JSON ↗</a>
+            </section>
+            <section class="footprint-panel footprint-runtime" aria-labelledby="footprint-runtime-title">
+              <div class="footprint-runtime-copy">
+                <p class="eyebrow">03 / THIS VISIT</p>
+                <h3 id="footprint-runtime-title">Runtime measurements</h3>
+                <p>
+                  The wireframe pauses out of view or when the tab is hidden, so “Offscreen” or “Paused” down
+                  here is expected. These readings stay in this tab.
+                </p>
+                <a
+                  class="text-link"
+                  href="https://github.com/maxfona20/portfolio-site"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View portfolio source ↗
+                  <span class="sr-only">(new tab)</span>
+                </a>
+              </div>
+              <dl class="metrics">
+                <div>
+                  <dt>Canvas draw rate</dt>
+                  <dd id="fps-metric">Idle</dd>
+                </div>
+                <div>
+                  <dt>Layout shifts observed</dt>
+                  <dd id="cls-metric">Not measured</dd>
+                </div>
+                <div>
+                  <dt>Motion setting</dt>
+                  <dd id="motion-metric">System preference</dd>
+                </div>
+              </dl>
+            </section>
+            <section class="footprint-panel footprint-audit" id="pagespeed-scorecard" aria-labelledby="pagespeed-title">
+  <div class="audit-head">
+    <div>
+      <p class="eyebrow">04 / PERFORMANCE AUDIT</p>
+      <h3 id="pagespeed-title">Lighthouse and PageSpeed Insights</h3>
+      <p>
+        Refactored build tested locally with Lighthouse 13.0.1 on
+        <time datetime="2026-12-22T23:06:07Z">December 22, 2026</time>
+        . The local static server used gzip compression; mobile and desktop used Lighthouse’s respective
+        presets.
+      </p>
+    </div>
+    <a class="text-link" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fmaxfona.me%2F">
+      Test the hosted site ↗
+    </a>
+  </div>
+  <div class="audit-tables">
+    <table class="audit-table audit-scores">
+      <caption>
+        Local audit scores
+        <span>out of 100</span>
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Category</th>
+          <th scope="col">Mobile</th>
+          <th scope="col">Desktop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Performance</th>
+          <td><strong>99</strong></td>
+          <td><strong>100</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Accessibility</th>
+          <td><strong>100</strong></td>
+          <td><strong>100</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">Best practices</th>
+          <td><strong>100</strong></td>
+          <td><strong>100</strong></td>
+        </tr>
+        <tr>
+          <th scope="row">SEO</th>
+          <td><strong>100</strong></td>
+          <td><strong>100</strong></td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="audit-table audit-metrics">
+      <caption>Local page-load measurements</caption>
+      <thead>
+        <tr>
+          <th scope="col">Lab metric</th>
+          <th scope="col">Mobile</th>
+          <th scope="col">Desktop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">First Contentful Paint</th>
+          <td>1.6 s</td>
+          <td>0.4 s</td>
+        </tr>
+        <tr>
+          <th scope="row">Largest Contentful Paint</th>
+          <td>1.6 s</td>
+          <td>0.4 s</td>
+        </tr>
+        <tr>
+          <th scope="row">Speed Index</th>
+          <td>1.6 s</td>
+          <td>0.4 s</td>
+        </tr>
+        <tr>
+          <th scope="row">Total Blocking Time</th>
+          <td>0 ms</td>
+          <td>0 ms</td>
+        </tr>
+        <tr>
+          <th scope="row">Cumulative Layout Shift</th>
+          <td>0</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="audit-note">
+    These are local lab measurements, not fresh hosted PageSpeed Insights or real-user data. Results depend on
+    hardware, connection and test conditions. Automated accessibility checks are not a full accessibility
+    audit.
+  </p>
+  <details>
+    <summary>Previous hosted PageSpeed Insights audit (December 12, 2026)</summary>
+    <p class="audit-note">
+      Google Lighthouse 13.7.0 reported 100/100 for performance, accessibility, best practices and SEO on
+      mobile and desktop. Largest Contentful Paint was 1.3 s on mobile and 0.4 s on desktop. This report
+      predates the refactor.
+    </p>
+    <div class="audit-links">
+      <a
+        class="text-link"
+        href="https://pagespeed.web.dev/analysis/https-maxfona-me/6n2fcj2cv78q7wb73zgyk8?form_factor=mobile"
+      >
+        Previous mobile report ↗
+      </a>
+      <a
+        class="text-link"
+        href="https://pagespeed.web.dev/analysis/https-maxfona-me/6n2fcj2cv78q7wb73zgyk8?form_factor=desktop"
+      >
+        Previous desktop report ↗
+      </a>
+    </div>
+  </details>
+</section>
+
+          </div>
+        </details>
+      </div>
+      <noscript>
+        <p class="wrap noscript">
+          All project summaries, experience, contact links, and the résumé work without JavaScript. Enable it
+          to try the sculpture, filters, case studies, and interactive lab.
+        </p>
+      </noscript>
+    </main>
+    <footer class="wrap">
+      <span class="brand-mark" aria-hidden="true">
+        mf
+        <i></i>
+      </span>
+      <span class="mono">© 2026 MAXIMILIAN FONA</span>
+      <div class="footer-tools">
+        <button class="text-link js-only" id="motion-toggle" aria-pressed="false">Pause motion Ⅱ</button>
+        <a href="#home" class="text-link">Back to top ↑</a>
+      </div>
+    </footer>
+    <div id="toast" role="status" aria-live="polite" class="toast"></div>
+    <dialog id="project-dialog" aria-labelledby="project-dialog-title">
+      <div class="dialog-top mono">
+        <span id="case-context">PROJECT NOTES</span>
+        <button class="tool" data-close="project-dialog" aria-label="Close project details">×</button>
+      </div>
+      <div id="case-content"></div>
+    </dialog>
+    <dialog id="command-dialog" aria-labelledby="command-heading">
+      <div class="dialog-top">
+        <h2 id="command-heading">Command menu</h2>
+        <button class="tool" data-close="command-dialog" aria-label="Close command menu">×</button>
+      </div>
+      <div class="dialog-body">
+        <label class="sr-only" for="command-input">Search destinations and actions</label>
+        <input
+          id="command-input"
+          type="search"
+          autocomplete="off"
+          placeholder="Search commands"
+          maxlength="100"
+        />
+        <ul id="command-list" aria-label="Commands"></ul>
+        <p id="command-empty" hidden>No matching commands.</p>
+      </div>
+      <p class="command-hint mono">↑ ↓ MOVE &nbsp; ENTER SELECT &nbsp; ESC CLOSE</p>
+    </dialog>
+    <script src="wallet.js"></script>
+    <script src="projects.js"></script>
+    <script src="script.js"></script>
+    <script src="sculpture.js"></script>
+    <script src="lab.js"></script>
+    <script src="notebook.js"></script>
+    <script src="arm-demo.js"></script>
+    <script src="fieldcast-demo.js"></script>
+    <script src="arm-trace.js"></script>
+    <script src="cpp-demo.js"></script>
+    <script src="algo-demo.js"></script>
+    <script src="sql-demo.js"></script>
+  </body>
+</html>

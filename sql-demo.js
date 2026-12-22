@@ -7,21 +7,24 @@
     filter: {
       statement: 'SELECT title, score\nFROM projects\nWHERE score >= :minimum\nORDER BY score DESC, title;',
       note: 'Filter the rows, then order the results by score. The score is a bound parameter, not concatenated into the SQL.',
-      hasParameter: true
+      hasParameter: true,
     },
     join: {
-      statement: 'SELECT p.title, t.label AS track, p.score\nFROM projects AS p\nJOIN tracks AS t ON t.id = p.track_id\nORDER BY t.label, p.title;',
-      note: 'Match each project’s track_id to the primary key in tracks. This brings the readable track name into the result.'
+      statement:
+        'SELECT p.title, t.label AS track, p.score\nFROM projects AS p\nJOIN tracks AS t ON t.id = p.track_id\nORDER BY t.label, p.title;',
+      note: 'Match each project’s track_id to the primary key in tracks. This brings the readable track name into the result.',
     },
     group: {
-      statement: 'SELECT t.label AS track, COUNT(p.id) AS projects,\n       ROUND(AVG(p.score), 1) AS average_score\nFROM tracks AS t\nLEFT JOIN projects AS p ON p.track_id = t.id\nGROUP BY t.id, t.label\nORDER BY projects DESC, track;',
-      note: 'Summarize projects by track. LEFT JOIN keeps empty tracks; COUNT(p.id) is zero there, and AVG returns NULL.'
+      statement:
+        'SELECT t.label AS track, COUNT(p.id) AS projects,\n       ROUND(AVG(p.score), 1) AS average_score\nFROM tracks AS t\nLEFT JOIN projects AS p ON p.track_id = t.id\nGROUP BY t.id, t.label\nORDER BY projects DESC, track;',
+      note: 'Summarize projects by track. LEFT JOIN keeps empty tracks; COUNT(p.id) is zero there, and AVG returns NULL.',
     },
     index: {
-      statement: 'EXPLAIN QUERY PLAN\nSELECT title FROM projects\nWHERE score >= :minimum\nORDER BY score DESC;',
+      statement:
+        'EXPLAIN QUERY PLAN\nSELECT title FROM projects\nWHERE score >= :minimum\nORDER BY score DESC;',
       note: 'Inspect how SQLite plans a lookup. SEARCH … USING INDEX means SQLite can use the score index rather than scan every project.',
-      hasParameter: true
-    }
+      hasParameter: true,
+    },
   };
 
   const seed = `CREATE TABLE tracks (id INTEGER PRIMARY KEY, label TEXT NOT NULL);
@@ -59,8 +62,12 @@ PRAGMA query_only = ON;`;
     return new Promise((resolve, reject) => {
       const script = document.createElement('script');
       script.src = new URL('vendor/sqlite-loader.js', document.baseURI).href;
-      script.onload = () => typeof window.initSqlJs === 'function' ? resolve() : reject(new Error('SQLite loader unavailable'));
-      script.onerror = () => { script.remove(); reject(new Error('SQLite loader unavailable')); };
+      script.onload = () =>
+        typeof window.initSqlJs === 'function' ? resolve() : reject(new Error('SQLite loader unavailable'));
+      script.onerror = () => {
+        script.remove();
+        reject(new Error('SQLite loader unavailable'));
+      };
       document.head.append(script);
     });
   }
@@ -70,17 +77,24 @@ PRAGMA query_only = ON;`;
       loading = (async () => {
         const [response] = await Promise.all([
           fetch(new URL('vendor/sqlite.wasm.gz', document.baseURI), { credentials: 'same-origin' }),
-          loadLoader()
+          loadLoader(),
         ]);
         if (!response.ok || !response.body) throw new Error('SQLite binary unavailable');
         const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
         const wasmBinary = new Uint8Array(await new Response(stream).arrayBuffer());
         const SQL = await window.initSqlJs({ wasmBinary });
         const db = new SQL.Database();
-        try { db.run(seed); }
-        catch (error) { db.close(); throw error; }
+        try {
+          db.run(seed);
+        } catch (error) {
+          db.close();
+          throw error;
+        }
         return db;
-      })().catch(error => { loading = null; throw error; });
+      })().catch((error) => {
+        loading = null;
+        throw error;
+      });
     }
     return loading;
   }
@@ -132,11 +146,13 @@ PRAGMA query_only = ON;`;
     const preset = presets[select.value];
     if (!preset) return;
     if (location.protocol === 'file:') {
-      status.textContent = 'SQLite is unavailable in the standalone file. Open the hosted site to run this query.';
+      status.textContent =
+        'SQLite is unavailable in the standalone file. Open the hosted site to run this query.';
       return;
     }
     if (typeof WebAssembly === 'undefined' || typeof DecompressionStream !== 'function') {
-      status.textContent = 'This browser cannot load the local SQLite engine. The SQL example is still available above.';
+      status.textContent =
+        'This browser cannot load the local SQLite engine. The SQL example is still available above.';
       return;
     }
     const params = preset.hasParameter ? { ':minimum': Number(minimum.value) } : undefined;
@@ -156,10 +172,16 @@ PRAGMA query_only = ON;`;
         const rows = [];
         while (query.step()) rows.push(query.get());
         if (rows.length) drawTable(columns, rows);
-        status.textContent = rows.length ? `SQLite returned ${rows.length} row${rows.length === 1 ? '' : 's'}.` : 'SQLite returned no matching rows. Try another minimum score.';
-      } finally { query.free(); }
+        status.textContent = rows.length
+          ? `SQLite returned ${rows.length} row${rows.length === 1 ? '' : 's'}.`
+          : 'SQLite returned no matching rows. Try another minimum score.';
+      } finally {
+        query.free();
+      }
     } catch {
-      if (id === request) status.textContent = 'Could not run SQLite. Check your connection and try again; no sample results were substituted.';
+      if (id === request)
+        status.textContent =
+          'Could not run SQLite. Check your connection and try again; no sample results were substituted.';
     } finally {
       busy = false;
       run.disabled = false;

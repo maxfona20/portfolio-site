@@ -1,8 +1,12 @@
 <section class="arm-trace" id="arm64-trace" aria-labelledby="arm-trace-title">
   <header class="arm-trace__header">
     <p class="eyebrow">CSE 320 / REGISTER LAB</p>
-    <h2 id="arm-trace-title">Step through an array update.</h2>
-    <p>Follow one ARM64 instruction at a time to see how <code>values[1] += 5</code> changes registers and memory.</p>
+    <h2 id="arm-trace-title">ARM64 register and memory trace</h2>
+    <p>
+      Follow one ARM64 instruction at a time to see how
+      <code>values[1] += 5</code>
+      changes registers and memory.
+    </p>
   </header>
   <div class="arm-trace__panel" data-trace-panel hidden>
     <div class="arm-trace__body">
@@ -19,19 +23,56 @@
         <table class="arm-trace__table">
           <caption>Register values</caption>
           <tbody>
-            <tr><th scope="row"><code>X0</code></th><td>0x1000</td><td>Array address</td></tr>
-            <tr data-trace-register="w1"><th scope="row"><code>W1</code></th><td data-trace-value>0</td><td>Element index</td></tr>
-            <tr data-trace-register="w2"><th scope="row"><code>W2</code></th><td data-trace-value>0</td><td>Loaded value</td></tr>
-            <tr data-trace-register="w3"><th scope="row"><code>W3</code></th><td data-trace-value>0</td><td>Updated value</td></tr>
+            <tr>
+              <th scope="row"><code>X0</code></th>
+              <td>0x1000</td>
+              <td>Array address</td>
+            </tr>
+            <tr data-trace-register="w1">
+              <th scope="row"><code>W1</code></th>
+              <td data-trace-value>0</td>
+              <td>Element index</td>
+            </tr>
+            <tr data-trace-register="w2">
+              <th scope="row"><code>W2</code></th>
+              <td data-trace-value>0</td>
+              <td>Loaded value</td>
+            </tr>
+            <tr data-trace-register="w3">
+              <th scope="row"><code>W3</code></th>
+              <td data-trace-value>0</td>
+              <td>Updated value</td>
+            </tr>
           </tbody>
         </table>
         <table class="arm-trace__table">
-          <caption>Memory: <code>values</code></caption>
-          <thead><tr><th scope="col">Address</th><th scope="col">Index</th><th scope="col">Value</th></tr></thead>
+          <caption>
+            Memory:
+            <code>values</code>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Address</th>
+              <th scope="col">Index</th>
+              <th scope="col">Value</th>
+            </tr>
+          </thead>
           <tbody>
-            <tr><th scope="row"><code>0x1000</code></th><td>0</td><td>12</td></tr>
-            <tr data-trace-memory><th scope="row"><code>0x1004</code></th><td>1</td><td data-trace-value>27</td></tr>
-            <tr><th scope="row"><code>0x1008</code></th><td>2</td><td>41</td></tr>
+            <tr>
+              <th scope="row"><code>0x1000</code></th>
+              <td>0</td>
+              <td>12</td>
+            </tr>
+            <tr data-trace-memory>
+              <th scope="row"><code>0x1004</code></th>
+              <td>1</td>
+              <td data-trace-value>27</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>0x1008</code></th>
+              <td>2</td>
+              <td>41</td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -46,6 +87,22 @@
       <button class="text-link" type="button" data-trace-action="reset">Reset</button>
     </div>
   </div>
-  <p class="arm-trace__note">This browser visualization models a fixed example. It does not execute ARM64 machine code. <code>X</code> registers hold 64 bits; <code>W</code> names the low 32 bits of the same register. Writing to <code>W</code> clears the corresponding <code>X</code> register’s high 32 bits.</p>
-  <noscript><p>The step-through requires JavaScript. The code loads the second element at address <code>0x1004</code>, adds 5 to the starting value of 27, and stores 32 at the same address.</p></noscript>
+  <p class="arm-trace__note">
+    This browser visualization models a fixed example. It does not execute ARM64 machine code.
+    <code>X</code>
+    registers hold 64 bits;
+    <code>W</code>
+    names the low 32 bits of the same register. Writing to
+    <code>W</code>
+    clears the corresponding
+    <code>X</code>
+    register’s high 32 bits.
+  </p>
+  <noscript>
+    <p>
+      The step-through requires JavaScript. The code loads the second element at address
+      <code>0x1004</code>
+      , adds 5 to the starting value of 27, and stores 32 at the same address.
+    </p>
+  </noscript>
 </section>
