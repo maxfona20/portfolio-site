@@ -56,13 +56,19 @@ function renderCase(project, detail, art, brandMark) {
   <link rel="canonical" href="${url}">
   <meta property="og:type" content="article"><meta property="og:title" content="${name} | Maximilian Fona">
   <meta property="og:description" content="${description}"><meta property="og:url" content="${url}">
-  <link rel="icon" type="image/png" href="/favicon-mf.png">
+  <link rel="icon" type="image/x-icon" sizes="any" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon-mf-v3.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon-mf-v3.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="mask-icon" color="#365917" href="/favicon-mask.svg">
+  <meta property="og:image" content="https://maxfona.me/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
   <script src="/preferences.js"></script><link rel="stylesheet" href="/styles.css">
 </head>
 <body class="case-page">
   <a class="skip" href="#main">Skip to content</a>
   <header class="top"><div class="topbar wrap case-top">
-    <a href="/" class="brand">${brandMark}<span>MAXIMILIAN FONA<small>DEVELOPER &amp; CS STUDENT</small><span class="sr-only"> Home</span></span></a>
+    <a href="/" class="brand">${brandMark}<span>MAXIMILIAN FONA<small>CS STUDENT · IT MINOR</small><span class="sr-only"> Home</span></span></a>
     <a class="text-link" href="/#work">← All projects</a>
   </div></header>
   <main class="wrap case-page-wrap" id="main" tabindex="-1">
@@ -77,12 +83,12 @@ function renderCase(project, detail, art, brandMark) {
     </div>
     <p class="case-visual-note mono">${project.id === 'flask' ? 'SYSTEM DIAGRAM' : project.id === 'manoo' ? 'UI PROTOTYPE' : 'PROJECT OVERVIEW'}</p>
     <div class="case-page-grid">
-      <section class="case-page-panel" aria-labelledby="contribution"><h2 id="contribution">What I built</h2><ul>${project.bullets.map((b) => `<li>${safe(b)}</li>`).join('')}</ul></section>
+      <section class="case-page-panel" aria-labelledby="contribution"><h2 id="contribution">My contributions</h2><ul>${project.bullets.map((b) => `<li>${safe(b)}</li>`).join('')}</ul></section>
       <section class="case-page-panel" aria-labelledby="decision"><h2 id="decision">Implementation</h2><p>${safe(detail.decision)}</p></section>
     </div>
     <div class="case-page-grid case-bottom-grid">
       <section class="case-page-panel" aria-labelledby="walkthrough"><h2 id="walkthrough">Demo and testing</h2><p>${safe(detail.walkthrough)}</p></section>
-      <section class="case-page-panel" aria-labelledby="project-flow"><h2 id="project-flow">Request or user flow</h2><ol class="case-flow">${detail.flow.map((step) => `<li>${safe(step)}</li>`).join('')}</ol></section>
+      <section class="case-page-panel" aria-labelledby="project-flow"><h2 id="project-flow">How it works</h2><ol class="case-flow">${detail.flow.map((step) => `<li>${safe(step)}</li>`).join('')}</ol></section>
     </div>
     <nav class="case-links" aria-label="More case studies">${Object.keys(notes)
       .filter((id) => id !== project.id)

@@ -7,19 +7,28 @@
     <meta name="theme-color" content="#10120f" />
     <meta
       name="description"
-      content="Maximilian Fona, Michigan State computer science student (May 2028) focused on cybersecurity and software engineering. Explore my projects and technical labs. Seeking Summer 2027 internships and undergraduate research."
+      content="Maximilian Fona is an MSU computer science student (May 2028) with an IT minor and cybersecurity concentration, seeking Summer 2027 internships in IT, cybersecurity and software development."
     />
-    <link rel="icon" type="image/png" href="favicon-mf.png" />
+    <link rel="icon" type="image/x-icon" sizes="any" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon-mf-v3.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="favicon-mf-v3.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="mask-icon" color="#365917" href="favicon-mask.svg" />
     <link rel="canonical" href="https://maxfona.me/" />
     <link rel="alternate" type="application/json" title="Project catalog" href="api/projects.json" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Maximilian Fona | Computer Science &amp; Cybersecurity" />
+    <meta property="og:title" content="Maximilian Fona | IT, Cybersecurity &amp; Software Development" />
     <meta
       property="og:description"
-      content="Maximilian Fona, Michigan State computer science student (May 2028) focused on cybersecurity and software engineering. Explore my projects and technical labs. Seeking Summer 2027 internships and undergraduate research."
+      content="Maximilian Fona is an MSU computer science student (May 2028) with an IT minor and cybersecurity concentration, seeking Summer 2027 internships in IT, cybersecurity and software development."
     />
     <meta property="og:url" content="https://maxfona.me/" />
-    <title>Maximilian Fona | Computer Science &amp; Cybersecurity</title>
+    <meta property="og:image" content="https://maxfona.me/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Maximilian Fona — IT, cybersecurity and software development. Seeking Summer 2027 internships." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>Maximilian Fona | IT, Cybersecurity &amp; Software Development</title>
     <script src="preferences.js"></script>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="arm-demo.css" />
@@ -43,7 +52,7 @@
 </svg>
           <span>
             MAXIMILIAN FONA
-            <small>DEVELOPER &amp; CS STUDENT</small>
+            <small>CS STUDENT · IT MINOR</small>
             <span class="sr-only">Home</span>
           </span>
         </a>
@@ -87,32 +96,32 @@
         <div class="hero-meta mono">
           <span>
             <i class="status-dot"></i>
-            OPEN TO INTERNSHIPS &amp; RESEARCH
+            SEEKING SUMMER 2027 INTERNSHIPS
           </span>
-          <span class="edition">PERSONAL PORTFOLIO / 2026</span>
+          <span class="edition">MAY 2028 GRADUATION</span>
         </div>
         <div class="hero-grid">
           <div class="hero-copy">
             <p class="eyebrow">
-              MICHIGAN STATE CS ’28
+              MICHIGAN STATE UNIVERSITY
               <span aria-hidden="true">·</span>
-              CYBERSECURITY
+              COMPUTER SCIENCE ’28
             </p>
-            <h1 id="hero-heading">Software engineering and cybersecurity</h1>
+            <h1 id="hero-heading">IT, cybersecurity and software development</h1>
             <div class="hero-intro">
               <div>
                 <p>
-                  I’m a computer science student at Michigan State. My projects focus on web development,
-                  APIs, systems programming, and security. I’m seeking Summer 2027 internships and undergraduate
-                  research opportunities.
+                  I’m a Michigan State computer science student with an IT minor and a cybersecurity concentration.
+                  My experience includes React development, containerized Flask services, and ARM64 systems coursework.
                 </p>
+                <p class="hero-research">Also seeking undergraduate computer science research opportunities.</p>
                 <div class="actions">
                   <a class="btn primary" href="#experiments">
                     View projects
                     <span aria-hidden="true">↗</span>
                   </a>
                   <a
-                    class="text-link"
+                    class="btn resume-link"
                     href="Maximilian-Fona-Resume.pdf"
                     download="Maximilian-Fona-Resume.pdf"
                   >
@@ -154,12 +163,8 @@
           </div>
         </div>
         <div class="hero-foot mono">
-          <span>
-            MICHIGAN STATE UNIVERSITY
-            <span class="muted">/</span>
-            CLASS OF 2028
-          </span>
           <span>BASED IN ILLINOIS + MICHIGAN</span>
+          <a href="#experience">WORK EXPERIENCE <span aria-hidden="true">↓</span></a>
           <a href="#technical">
             TRY THE TECHNICAL DEMOS
             <span aria-hidden="true">↓</span>
@@ -173,7 +178,7 @@
         </div>
         <div class="section-head">
           <h2 id="playground-heading">Projects and technical labs</h2>
-          <p>Browse project case studies in Exploration, or use Technical to try one lab at a time.</p>
+          <p>Browse internship work, coursework and personal projects, or test the underlying concepts in Technical.</p>
         </div>
         <div class="playground-card">
           <div class="playground-view-tabs js-only" role="tablist" aria-label="Playground views">
@@ -203,12 +208,8 @@
           </div>
           <div class="playground-view exploration-view" data-playground-view="exploration" id="exploration">
             <section class="exploration-work" id="work" aria-labelledby="work-heading">
-              <div class="section-head exploration-intro">
-                <div>
-                  <p class="eyebrow">01 / EXPLORATION</p>
-                  <h2 id="work-heading">Project catalog</h2>
-                </div>
-                <p>Browse the full catalog, open a case study, or jump into a project demo.</p>
+              <div class="exploration-intro">
+                <h3 id="work-heading">Project catalog</h3>
               </div>
               <div class="project-toolbar js-only">
                 <div class="filters" role="group" aria-label="Filter projects">
@@ -244,112 +245,136 @@
                 </button>
               </div>
               <div class="project-grid" id="project-grid"><article id="flask-case" class="project-card" data-project="flask" data-accent="blue" aria-labelledby="title-flask">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>CSE 380 · Michigan State</span><span>systems</span></div>
+        <div class="project-title-row"><h3 id="title-flask">Dockerized Flask microservices</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ 01 ]</div>
       <button class="bookmark js-only" data-save="flask" aria-pressed="false" aria-label="Save Dockerized Flask microservices">◇</button>
       <div class="art-container" aria-hidden="true"><div class="flow-preview"><div class="mini-top">GET /api/documents</div><div class="flow-client">JWT / AUTH</div><div class="flow-stem"></div><div class="flow-branches"><span>users.py</span><span>docs.py</span><span>search.py</span></div><div class="flow-base">DOCKER CONTAINERS / CONNECTED SERVICES</div></div></div>
       <div class="preview-note"><span>SYSTEM DIAGRAM</span><span>SYSTEMS</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>CSE 380 · Michigan State</span><span>systems</span></div>
-      <div class="project-title-row"><h3 id="title-flask">Dockerized Flask microservices</h3></div><p>A containerized application with separate services for users, documents, full-text search, and logging.</p>
+      <p>Containerized Python services for users, documents, full-text search, and request logging, with JWT authentication.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Docker</span><span class="tag">REST APIs</span><span class="tag">JWT</span></div>
       <div class="project-actions"><a class="project-action project-action-primary" href="case-studies/flask/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Dockerized Flask microservices</span></a><a class="project-action" href="#lab">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for Dockerized Flask microservices</span></a><button class="project-action js-only" data-case="flask" type="button">Quick view<span class="sr-only"> of Dockerized Flask microservices</span></button></div>
       <details class="project-details"><summary>My contribution</summary><ul><li>Containerized Flask services and connected them through Docker networking.</li><li>Implemented JWT authentication and REST communication between services.</li><li>Exposed REST endpoints for user management, document handling, and full-text search.</li><li>Added a dedicated logging service to keep a record of application requests.</li></ul></details>
     </div>
   </article>
 <article class="project-card" data-project="manoo" data-accent="mint" aria-labelledby="title-manoo">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>Technical internship · Team project</span><span>web</span></div>
+        <div class="project-title-row"><h3 id="title-manoo">Manoo rental marketplace</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ 02 ]</div>
       <button class="bookmark js-only" data-save="manoo" aria-pressed="false" aria-label="Save Manoo rental marketplace">◇</button>
       <div class="art-container" aria-hidden="true"><div class="mock-window"><div class="mock-window-top"><b>manoo.</b><span>Rental marketplace</span></div><div class="mock-window-body"><strong>Browse rentals</strong><small>Available nearby</small><div class="rental-items"><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="11" width="31" height="21" rx="3"/><path d="M13 11l3-6h12l3 6"/><circle cx="22" cy="21" r="7"/></svg></div><span>Camera listing</span><small>Camera</small></div><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 9h23v13H16l-2 13H7l3-17H5V11h3z"/><path d="M31 12h11m-11 7h9M11 9V5h13v4"/></svg></div><span>Drill listing</span><small>Power drill</small></div><div><div class="rental-icon"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="11" y="3" width="24" height="34" rx="3"/><circle cx="23" cy="12" r="4"/><circle cx="23" cy="26" r="6"/></svg></div><span>Speaker listing</span><small>Speaker</small></div></div></div></div></div>
       <div class="preview-note"><span>UI PROTOTYPE</span><span>WEB</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>Technical internship · Team project</span><span>web</span></div>
-      <div class="project-title-row"><h3 id="title-manoo">Manoo rental marketplace</h3></div><p>A rental marketplace that connects neighbors through item listings, payments, and local pickup hubs.</p>
+      <p>React internship work on a neighborhood rental marketplace, including listings, payments, local pickup and return flows.</p>
       <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">UI/UX</span><span class="tag">Gamification</span></div>
       <div class="project-actions"><a class="project-action project-action-primary" href="case-studies/manoo/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Manoo rental marketplace</span></a><button class="project-action js-only" data-case="manoo" type="button">Quick view<span class="sr-only"> of Manoo rental marketplace</span></button></div>
-      <details class="project-details"><summary>My contribution</summary><ul><li>Built marketplace features with the team, including listings, in-app payments, and hub pickup and dropoff.</li><li>Implemented XP, levels, streaks, achievements, and leaderboards.</li><li>Refined the component design system, branding, and interactive features using stakeholder feedback.</li><li>Contributed to carbon footprint tracking that measures and visualizes users’ environmental impact.</li></ul></details>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Built marketplace features with the team, including listings, in-app payments, and hub pickup and dropoff.</li><li>Implemented XP, levels, streaks, achievements, and leaderboards.</li><li>Refined the component design system, branding, and interactive features using stakeholder feedback.</li><li>Contributed to a tracker that visualizes estimated environmental impact.</li></ul></details>
     </div>
   </article>
 <article class="project-card" data-project="fieldcast" data-accent="blue" aria-labelledby="title-fieldcast">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>Web development coursework</span><span>web</span></div>
+        <div class="project-title-row"><h3 id="title-fieldcast">Fieldcast Weather Atlas</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ 03 ]</div>
       <button class="bookmark js-only" data-save="fieldcast" aria-pressed="false" aria-label="Save Fieldcast Weather Atlas">◇</button>
       <div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Weather dashboard</span><ol><li>CITY SEARCH</li><li>5-DAY FORECAST</li><li>COUNTRY CONTEXT</li></ol></div></div>
       <div class="preview-note"><span>PROJECT OVERVIEW</span><span>WEB</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>Web development coursework</span><span>web</span></div>
-      <div class="project-title-row"><h3 id="title-fieldcast">Fieldcast Weather Atlas</h3></div><p>A responsive weather dashboard with city search, five-day forecasts, and country context.</p>
+      <p>A responsive weather dashboard with city search, five-day forecasts, and country context.</p>
       <div class="tags"><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Responsive design</span></div>
       <div class="project-actions"><a class="project-action project-action-primary" href="case-studies/fieldcast/">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for Fieldcast Weather Atlas</span></a><a class="project-action" href="#fieldcast-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for Fieldcast Weather Atlas</span></a><button class="project-action js-only" data-case="fieldcast" type="button">Quick view<span class="sr-only"> of Fieldcast Weather Atlas</span></button><a class="project-action" href="https://github.com/maxfona20/field-cast-lab11.5" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Fieldcast Weather Atlas (new tab)</span></a></div>
       <details class="project-details"><summary>My contribution</summary><ul><li>Combined Open-Meteo city search and forecasts with country data from the World Bank API.</li><li>Added keyboard-driven city search, labels to distinguish cities with the same name, and Celsius and Fahrenheit views.</li></ul></details>
     </div>
   </article>
 <article class="project-card" data-project="arm64" data-accent="mint" aria-labelledby="title-arm64">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>CSE 320 · Michigan State</span><span>systems</span></div>
+        <div class="project-title-row"><h3 id="title-arm64">ARM64 image processing and puzzles</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ 04 ]</div>
       <button class="bookmark js-only" data-save="arm64" aria-pressed="false" aria-label="Save ARM64 image processing and puzzles">◇</button>
       <div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Systems coursework</span><ol><li>C INTERFACE</li><li>ARM64 ROUTINES</li><li>PIXELS &amp; GRID STATE</li></ol></div></div>
       <div class="preview-note"><span>SYSTEM DIAGRAM</span><span>SYSTEMS</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>CSE 320 · Michigan State</span><span>systems</span></div>
-      <div class="project-title-row"><h3 id="title-arm64">ARM64 image processing and puzzles</h3></div><p>Assembly routines behind image transformations and an interactive grid puzzle.</p>
+      <p>ARM64 assembly and C interfaces for image processing and a grid puzzle, with output checked on Linux.</p>
       <div class="tags"><span class="tag">ARM64 assembly</span><span class="tag">C</span><span class="tag">Linux</span></div>
       <div class="project-actions"><a class="project-action project-action-primary" href="#arm64-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for ARM64 image processing and puzzles</span></a><button class="project-action js-only" data-case="arm64" type="button">Quick view<span class="sr-only"> of ARM64 image processing and puzzles</span></button></div>
       <details class="project-details"><summary>My contribution</summary><ul><li>Used ARM64 assembly and C interfaces for image allocation, pixel access, grayscale, and 8-by-8 pixelation.</li><li>Built programs on Linux and checked generated PNGs.</li><li>Tested an assembly-backed grid puzzle for board rendering, cell validation, and win detection.</li></ul></details>
     </div>
   </article>
 <article class="project-card" data-project="portfolio" data-accent="mint" aria-labelledby="title-portfolio">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>Independent project · Public website</span><span>web</span></div>
+        <div class="project-title-row"><h3 id="title-portfolio">Maxfona.me portfolio</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ 05 ]</div>
       <button class="bookmark js-only" data-save="portfolio" aria-pressed="false" aria-label="Save Maxfona.me portfolio">◇</button>
       <div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Project and systems portfolio</span><ol><li>EXPLORATION / PROJECTS</li><li>TECHNICAL / LIVE DEMOS</li><li>PUBLIC JSON CATALOG</li></ol></div></div>
       <div class="preview-note"><span>PROJECT OVERVIEW</span><span>WEB</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>Independent project · Public website</span><span>web</span></div>
-      <div class="project-title-row"><h3 id="title-portfolio">Maxfona.me portfolio</h3></div><p>A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.</p>
+      <p>A framework-free portfolio with shareable case studies, browser demos, and a public JSON project catalog.</p>
       <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Netlify</span></div>
       <div class="project-actions"><button class="project-action js-only project-action-primary" data-case="portfolio" type="button">Quick view<span class="sr-only"> of Maxfona.me portfolio</span></button><a class="project-action" href="https://github.com/maxfona20/portfolio-site" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Maxfona.me portfolio (new tab)</span></a></div>
-      <details class="project-details"><summary>My contribution</summary><ul><li>Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.</li><li>Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.</li><li>Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API.</li></ul></details>
+      <details class="project-details"><summary>My contribution</summary><ul><li>Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.</li><li>Organized project cards, case studies, keyboard navigation and interactive technical demos.</li><li>Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API.</li></ul></details>
     </div>
   </article>
 <article class="project-card" data-project="venmo" data-accent="lilac" aria-labelledby="title-venmo">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>Independent project · iOS prototype</span><span>mobile</span></div>
+        <div class="project-title-row"><h3 id="title-venmo">Mock Venmo app</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ 06 ]</div>
       <button class="bookmark js-only" data-save="venmo" aria-pressed="false" aria-label="Save Mock Venmo app">◇</button>
       <div class="art-container" aria-hidden="true"><span class="phone-caption">INTERFACE / STATE / INTERACTION</span><div class="phone-preview"><div class="phone-notch"></div><small>Sample balance</small><strong>$125.00</strong><div class="phone-buttons"><span>Pay ↗</span><span>Request ↓</span></div><small>Sample activity</small><div class="phone-row"><i>A</i><span>Alex</span><span>− $12</span></div><div class="phone-row"><i>J</i><span>Jamie</span><span>+ $24</span></div><div class="phone-row"><i>S</i><span>Sam</span><span>− $8</span></div></div></div>
       <div class="preview-note"><span>UI PROTOTYPE</span><span>SIMULATED PAYMENTS</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>Independent project · iOS prototype</span><span>mobile</span></div>
-      <div class="project-title-row"><h3 id="title-venmo">Mock Venmo app</h3></div><p>A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.</p>
+      <p>A SwiftUI interface prototype with simulated payment flows, transaction history, and user profiles.</p>
       <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">State management</span><span class="tag">Accessibility</span></div>
       <div class="project-actions"><a class="project-action project-action-primary" href="#wallet-demo">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for Mock Venmo app</span></a><button class="project-action js-only" data-case="venmo" type="button">Quick view<span class="sr-only"> of Mock Venmo app</span></button></div>
       <details class="project-details"><summary>My contribution</summary><ul><li>Recreated payment transfer flows, transaction history, and profile screens with clear navigation.</li><li>Built custom components and animations with attention to visual hierarchy and responsive layouts.</li><li>Practiced state management, accessibility, and user flow design.</li><li>Kept payments simulated as part of a front-end learning project.</li></ul></details>
     </div>
   </article>
 <article class="project-card" data-project="learning" data-accent="lilac" aria-labelledby="title-learning">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>Web development coursework · Independent prototype</span><span>web</span></div>
+        <div class="project-title-row"><h3 id="title-learning">Learning dashboard prototype</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ 07 ]</div>
-      <button class="bookmark js-only" data-save="learning" aria-pressed="false" aria-label="Save Google Study learning dashboard">◇</button>
+      <button class="bookmark js-only" data-save="learning" aria-pressed="false" aria-label="Save Learning dashboard prototype">◇</button>
       <div class="art-container" aria-hidden="true"><div class="evidence-art"><span class="mono">Learning dashboard concept</span><ol><li>LEARNING ACTIVITIES</li><li>TOPIC FILTERS</li><li>SAVED PROGRESS</li></ol></div></div>
       <div class="preview-note"><span>PROJECT OVERVIEW</span><span>WEB</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>Web development coursework · Independent prototype</span><span>web</span></div>
-      <div class="project-title-row"><h3 id="title-learning">Google Study learning dashboard</h3></div><p>A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.</p>
+      <p>A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.</p>
       <div class="tags"><span class="tag">Bootstrap</span><span class="tag">JavaScript</span><span class="tag">Local storage</span></div>
-      <div class="project-actions"><button class="project-action js-only project-action-primary" data-case="learning" type="button">Quick view<span class="sr-only"> of Google Study learning dashboard</span></button><a class="project-action" href="https://github.com/maxfona20/framework-challenge" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Google Study learning dashboard (new tab)</span></a></div>
+      <div class="project-actions"><button class="project-action js-only project-action-primary" data-case="learning" type="button">Quick view<span class="sr-only"> of Learning dashboard prototype</span></button><a class="project-action" href="https://github.com/maxfona20/framework-challenge" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for Learning dashboard prototype (new tab)</span></a></div>
       <details class="project-details"><summary>My contribution</summary><ul><li>Built six learning activities and added filters to make them easier to find.</li><li>Used browser local storage to retain saved sessions and completion progress between visits.</li></ul></details>
     </div>
   </article>
 <article class="project-card" data-project="ai" data-accent="amber" aria-labelledby="title-ai">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>Independent project · Founder and manager</span><span>creative</span></div>
+        <div class="project-title-row"><h3 id="title-ai">AI media production</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ 08 ]</div>
       <button class="bookmark js-only" data-save="ai" aria-pressed="false" aria-label="Save AI media production">◇</button>
       <div class="art-container" aria-hidden="true"><div class="creative-preview"><div class="creative-orbit"></div><div class="creative-number">40K<span>+</span></div><div class="creative-caption">INSTAGRAM FOLLOWERS</div><div class="creative-steps"><span>IDEA</span><i>→</i><span>GENERATE</span><i>→</i><span>PUBLISH</span></div></div></div>
       <div class="preview-note"><span>WORKFLOW SUMMARY</span><span>CREATIVE</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>Independent project · Founder and manager</span><span>creative</span></div>
-      <div class="project-title-row"><h3 id="title-ai">AI media production</h3></div><p>An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.</p>
+      <p>An Instagram account I grew to more than 40,000 followers, managing the content from the first script through publishing.</p>
       <div class="tags"><span class="tag">Leonardo AI</span><span class="tag">Hedra</span><span class="tag">ElevenLabs</span><span class="tag">Kling AI</span><span class="tag">CapCut</span></div>
       <div class="project-actions"><button class="project-action js-only project-action-primary" data-case="ai" type="button">Quick view<span class="sr-only"> of AI media production</span></button></div>
       <details class="project-details"><summary>My contribution</summary><ul><li>Managed content strategy, production, publishing, and audience growth.</li><li>Built an AI content workflow for a recurring short video series.</li><li>Developed an AI news broadcast format with scripting, generated visuals and voice, and editing.</li><li>Independently maintained the content calendar and publishing schedule.</li></ul></details>
@@ -1363,8 +1388,8 @@ INDEX idx_projects_score ON projects(score)</code></pre>
           </div>
           <div class="identity-card">
             <div class="id-top mono">
-              <span>STUDENT PROFILE</span>
-              <span>MF — 2028</span>
+              <span>EDUCATION</span>
+              <span>EXPECTED 2028</span>
             </div>
             <div class="id-art">
               <img
@@ -1397,7 +1422,6 @@ INDEX idx_projects_score ON projects(score)</code></pre>
             </dl>
             <div class="id-bottom mono">
               EAST LANSING, MI
-              <span>42.73° N / 84.48° W</span>
             </div>
           </div>
         </div>
@@ -1405,7 +1429,7 @@ INDEX idx_projects_score ON projects(score)</code></pre>
           <div class="journey-heading">
             <p class="eyebrow">EXPERIENCE</p>
             <h3>Work experience</h3>
-            <p>Software internships and other work experience.</p>
+            <p>Software development internships and customer-facing operations.</p>
           </div>
           <div class="timeline">
             <details open>
@@ -1430,7 +1454,7 @@ INDEX idx_projects_score ON projects(score)</code></pre>
                 </div>
               </div>
             </details>
-            <details>
+            <details open>
               <summary>
                 <span class="timeline-date mono">MAY – AUG 2024</span>
                 <span>
@@ -1473,7 +1497,7 @@ INDEX idx_projects_score ON projects(score)</code></pre>
           </div>
           <div class="toolkit-grid">
             <div>
-              <p class="eyebrow">LANGUAGES & INTERFACES</p>
+              <p class="eyebrow">LANGUAGES &amp; DEVELOPMENT</p>
               <div class="skill-cloud">
                 <a href="#work" data-tech="Python">Python</a>
                 <a href="#work" data-tech="React">React</a>
@@ -1489,7 +1513,7 @@ INDEX idx_projects_score ON projects(score)</code></pre>
               </div>
             </div>
             <div>
-              <p class="eyebrow">SYSTEMS & SECURITY</p>
+              <p class="eyebrow">IT, SYSTEMS &amp; SECURITY</p>
               <div class="skill-cloud">
                 <a href="#work" data-tech="Docker">Docker</a>
                 <a href="#work" data-tech="Flask">Flask</a>
@@ -1530,7 +1554,7 @@ INDEX idx_projects_score ON projects(score)</code></pre>
               </p>
             </div>
             <div>
-              <h4>Development workflow</h4>
+              <h4>IT and development workflow</h4>
               <p>
                 Git, GitHub, Codespaces, Visual Studio Code, Netlify, code reviews, and deployment
                 troubleshooting.
@@ -1543,10 +1567,10 @@ INDEX idx_projects_score ON projects(score)</code></pre>
         <div class="wrap">
           <div class="section-marker mono">
             <span>03 / CONTACT</span>
-            <span>EMAIL AND PROFESSIONAL LINKS</span>
+            <span>INTERNSHIPS AND RESEARCH</span>
           </div>
           <div class="contact-heading">
-            <h2 id="contact-heading">Research and internship opportunities</h2>
+            <h2 id="contact-heading">Summer 2027 internship inquiries</h2>
             <a class="contact-arrow" href="mailto:maxfona20@gmail.com" aria-label="Email Maximilian Fona">
               ↗
             </a>
@@ -1554,8 +1578,8 @@ INDEX idx_projects_score ON projects(score)</code></pre>
           <div class="contact-bottom">
             <div>
               <p>
-                If you’re recruiting for a Summer 2027 technology internship or have an undergraduate computer
-                science research opportunity, I’d welcome a conversation.
+                I’m seeking Summer 2027 internships in IT, cybersecurity, and software development.
+                I’m also open to undergraduate research opportunities in computer science.
               </p>
               <div class="email-row">
                 <a href="mailto:maxfona20@gmail.com">maxfona20@gmail.com</a>
@@ -1592,11 +1616,11 @@ INDEX idx_projects_score ON projects(score)</code></pre>
             <section class="footprint-panel footprint-payload" aria-labelledby="footprint-title">
         <p class="eyebrow">01 / BUILD SIZE</p>
         <h3 id="footprint-title">Homepage asset sizes</h3>
-        <p class="footprint-weight"><strong data-footprint-bytes="300748">293.7</strong><span>KiB raw <i aria-hidden="true">/</i> 22 files</span></p>
-        <div class="footprint-bar" aria-hidden="true"><span class="footprint-html" style="--footprint-weight:87135"></span><span class="footprint-css" style="--footprint-weight:98282"></span><span class="footprint-js" style="--footprint-weight:113521"></span><span class="footprint-icon" style="--footprint-weight:1810"></span></div>
-        <dl class="footprint-legend"><div data-kind="html" data-bytes="87135"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>85.1 KiB</dd></div><div data-kind="css" data-bytes="98282"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>96.0 KiB</dd></div><div data-kind="js" data-bytes="113521"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>13 files</small></dt><dd>110.9 KiB</dd></div><div data-kind="icon" data-bytes="1810"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Tab icon<small>1 file</small></dt><dd>1.8 KiB</dd></div></dl>
-        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 85.1 KiB.</p>
-        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé, project pages, SQLite engine, weather responses, and lazy-loaded About portrait are separate and aren’t included.</p>
+        <p class="footprint-weight"><strong data-footprint-bytes="310726">303.4</strong><span>KiB raw <i aria-hidden="true">/</i> 24 files</span></p>
+        <div class="footprint-bar" aria-hidden="true"><span class="footprint-html" style="--footprint-weight:88331"></span><span class="footprint-css" style="--footprint-weight:100513"></span><span class="footprint-js" style="--footprint-weight:113529"></span><span class="footprint-icon" style="--footprint-weight:8353"></span></div>
+        <dl class="footprint-legend"><div data-kind="html" data-bytes="88331"><dt><i class="footprint-swatch footprint-html" aria-hidden="true"></i>Page HTML<small>1 file</small></dt><dd>86.3 KiB</dd></div><div data-kind="css" data-bytes="100513"><dt><i class="footprint-swatch footprint-css" aria-hidden="true"></i>Stylesheets<small>7 files</small></dt><dd>98.2 KiB</dd></div><div data-kind="js" data-bytes="113529"><dt><i class="footprint-swatch footprint-js" aria-hidden="true"></i>JavaScript<small>13 files</small></dt><dd>110.9 KiB</dd></div><div data-kind="icon" data-bytes="8353"><dt><i class="footprint-swatch footprint-icon" aria-hidden="true"></i>Favicon variants<small>3 files</small></dt><dd>8.2 KiB</dd></div></dl>
+        <p class="footprint-detail">Largest single file: <code>index.html</code>, at 86.3 KiB.</p>
+        <p class="footprint-detail">Raw build sizes for the hosted homepage, its linked styles and scripts, and favicon variants (the browser chooses an icon), before compression or caching. The résumé, project pages, SQLite engine, weather responses, the lazy-loaded About portrait, touch/pinned-tab icons and social preview are separate and aren’t included.</p>
         <p class="footprint-detail">About portrait: <code>headshot.webp</code>, at 8.1 KiB. Loaded lazily near the About section.</p>
       </section>
             <section class="footprint-panel footprint-network" aria-labelledby="footprint-network-title">
@@ -1666,8 +1690,8 @@ INDEX idx_projects_score ON projects(score)</code></pre>
       <p class="eyebrow">04 / PERFORMANCE AUDIT</p>
       <h3 id="pagespeed-title">Lighthouse and PageSpeed Insights</h3>
       <p>
-        Layout refactor tested locally with Lighthouse 13.0.1 on
-        <time datetime="2026-12-22T23:06:07Z">December 22, 2026</time>
+        Recruiter-focused build tested locally with Lighthouse 13.0.1 on
+        <time datetime="2026-12-22T23:36:39Z">December 22, 2026</time>
         . The local static server used gzip compression; mobile and desktop used Lighthouse’s respective
         presets.
       </p>
@@ -1692,7 +1716,7 @@ INDEX idx_projects_score ON projects(score)</code></pre>
       <tbody>
         <tr>
           <th scope="row">Performance</th>
-          <td><strong>99</strong></td>
+          <td><strong>100</strong></td>
           <td><strong>100</strong></td>
         </tr>
         <tr>
@@ -1724,17 +1748,17 @@ INDEX idx_projects_score ON projects(score)</code></pre>
       <tbody>
         <tr>
           <th scope="row">First Contentful Paint</th>
-          <td>1.6 s</td>
+          <td>1.4 s</td>
           <td>0.4 s</td>
         </tr>
         <tr>
           <th scope="row">Largest Contentful Paint</th>
-          <td>1.6 s</td>
+          <td>1.4 s</td>
           <td>0.4 s</td>
         </tr>
         <tr>
           <th scope="row">Speed Index</th>
-          <td>1.6 s</td>
+          <td>1.4 s</td>
           <td>0.4 s</td>
         </tr>
         <tr>
@@ -1809,7 +1833,7 @@ INDEX idx_projects_score ON projects(score)</code></pre>
         <span id="case-context">PROJECT NOTES</span>
         <button class="tool" data-close="project-dialog" aria-label="Close project details">×</button>
       </div>
-      <div id="case-content"></div>
+      <div id="case-content"><h2 id="project-dialog-title">Project details</h2></div>
     </dialog>
     <dialog id="command-dialog" aria-labelledby="command-heading">
       <div class="dialog-top">

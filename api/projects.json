@@ -7,7 +7,7 @@
       "title": "Dockerized Flask microservices",
       "category": "systems",
       "context": "CSE 380 · Michigan State",
-      "summary": "A containerized application with separate services for users, documents, full-text search, and logging.",
+      "summary": "Containerized Python services for users, documents, full-text search, and request logging, with JWT authentication.",
       "technologies": [
         "Python",
         "Flask",
@@ -24,7 +24,7 @@
       "title": "Manoo rental marketplace",
       "category": "web",
       "context": "Technical internship · Team project",
-      "summary": "A rental marketplace that connects neighbors through item listings, payments, and local pickup hubs.",
+      "summary": "React internship work on a neighborhood rental marketplace, including listings, payments, local pickup and return flows.",
       "technologies": [
         "React",
         "JavaScript",
@@ -54,7 +54,7 @@
       "title": "ARM64 image processing and puzzles",
       "category": "systems",
       "context": "CSE 320 · Michigan State",
-      "summary": "Assembly routines behind image transformations and an interactive grid puzzle.",
+      "summary": "ARM64 assembly and C interfaces for image processing and a grid puzzle, with output checked on Linux.",
       "technologies": [
         "ARM64 assembly",
         "C",
@@ -95,7 +95,7 @@
     },
     {
       "id": "learning",
-      "title": "Google Study learning dashboard",
+      "title": "Learning dashboard prototype",
       "category": "web",
       "context": "Web development coursework · Independent prototype",
       "summary": "A Bootstrap classroom prototype with six learning activities, responsive navigation, and topic filters.",

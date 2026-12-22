@@ -39,14 +39,17 @@ const previewLabels = {
 const cards = ctx.window.PORTFOLIO_PROJECTS.map(
   (p) =>
     `<article${p.id === 'flask' ? ' id="flask-case"' : ''} class="project-card" data-project="${p.id}" data-accent="${p.accent}" aria-labelledby="title-${p.id}">
+      <div class="project-card-heading">
+        <div class="project-kicker"><span>${escape(p.context)}</span><span>${p.category}</span></div>
+        <div class="project-title-row"><h3 id="title-${p.id}">${escape(p.title)}</h3></div>
+      </div>
       <div class="project-preview">
       <div aria-hidden="true" class="preview-index">[ ${p.index} ]</div>
       <button class="bookmark js-only" data-save="${p.id}" aria-pressed="false" aria-label="Save ${escape(p.title)}">◇</button>
       <div class="art-container" aria-hidden="true">${artwork[p.id] ?? `<div class="evidence-art"><span class="mono">${escape(p.previewLabel)}</span><ol>${p.artLines.map((line) => `<li>${escape(line)}</li>`).join('')}</ol></div>`}</div>
       <div class="preview-note"><span>${previewLabels[p.id]}</span><span>${p.id === 'venmo' ? 'SIMULATED PAYMENTS' : p.category.toUpperCase()}</span></div></div>
       <div class="project-info">
-      <div class="project-kicker"><span>${escape(p.context)}</span><span>${p.category}</span></div>
-      <div class="project-title-row"><h3 id="title-${p.id}">${escape(p.title)}</h3></div><p>${escape(p.summary)}</p>
+      <p>${escape(p.summary)}</p>
       <div class="tags">${p.tags.map((t) => `<span class="tag">${escape(t)}</span>`).join('')}</div>
       <div class="project-actions">${p.casePath ? `<a class="project-action project-action-primary" href="${escape(p.casePath)}">Case study <span aria-hidden="true">↗</span><span class="sr-only"> for ${escape(p.title)}</span></a>` : ''}${p.demoHref ? `<a class="project-action${p.casePath ? '' : ' project-action-primary'}" href="${escape(p.demoHref)}">Try demo <span aria-hidden="true">↓</span><span class="sr-only"> for ${escape(p.title)}</span></a>` : ''}<button class="project-action js-only${p.casePath || p.demoHref ? '' : ' project-action-primary'}" data-case="${p.id}" type="button">Quick view<span class="sr-only"> of ${escape(p.title)}</span></button>${p.repo ? `<a class="project-action" href="${escape(p.repo)}" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> for ${escape(p.title)} (new tab)</span></a>` : ''}</div>
       <details class="project-details"><summary>My contribution</summary><ul>${p.bullets.map((t) => `<li>${escape(t)}</li>`).join('')}</ul></details>
@@ -86,10 +89,19 @@ portable = portable.replace(
     fs.readFileSync(path.join(dir, file), 'utf8').replace(/<\/script/gi, '<\\/script') +
     '\n</script>',
 );
-portable = portable.replace(
-  'href="favicon-mf.png"',
-  'href="data:image/png;base64,' + fs.readFileSync(path.join(dir, 'favicon-mf.png')).toString('base64') + '"',
-);
+const iconTypes = {
+  'favicon.ico': 'image/x-icon',
+  'favicon-mf-v3.png': 'image/png',
+  'favicon-mf-v3.svg': 'image/svg+xml',
+  'apple-touch-icon.png': 'image/png',
+  'favicon-mask.svg': 'image/svg+xml',
+};
+for (const [file, type] of Object.entries(iconTypes)) {
+  portable = portable.replace(
+    'href="' + file + '"',
+    'href="data:' + type + ';base64,' + fs.readFileSync(path.join(dir, file)).toString('base64') + '"',
+  );
+}
 portable = portable.replace(
   'src="headshot.webp"',
   'src="data:image/webp;base64,' + fs.readFileSync(path.join(dir, 'headshot.webp')).toString('base64') + '"',

@@ -6,7 +6,7 @@ const groups = [
   { key: 'html', label: 'Page HTML' },
   { key: 'css', label: 'Stylesheets' },
   { key: 'js', label: 'JavaScript' },
-  { key: 'icon', label: 'Tab icon' },
+  { key: 'icon', label: 'Favicon variants' },
 ];
 
 function initialAssets(template, dir) {
@@ -57,7 +57,7 @@ export function renderFootprint(template, dir) {
         <div class="footprint-bar" aria-hidden="true">${rows.map((r) => `<span class="footprint-${r.key}" style="--footprint-weight:${r.bytes}"></span>`).join('')}</div>
         <dl class="footprint-legend">${rows.map((r) => `<div data-kind="${r.key}" data-bytes="${r.bytes}"><dt><i class="footprint-swatch footprint-${r.key}" aria-hidden="true"></i>${r.label}<small>${r.count} ${r.count === 1 ? 'file' : 'files'}</small></dt><dd>${formatKiB(r.bytes)} KiB</dd></div>`).join('')}</dl>
         <p class="footprint-detail">Largest single file: <code>${biggest.name}</code>, at ${formatKiB(biggest.bytes)} KiB.</p>
-        <p class="footprint-detail">Build-time sizes for the hosted homepage and its bundled assets, before compression or caching. The résumé, project pages, SQLite engine, weather responses, and lazy-loaded About portrait are separate and aren’t included.</p>
+        <p class="footprint-detail">Raw build sizes for the hosted homepage, its linked styles and scripts, and favicon variants (the browser chooses an icon), before compression or caching. The résumé, project pages, SQLite engine, weather responses, the lazy-loaded About portrait, touch/pinned-tab icons and social preview are separate and aren’t included.</p>
         <p class="footprint-detail">About portrait: <code>headshot.webp</code>, at ${formatKiB(portraitBytes)} KiB. Loaded lazily near the About section.</p>
       </section>`,
     );

@@ -14,7 +14,7 @@ window.PORTFOLIO_PROJECTS = [
     shortTitle: 'Flask services',
     context: 'CSE 380 · Michigan State',
     summary:
-      'A containerized application with separate services for users, documents, full-text search, and logging.',
+      'Containerized Python services for users, documents, full-text search, and request logging, with JWT authentication.',
     tags: ['Python', 'Flask', 'Docker', 'REST APIs', 'JWT'],
     role: 'Student developer',
     bullets: [
@@ -24,7 +24,7 @@ window.PORTFOLIO_PROJECTS = [
       'Added a dedicated logging service to keep a record of application requests.',
     ],
     takeaway:
-      'The services use REST and JWT authentication; Docker provides independent service environments.',
+      'REST interfaces and JWT authentication connect the services; Docker isolates their runtime environments.',
     previewLabel: 'Interactive architecture study',
     accent: 'blue',
   },
@@ -37,14 +37,14 @@ window.PORTFOLIO_PROJECTS = [
     shortTitle: 'Manoo',
     context: 'Technical internship · Team project',
     summary:
-      'A rental marketplace that connects neighbors through item listings, payments, and local pickup hubs.',
+      'React internship work on a neighborhood rental marketplace, including listings, payments, local pickup and return flows.',
     tags: ['React', 'JavaScript', 'UI/UX', 'Gamification'],
     role: 'Technical Intern',
     bullets: [
       'Built marketplace features with the team, including listings, in-app payments, and hub pickup and dropoff.',
       'Implemented XP, levels, streaks, achievements, and leaderboards.',
       'Refined the component design system, branding, and interactive features using stakeholder feedback.',
-      'Contributed to carbon footprint tracking that measures and visualizes users’ environmental impact.',
+      'Contributed to a tracker that visualizes estimated environmental impact.',
     ],
     takeaway: 'Shared React components and stakeholder feedback guided the marketplace changes.',
     previewLabel: 'Marketplace interface study',
@@ -80,7 +80,7 @@ window.PORTFOLIO_PROJECTS = [
     title: 'ARM64 image processing and puzzles',
     shortTitle: 'ARM64 programs',
     context: 'CSE 320 · Michigan State',
-    summary: 'Assembly routines behind image transformations and an interactive grid puzzle.',
+    summary: 'ARM64 assembly and C interfaces for image processing and a grid puzzle, with output checked on Linux.',
     tags: ['ARM64 assembly', 'C', 'Linux'],
     role: 'Student developer',
     bullets: [
@@ -106,7 +106,7 @@ window.PORTFOLIO_PROJECTS = [
     role: 'Designer and developer',
     bullets: [
       'Built a Canvas wireframe, custom light and dark themes, and a keyboard-friendly command menu.',
-      'Organized searchable project cards and shareable case studies alongside interactive, accessible technical demos.',
+      'Organized project cards, case studies, keyboard navigation and interactive technical demos.',
       'Published a standalone version with the résumé embedded and a read-only JSON catalog separate from the live weather API.',
     ],
     takeaway: 'Static HTML, CSS and JavaScript power the demos, search, and case-study links.',
@@ -141,7 +141,7 @@ window.PORTFOLIO_PROJECTS = [
     id: 'learning',
     category: 'web',
     index: '07',
-    title: 'Google Study learning dashboard',
+    title: 'Learning dashboard prototype',
     shortTitle: 'Learning dashboard',
     context: 'Web development coursework · Independent prototype',
     summary:
@@ -175,7 +175,7 @@ window.PORTFOLIO_PROJECTS = [
       'Developed an AI news broadcast format with scripting, generated visuals and voice, and editing.',
       'Independently maintained the content calendar and publishing schedule.',
     ],
-    takeaway: 'Managed the recurring video production and publishing workflow.',
+    takeaway: 'Produced and published a recurring short-form video series.',
     previewLabel: 'Content production workflow',
     accent: 'amber',
   },

@@ -12,6 +12,8 @@ Edit:
   projects.js          Project data
   styles.css           Layout, themes and responsive design
   brand-mark.svg       Shared inline vector logo
+  favicon-mf-v3.svg    Browser icon (PNG/ICO, touch and pinned-tab variants)
+  social-preview.png   Professional link preview
   *-demo.html/.js/.css  Interactive labs
   case-studies.mjs     Case-study generator
   footprint.mjs       Build-time asset sizes
